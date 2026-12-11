@@ -165,7 +165,7 @@ Studying intelligence and developing infrastructure for preserving evidence and 
 
 Exploring computation as an artistic medium, with roots in supporting and preserving the work of Black and Brown creators.
 
-- The Chamber (Artwork, Published): https://demarpitman.ai/w/the-chamber/
+- The Chamber (Artwork, Live): https://demarpitman.ai/w/the-chamber/
   A Commodore 64 artwork with block-derived room variation.
   The Chamber is a collection of 64 tokens sharing one Commodore 64 program, with fixed token traits and room parameters derived from Ethereum block data. The tokens were minted after the contract was deployed, and the collection was then locked, closing the minting role. Token pages assemble the preserved emulator and program from chain state; two sampled pages were run offline.
   Domain: Art, Computing
@@ -186,7 +186,7 @@ Exploring computation as an artistic medium, with roots in supporting and preser
   - 30 Aug 2026: READY 64 was deployed to Ethereum on 30 August 2026 (UTC). Contract on ethereum: 0x0444C08150D830b3056926119DBEaB791669fF53 (checked 2026-12-04: Research B read the creation transaction and receipt through two public nodes, checked the block time and code before and at creation, and compared code with the pinned-block reading.)
   - 28 Aug 2026: The Tony: Born for Adventure demo token was deployed to Ethereum on 28 August 2026 (UTC). Contract on ethereum: 0xeBa8B68d17cAEaC99044aC9b8C9D44C0bBC8376C (checked 2026-12-04: Research B read the creation transaction and receipt through two public nodes, checked the block time and code before and at creation, and compared code with the pinned-block reading.)
   References OpenROMs — Pressing 1: https://demarpitman.ai/w/openroms-pressing-1/
-- Perception Chamber Canary (Artwork, Published): https://demarpitman.ai/w/perception-chamber/
+- Perception Chamber Canary (Artwork, Live): https://demarpitman.ai/w/perception-chamber/
   A small learner whose saved revisions are replay-checked on Ethereum.
   Perception Chamber Canary is a single-token artwork in which a Commodore 64 program uses a perceptron with 80 inputs, 10 actions and 800 signed weights. The program runs in an emulator in the browser; an Ethereum contract replays submitted lessons and checks the derived state before accepting a new revision. When its lineage was read on 4 December 2026, it held 94 lessons across three saved revisions. That record does not show who produced the lessons, or that the Commodore 64 program computes exactly as the contract does.
   Domain: Art, Artificial intelligence, Computing
