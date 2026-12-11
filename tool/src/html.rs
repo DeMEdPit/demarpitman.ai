@@ -461,29 +461,16 @@ impl<'a> View<'a> {
             None if self.preview => "[the date of the newest release]".into(),
             None => String::new(),
         };
-        // The colophon (0057): labelled rows for people, then the files for
-        // programs on a line of their own, named for screen readers. The
-        // closing mark above it is drawn by the stylesheet.
-        let row =
-            |label: &str, value: String| format!("<div><dt>{label}</dt><dd>{value}</dd></div>\n");
-        let mut rows = row(&self.ui("built"), self.ui("built_with"));
-        rows.push_str(&row(&self.ui("privacy"), self.ui("no_trackers")));
-        rows.push_str(&row(
-            &self.ui("source"),
-            format!(
-                "<a href=\"{}\">{}</a>",
-                esc(src),
-                esc(src.trim_start_matches("https://"))
-            ),
-        ));
-        if !updated.is_empty() {
-            rows.push_str(&row(
-                &self.ui("updated"),
-                format!("<span data-shimmer=\"label\">{}</span>", esc(&updated)),
-            ));
-        }
-        // The edition (0102): the newest release's number, from the release
-        // manifests, as three digits ("Release 001"), after "Updated".
+        // The colophon (0057), as the structured editorial colophon (version A;
+        // 0138, 0140). Edition and Catalogue lead, their figures in the text
+        // face; Build and Integrity sit quieter; under a hairline, Source &
+        // verification and the files for machines. Every word, the edition's
+        // form and both verification addresses come from the interface record.
+        // The counts are of the records eligible for publication (approved, and
+        // everything they refer to published too), never of drafts.
+        let published = crate::approval::published(self.units);
+        let records = published.len();
+        let works = published.iter().filter(|k| k.starts_with("work:")).count();
         let edition = match self.edition {
             Some(n) => self
                 .d
@@ -493,23 +480,92 @@ impl<'a> View<'a> {
             None if self.preview => "[the newest release's number]".into(),
             None => String::new(),
         };
+        let row = |class: &str, label: &str, value: String| {
+            format!("<div class=\"{class}\"><dt>{label}</dt><dd>{value}</dd></div>\n")
+        };
+        let sep = "<span class=\"sep\"> · </span>";
+        let mut rows = String::new();
         if !edition.is_empty() {
+            let date = if updated.is_empty() {
+                String::new()
+            } else {
+                format!("<span class=\"sub\" data-shimmer=\"label\">{}</span>", esc(&updated))
+            };
             rows.push_str(&row(
+                "lead",
                 &self.ui("edition"),
-                format!("<span data-shimmer=\"label\">{}</span>", esc(&edition)),
+                format!("<span class=\"num\" data-shimmer=\"label\">{}</span>{date}", esc(&edition)),
             ));
         }
+        rows.push_str(&row(
+            "lead",
+            &self.ui("catalogue"),
+            format!(
+                "<span class=\"num\">{}</span><span class=\"sub\">{}</span>",
+                self.count_grouped(works, "work_one", "work_many"),
+                self.count_grouped(records, "record_one", "record_many")
+            ),
+        ));
+        rows.push_str(&row("quiet", &self.ui("build"), self.ui("build_value")));
+        rows.push_str(&row("quiet", &self.ui("integrity"), self.ui("integrity_value")));
+        let verify = [
+            (src.as_str(), "repository"),
+            (self.d.ui.get("checksums_url"), "checksums"),
+            (self.d.ui.get("rebuild_url"), "rebuild"),
+        ]
+        .iter()
+        .map(|(u, k)| self.link(u, "", &self.ui(k)))
+        .collect::<Vec<_>>()
+        .join(sep);
+        rows.push_str(&row("wide src", &self.ui("verification"), verify));
+        // The files for programs, labelled like the rest; the label drops the
+        // colon a sentence needs ("For machines:", 0109).
+        let m = self.ui("machines");
+        let machines = m.strip_suffix(':').unwrap_or(&m);
+        let files = ["works.json", "llms.txt", "feed.xml", "graph.json"]
+            .iter()
+            .map(|f| format!("<a href=\"{p}{f}\">{f}</a>"))
+            .collect::<Vec<_>>()
+            .join(sep);
+        rows.push_str(&row("wide files", machines, files));
+        // The description every link to another website points to (0140): once
+        // per page, never shown.
         format!(
-            "<footer class=\"foot\">\n<dl class=\"colophon\">\n{rows}</dl>\n<p class=\"files\"><span class=\"vh fm\">{machines} </span><a href=\"{p}works.json\">works.json</a><span class=\"sep\"> · </span><a href=\"{p}llms.txt\">llms.txt</a><span class=\"sep\"> · </span><a href=\"{p}feed.xml\">feed.xml</a><span class=\"sep\"> · </span><a href=\"{p}graph.json\">graph.json</a></p>\n</footer>\n",
-            machines = {
-                // On a wide work page the name shows as a label above the
-                // files (0109), without the colon a sentence needs.
-                let m = esc(&self.ui("machines"));
-                match m.strip_suffix(':') {
-                    Some(base) => format!("{base}<span class=\"fm-c\">:</span>"),
-                    None => m,
-                }
-            },
+            "<footer class=\"foot\">\n<dl class=\"colophon\">\n{rows}</dl>\n<span id=\"{NEW_TAB}\" hidden>{}</span>\n</footer>\n",
+            self.ui("new_tab")
+        )
+    }
+
+    /// A count with its noun, the figure grouped in thousands ("2,400 works").
+    fn count_grouped(&self, n: usize, one: &str, many: &str) -> String {
+        let d = n.to_string();
+        let mut g = String::new();
+        for (i, c) in d.chars().enumerate() {
+            if i > 0 && (d.len() - i).is_multiple_of(3) {
+                g.push(',');
+            }
+            g.push(c);
+        }
+        format!("{g} {}", if n == 1 { self.ui(one) } else { self.ui(many) })
+    }
+
+    /// Every link to another website goes through here (0136, 0140). It opens
+    /// in a new tab; rel="noopener noreferrer" keeps the other site from
+    /// reaching back into this page and from learning which page sent the
+    /// visitor; its description, the interface's words "(opens in a new tab)"
+    /// held once per page in the footer, is said by screen readers. The words
+    /// are a description, not part of the link's text, so a link whose text is
+    /// an address still shows and copies exactly that address (0108). Links
+    /// inside the site, to its machine-readable files and to email are written
+    /// as they always were. Every page is checked for this (release_tests.rs,
+    /// and the browser suite's newTabs).
+    fn link(&self, href: &str, attrs: &str, inner: &str) -> String {
+        if !outside(href, &self.d.site.url) {
+            return format!("<a href=\"{}\"{attrs}>{inner}</a>", esc(href));
+        }
+        format!(
+            "<a href=\"{}\"{attrs} target=\"_blank\" rel=\"noopener noreferrer\" aria-describedby=\"{NEW_TAB}\">{inner}</a>",
+            esc(href)
         )
     }
 
@@ -589,10 +645,8 @@ impl<'a> View<'a> {
                 let explorer = self.d.chain(c).map(|x| x.explorer.as_str()).unwrap_or("");
                 if x.check.is_some() {
                     format!(
-                        "<p class=\"ev\"><span class=\"evl\">{lead}</span> <a class=\"hex\" data-shimmer=\"address\" href=\"{}{}\">{}</a></p>",
-                        esc(explorer),
-                        esc(a),
-                        esc(a)
+                        "<p class=\"ev\"><span class=\"evl\">{lead}</span> {}</p>",
+                        self.link(&format!("{explorer}{a}"), " class=\"hex\" data-shimmer=\"address\"", &esc(a))
                     )
                 } else if self.preview {
                     format!("<p class=\"ev wh\">{lead} {} [not yet checked on chain; will not show until research records its check]</p>", esc(a))
@@ -606,9 +660,8 @@ impl<'a> View<'a> {
             },
             _ => match &x.url {
                 Some(u) => format!(
-                    "<p class=\"ev\"><span class=\"evl\">{lead}</span> <a class=\"addr\" href=\"{}\">{}</a></p>",
-                    esc(u),
-                    address_breaks(u.trim_start_matches("https://"))
+                    "<p class=\"ev\"><span class=\"evl\">{lead}</span> {}</p>",
+                    self.link(u, " class=\"addr\"", &address_breaks(u.trim_start_matches("https://")))
                 ),
                 None => String::new(),
             },
@@ -997,9 +1050,8 @@ impl<'a> View<'a> {
                 .as_deref()
                 .map(|u| {
                     format!(
-                        "<p class=\"open\"><a href=\"{}\">{}</a></p>",
-                        esc(u),
-                        self.ui("about_link")
+                        "<p class=\"open\">{}</p>",
+                        self.link(u, "", &self.ui("about_link"))
                     )
                 })
                 .unwrap_or_default();
@@ -1368,20 +1420,12 @@ impl<'a> View<'a> {
             None => {}
         }
         match &p.linkedin {
-            Some(l) => c.push(format!(
-                "<a href=\"{}\">{}</a>",
-                esc(l),
-                self.ui("contact_linkedin")
-            )),
+            Some(l) => c.push(self.link(l, "", &self.ui("contact_linkedin"))),
             None if self.preview => c.push("<span class=\"wh\">[LinkedIn to come]</span>".into()),
             None => {}
         }
         if let Some(g) = &p.github {
-            c.push(format!(
-                "<a href=\"{}\">{}</a>",
-                esc(g),
-                self.ui("contact_github")
-            ));
+            c.push(self.link(g, "", &self.ui("contact_github")));
         }
         if c.is_empty() {
             return String::new();
@@ -1545,9 +1589,9 @@ impl<'a> View<'a> {
                         None => (esc(shown), String::new()),
                     };
                     h.push_str(&format!(
-                        "<li class=\"res\"><span class=\"v\" data-shimmer=\"label\">{}</span><a href=\"{}\" data-shimmer=\"title\">{text}</a>{addr}</li>\n",
+                        "<li class=\"res\"><span class=\"v\" data-shimmer=\"label\">{}</span>{}{addr}</li>\n",
                         esc(&l.label),
-                        esc(u)
+                        self.link(u, " data-shimmer=\"title\"", &text)
                     ));
                 }
                 None if self.preview => h.push_str(&format!(
@@ -2333,4 +2377,19 @@ pub fn log_years<'m, 'e>(older: &[&'m LogMonth<'e>], newest_year: i64) -> Vec<Lo
         }
     }
     rows
+}
+
+/// The id of the one element on each page that describes a link to another
+/// website ("(opens in a new tab)", 0140).
+pub const NEW_TAB: &str = "new-tab";
+
+/// Whether an address is another website's (0140): an http or https address
+/// outside this site. Addresses inside the site, relative ones (its pages and
+/// machine-readable files) and email are not.
+pub fn outside(href: &str, site: &str) -> bool {
+    let site = site.trim_end_matches('/');
+    (href.starts_with("https://") || href.starts_with("http://"))
+        && href != site
+        && !href.starts_with(&format!("{site}/"))
+        && !href.starts_with(&format!("{site}#"))
 }

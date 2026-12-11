@@ -307,14 +307,26 @@ pub const INTERFACE_KEYS: &[&str] = &[
     "contact_github",
     "machines",
     "machines_note",
-    "no_trackers",
     "source",
-    "updated",
     "edition",
     "edition_value",
-    "built",
-    "built_with",
-    "privacy",
+    // The footer's colophon (0138, 0140): its labels, words, counts' nouns,
+    // and the two verification addresses beside the source.
+    "catalogue",
+    "record_one",
+    "record_many",
+    "build",
+    "build_value",
+    "integrity",
+    "integrity_value",
+    "verification",
+    "repository",
+    "checksums",
+    "checksums_url",
+    "rebuild",
+    "rebuild_url",
+    // Said to screen readers in every link to another website (0136, 0140).
+    "new_tab",
     "facet_domain",
     "facet_concept",
     "facet_technology",
@@ -1352,11 +1364,18 @@ pub fn read(root: &Value, mode: Mode) -> Result<Loaded, Vec<String>> {
                     "needs one \"{}\" where the year goes (for example \"Earlier in {}\")",
                 );
             }
-            // The footer's edition: the release's number where "{}" is (0102).
+            // The footer's edition: the release's number, three digits, where "{}" is (0102, 0140).
             if *k == "edition_value" && v.matches("{}").count() != 1 {
                 r.err(
                     &format!("interface.{k}"),
-                    "needs one \"{}\" where the release's number goes (for example \"Release {}\")",
+                    "needs one \"{}\" where the release's number goes (for example \"{}\", shown as 002)",
+                );
+            }
+            // The footer's verification addresses (0140): well-formed https addresses.
+            if k.ends_with("_url") && !well_formed_url(&v, false) {
+                r.err(
+                    &format!("interface.{k}"),
+                    format!("\"{v}\" is not a well-formed https address"),
                 );
             }
             // A classification page's description: its label, then its works' titles (0102).

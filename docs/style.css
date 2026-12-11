@@ -27,7 +27,6 @@
   /* space */
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:40px;
   --foot-gap:88px; /* the space above the page's closing mark, after the last section: 2.75 times the 32 px between sections, so the footer reads as the page's end (0058; 88 px since 0108) */
-  --colophon-gap:40px; /* between the footer's labels and their values (0063; 40 px since 0108); 20 px below 375 px wide, so no value wraps that fits today; the files row below is not touched */
   --signs-lift:12px; /* how far the sun and the moon sit up from the top of the page's content, so the space under them, before the name or the breadcrumb, is wider (0063) */
   --entry-gap:2px; /* between a dated entry's date and its description (0043) */
   --gutter:30px;--ic:22px;--guide-lead:9px; /* how far an open folder's line reaches up toward its icon, so it starts just under it, as a work's does under its − (0047) */
@@ -86,7 +85,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:400 var(--t-body)/1.45
    address alone.) Marked important because every rule using the font
    shorthand would otherwise reset it. The name keeps its face's features. */
 *,*::before,*::after{font-feature-settings:"calt" 0 !important}
-.wrap{max-width:720px;margin:0 auto;box-sizing:border-box;padding:56px max(20px,env(safe-area-inset-right,0px)) 72px max(20px,env(safe-area-inset-left,0px))}
+.wrap{max-width:720px;margin:0 auto;box-sizing:border-box;padding:56px max(20px,env(safe-area-inset-right,0px)) 40px max(20px,env(safe-area-inset-left,0px))} /* 40 px below the footer wider than 520 px (0139); phones have their own, below */
 /* A sticky footer (0066): the page's frame is at least as tall as the screen (its small height on a
    phone, with the browser's bars showing), and the main part grows into what is left, so on a short
    page the footer waits at the bottom of the screen. On a longer page nothing changes. */
@@ -298,26 +297,31 @@ main>.group>.row:last-child{border-bottom:0}
   linear-gradient(color-mix(in srgb,var(--strong) 33%,var(--bg)),color-mix(in srgb,var(--strong) 33%,var(--bg))) 0 15px/100% 1px no-repeat,
   linear-gradient(color-mix(in srgb,var(--strong) 20%,var(--bg)),color-mix(in srgb,var(--strong) 20%,var(--bg))) 0 20px/100% 1px no-repeat,
   linear-gradient(color-mix(in srgb,var(--strong) 10%,var(--bg)),color-mix(in srgb,var(--strong) 10%,var(--bg))) 0 25px/100% 1px no-repeat}
-/* Labels as wide as the widest, so every value starts on one edge. */
-.colophon{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px var(--colophon-gap);align-items:baseline}
-.colophon>div{display:contents}
+/* The colophon (0138, 0140): the structured editorial colophon, version A.
+   Edition and Catalogue lead, their figures in the text face at a modest
+   size; Build and Integrity sit quieter; a hairline, then Source &
+   verification and the files for machines. Each item is a label over its
+   value, in the order read. Two columns on a phone; four on a computer, where
+   the two wide items take two each and each has its hairline. */
+.colophon{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px;align-items:start}
+.colophon>div{min-width:0}
 .colophon dt{font:400 var(--t-tag)/1.7 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .colophon dd{margin:0;color:var(--text)}
-.foot .files{margin:var(--s3) 0 0}
-.foot .files a{white-space:nowrap}
-/* On a computer (0109, then 0110): every footer has two parts, the colophon on the left and the
-   files for machines as a short list on the right, under their own label (the colon a sentence
-   needs is hidden), their lines starting together. On a work page the list starts where the
-   sidebar above it starts; on the homepage and tag pages it stands at the column's right edge. */
+.colophon .lead dt,.colophon .quiet dt{letter-spacing:.24em}
+.colophon .num{display:block;margin:4px 0 2px;font:400 24px/1.2 var(--sans);letter-spacing:-.005em;font-variant-numeric:lining-nums tabular-nums;color:var(--strong)}
+.colophon .sub{display:block;color:var(--muted)}
+.colophon .quiet dd{margin-top:3px}
+.colophon>.wide{grid-column:1/-1}
+.colophon>.src{border-top:1px solid var(--rule);padding-top:24px;margin-top:2px}
+.colophon>.wide a{white-space:nowrap}
 @media (min-width:1000px){
-  .foot{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:56px;align-items:start}
-  .wrap.wide .foot{grid-template-columns:minmax(0,1fr) 280px}
-  .foot::before{grid-column:1/-1}
-  .foot .colophon{grid-column:1;grid-row:2}
-  .foot .files{grid-column:2;grid-row:2;margin:0;display:flex;flex-direction:column;gap:6px;line-height:1.7}
-  .foot .files .sep,.foot .fm-c{display:none}
-  .foot .fm{position:static;width:auto;height:auto;margin:0;padding:0;overflow:visible;clip-path:none;white-space:normal;border:0;font:400 var(--t-tag)/1.7 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .colophon{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .colophon>.wide{grid-column:span 2}
+  .colophon>.files{border-top:1px solid var(--rule);padding-top:24px;margin-top:2px}
 }
+/* Narrower than most phones: the figures a step smaller, so a growing
+   catalogue keeps its figure and noun together longer (0140). */
+@media (max-width:374.98px){.colophon .num{font-size:21px}}
 
 /* ---- Work and tag pages ------------------------------------------------- */
 /* A work page is a set of sections, each with a quiet heading. On a phone
@@ -470,7 +474,6 @@ main>.group>.row:last-child{border-bottom:0}
 }
 /* Narrower than most phones (0108): the footer's labels keep 20 px from their
    values, so a value that fits on one line today still does. */
-@media (max-width:374.98px){:root{--colophon-gap:20px}}
 /* How I build (0097 to 0099): each principle's title on its own line, one step stronger; lines no longer than a paragraph's */
 .how .pt{display:block;font-weight:500;color:var(--strong)}
 .how li>span:last-child{max-width:62ch}
