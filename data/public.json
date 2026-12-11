@@ -1,0 +1,3050 @@
+{
+ "version": 3,
+ "lang": "en",
+ "site": {
+  "url": "https://demarpitman.ai",
+  "source": "https://github.com/DeMEdPit/demarpitman.ai",
+  "years_from": 2026,
+  "log_shown": 10,
+  "chains": [
+   {
+    "id": "ethereum",
+    "explorer": "https://etherscan.io/address/"
+   },
+   {
+    "id": "base",
+    "explorer": "https://basescan.org/address/"
+   }
+  ]
+ },
+ "person": {
+  "name": "DeMar Pitman",
+  "statement": [
+   "Over the past decade, my work has ranged from supporting students in K–12 public schools to building measurement systems, computational artworks, and instruments for studying intelligence.",
+   "Across these fields, I build to give form to thought, bring disparate ideas into relation, and help expand the possibility space of our collective imagination."
+  ],
+  "based_in": "Florida",
+  "contact": {
+   "email": "dpitman@discriminology.com",
+   "linkedin": "https://www.linkedin.com/in/demarpitman/",
+   "github": "https://github.com/DeMEdPit"
+  }
+ },
+ "vocabulary": {
+  "domain": [
+   {
+    "id": "art",
+    "label": "Art"
+   },
+   {
+    "id": "artificial-intelligence",
+    "label": "Artificial intelligence"
+   },
+   {
+    "id": "education",
+    "label": "Education"
+   },
+   {
+    "id": "computing",
+    "label": "Computing"
+   },
+   {
+    "id": "civic-systems",
+    "label": "Civic systems"
+   },
+   {
+    "id": "data-and-information",
+    "label": "Data and information"
+   },
+   {
+    "id": "culture",
+    "label": "Culture"
+   },
+   {
+    "id": "intelligence",
+    "label": "Intelligence"
+   }
+  ],
+  "concept": [
+   {
+    "id": "commodore-64",
+    "label": "Commodore 64"
+   },
+   {
+    "id": "emulation",
+    "label": "Emulation"
+   },
+   {
+    "id": "perceptron",
+    "label": "Perceptron"
+   },
+   {
+    "id": "provenance",
+    "label": "Provenance"
+   },
+   {
+    "id": "sealed-records",
+    "label": "Sealed records"
+   },
+   {
+    "id": "offline-checker",
+    "label": "Offline checker"
+   },
+   {
+    "id": "ai-evaluation",
+    "label": "AI evaluation"
+   },
+   {
+    "id": "education-data",
+    "label": "Education data"
+   },
+   {
+    "id": "taxonomy",
+    "label": "Taxonomy"
+   },
+   {
+    "id": "particle-system",
+    "label": "Particle system"
+   },
+   {
+    "id": "trusted-timestamps",
+    "label": "Trusted timestamps"
+   },
+   {
+    "id": "agent-simulation",
+    "label": "Agent simulation"
+   },
+   {
+    "id": "disparity-measures",
+    "label": "Disparity measures"
+   },
+   {
+    "id": "education-governance",
+    "label": "Education governance"
+   },
+   {
+    "id": "evidence-infrastructure",
+    "label": "Evidence infrastructure"
+   },
+   {
+    "id": "digital-preservation",
+    "label": "Digital preservation"
+   },
+   {
+    "id": "open-spec",
+    "label": "Open specification"
+   },
+   {
+    "id": "open-firmware",
+    "label": "Open firmware"
+   },
+   {
+    "id": "deterministic-replay",
+    "label": "Deterministic replay"
+   },
+   {
+    "id": "machine-learning",
+    "label": "Machine learning"
+   },
+   {
+    "id": "on-chain-art",
+    "label": "On-chain art"
+   },
+   {
+    "id": "generative-art",
+    "label": "Generative art"
+   },
+   {
+    "id": "multi-model-systems",
+    "label": "Multi-model systems"
+   },
+   {
+    "id": "agentic-systems",
+    "label": "Agentic systems"
+   },
+   {
+    "id": "agency",
+    "label": "Agency"
+   },
+   {
+    "id": "decision-context",
+    "label": "Decision context"
+   },
+   {
+    "id": "measurement",
+    "label": "Measurement"
+   },
+   {
+    "id": "racial-equity",
+    "label": "Racial equity"
+   },
+   {
+    "id": "data-pipelines",
+    "label": "Data pipelines"
+   },
+   {
+    "id": "verification",
+    "label": "Verification"
+   },
+   {
+    "id": "computational-preservation",
+    "label": "Computational preservation"
+   },
+   {
+    "id": "cognitive-load",
+    "label": "Cognitive load"
+   },
+   {
+    "id": "algorithmic-bias",
+    "label": "Algorithmic bias"
+   },
+   {
+    "id": "school-discipline",
+    "label": "School discipline"
+   },
+   {
+    "id": "assessment",
+    "label": "Assessment"
+   },
+   {
+    "id": "student-support-systems",
+    "label": "Student support systems"
+   },
+   {
+    "id": "systems-thinking",
+    "label": "Systems thinking"
+   },
+   {
+    "id": "ecological-systems-theory",
+    "label": "Ecological systems theory"
+   },
+   {
+    "id": "cryptography",
+    "label": "Cryptography"
+   },
+   {
+    "id": "evidence",
+    "label": "Evidence"
+   },
+   {
+    "id": "equity",
+    "label": "Equity"
+   },
+   {
+    "id": "computation",
+    "label": "Computation"
+   }
+  ],
+  "technology": [
+   {
+    "id": "solidity",
+    "label": "Solidity"
+   },
+   {
+    "id": "javascript",
+    "label": "JavaScript"
+   },
+   {
+    "id": "three-js",
+    "label": "Three.js"
+   },
+   {
+    "id": "python",
+    "label": "Python"
+   },
+   {
+    "id": "sql",
+    "label": "SQL"
+   },
+   {
+    "id": "6502-6510",
+    "label": "6502 / 6510"
+   },
+   {
+    "id": "sha-256",
+    "label": "SHA-256"
+   },
+   {
+    "id": "go",
+    "label": "Go"
+   },
+   {
+    "id": "webassembly",
+    "label": "WebAssembly"
+   },
+   {
+    "id": "nodejs",
+    "label": "Node.js"
+   },
+   {
+    "id": "typescript",
+    "label": "TypeScript"
+   },
+   {
+    "id": "nextjs",
+    "label": "Next.js"
+   },
+   {
+    "id": "react",
+    "label": "React"
+   },
+   {
+    "id": "aws-lambda",
+    "label": "AWS Lambda"
+   },
+   {
+    "id": "dynamodb",
+    "label": "DynamoDB"
+   },
+   {
+    "id": "aws-bedrock",
+    "label": "AWS Bedrock"
+   },
+   {
+    "id": "claude",
+    "label": "Claude"
+   },
+   {
+    "id": "qualtrics",
+    "label": "Qualtrics"
+   },
+   {
+    "id": "postgresql",
+    "label": "PostgreSQL"
+   },
+   {
+    "id": "prisma",
+    "label": "Prisma"
+   },
+   {
+    "id": "algolia",
+    "label": "Algolia"
+   }
+  ],
+  "platform": [
+   {
+    "id": "ethereum",
+    "label": "Ethereum"
+   },
+   {
+    "id": "web",
+    "label": "Web"
+   },
+   {
+    "id": "aws",
+    "label": "AWS"
+   },
+   {
+    "id": "vercel",
+    "label": "Vercel"
+   }
+  ],
+  "methodology": [
+   {
+    "id": "open-source",
+    "label": "Open source"
+   },
+   {
+    "id": "adversarial-testing",
+    "label": "Adversarial testing"
+   },
+   {
+    "id": "document-analysis",
+    "label": "Document analysis"
+   },
+   {
+    "id": "ai-assisted-development",
+    "label": "AI-assisted development"
+   },
+   {
+    "id": "cross-model-review",
+    "label": "Cross-model review"
+   },
+   {
+    "id": "instrument-design",
+    "label": "Instrument design"
+   },
+   {
+    "id": "conformance-testing",
+    "label": "Conformance testing"
+   },
+   {
+    "id": "multiple-implementations",
+    "label": "Multiple implementations"
+   },
+   {
+    "id": "invariant-testing",
+    "label": "Invariant testing"
+   },
+   {
+    "id": "evidence-custody",
+    "label": "Evidence custody"
+   }
+  ],
+  "lifecycle": [
+   {
+    "id": "planned",
+    "label": "Planned"
+   },
+   {
+    "id": "research",
+    "label": "Research"
+   },
+   {
+    "id": "in-development",
+    "label": "In development"
+   },
+   {
+    "id": "live",
+    "label": "Live"
+   },
+   {
+    "id": "published",
+    "label": "Published"
+   },
+   {
+    "id": "maintained",
+    "label": "Maintained"
+   },
+   {
+    "id": "paused",
+    "label": "Paused"
+   },
+   {
+    "id": "archived",
+    "label": "Archived"
+   }
+  ],
+  "work_kind": [
+   {
+    "id": "software",
+    "label": "Software"
+   },
+   {
+    "id": "artwork",
+    "label": "Artwork"
+   },
+   {
+    "id": "research",
+    "label": "Research"
+   },
+   {
+    "id": "paper",
+    "label": "Paper"
+   },
+   {
+    "id": "essay",
+    "label": "Essay"
+   },
+   {
+    "id": "specification",
+    "label": "Specification"
+   },
+   {
+    "id": "dataset",
+    "label": "Dataset"
+   },
+   {
+    "id": "tool",
+    "label": "Tool"
+   }
+  ],
+  "event_kind": [
+   {
+    "id": "started",
+    "label": "Started"
+   },
+   {
+    "id": "released",
+    "label": "Released"
+   },
+   {
+    "id": "deployed",
+    "label": "Deployed"
+   },
+   {
+    "id": "published",
+    "label": "Published"
+   },
+   {
+    "id": "milestone",
+    "label": "Milestone"
+   },
+   {
+    "id": "version",
+    "label": "Version"
+   },
+   {
+    "id": "reproduced",
+    "label": "Reproduced"
+   },
+   {
+    "id": "planned",
+    "label": "Planned"
+   }
+  ],
+  "evidence_kind": [
+   {
+    "id": "contract",
+    "label": "Contract"
+   },
+   {
+    "id": "repository",
+    "label": "Repository"
+   },
+   {
+    "id": "release",
+    "label": "Release"
+   },
+   {
+    "id": "paper",
+    "label": "Paper"
+   },
+   {
+    "id": "page",
+    "label": "Page"
+   },
+   {
+    "id": "dataset",
+    "label": "Dataset"
+   },
+   {
+    "id": "work",
+    "label": "Work"
+   }
+  ],
+  "relation": [
+   {
+    "id": "references",
+    "label": "References"
+   },
+   {
+    "id": "extends",
+    "label": "Extends"
+   },
+   {
+    "id": "implements",
+    "label": "Implements"
+   },
+   {
+    "id": "documents",
+    "label": "Documents"
+   },
+   {
+    "id": "reproduces",
+    "label": "Reproduces"
+   }
+  ],
+  "check_method": [
+   {
+    "id": "executed",
+    "label": "Ran independently"
+   },
+   {
+    "id": "inspected",
+    "label": "Source inspected"
+   },
+   {
+    "id": "reproduced",
+    "label": "Reproduced independently"
+   },
+   {
+    "id": "recorded",
+    "label": "Dated record"
+   },
+   {
+    "id": "documented",
+    "label": "Documented"
+   },
+   {
+    "id": "reported",
+    "label": "Reported by others"
+   }
+  ]
+ },
+ "collections": [
+  {
+   "id": "discriminology",
+   "name": "Discriminology",
+   "line": "Developing instruments to examine how institutions shape human environments, rooted in the pursuit of racial equity in education.",
+   "since": 2017,
+   "classes": {
+    "domain": [
+     "civic-systems"
+    ],
+    "concept": [
+     "measurement",
+     "equity"
+    ]
+   },
+   "featured": [
+    "civic-systems",
+    "measurement",
+    "equity"
+   ]
+  },
+  {
+   "id": "aeiiea",
+   "name": "AEIIEA",
+   "line": "Studying intelligence and developing infrastructure for preserving evidence and making records of inquiry independently verifiable.",
+   "since": 2025,
+   "classes": {
+    "domain": [
+     "intelligence"
+    ],
+    "concept": [
+     "evidence",
+     "verification"
+    ]
+   },
+   "featured": [
+    "intelligence",
+    "evidence",
+    "verification"
+   ]
+  },
+  {
+   "id": "cypherdao",
+   "name": "CypherDAO",
+   "line": "Exploring computation as an artistic medium, with roots in supporting and preserving the work of Black and Brown creators.",
+   "since": 2020,
+   "classes": {
+    "domain": [
+     "art",
+     "culture"
+    ],
+    "concept": [
+     "computation"
+    ]
+   },
+   "featured": [
+    "art",
+    "computation",
+    "culture"
+   ]
+  }
+ ],
+ "works": [
+  {
+   "id": "discriminology-plus",
+   "kind": "software",
+   "lang": "en",
+   "collections": [
+    "discriminology"
+   ],
+   "title": "Discriminology Plus",
+   "classes": {
+    "domain": [
+     "education",
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "measurement",
+     "education-data"
+    ],
+    "technology": [
+     "javascript",
+     "nextjs",
+     "react",
+     "nodejs",
+     "aws-lambda",
+     "dynamodb",
+     "aws-bedrock",
+     "claude",
+     "qualtrics"
+    ],
+    "platform": [
+     "aws",
+     "vercel",
+     "web"
+    ],
+    "methodology": [
+     "instrument-design"
+    ]
+   },
+   "featured": [
+    "measurement",
+    "education-data",
+    "instrument-design"
+   ],
+   "links": [
+    {
+     "label": "See",
+     "url": "https://www.discriminology.com/",
+     "text": "Discriminology, the organisation"
+    },
+    {
+     "label": "Read",
+     "url": "https://www.discriminology.com/architecture",
+     "text": "how the platform is built (background)"
+    },
+    {
+     "label": "Read",
+     "url": "https://marzee.co/case-studies/di-plus-ai-survey-insights",
+     "text": "Marzee's case study of the platform"
+    },
+    {
+     "label": "See",
+     "url": "https://wegomajor.com/",
+     "text": "Major, design and software engineering, wegomajor.com"
+    },
+    {
+     "label": "See",
+     "url": "https://marzee.co/",
+     "text": "Marzee, design and software engineering, marzee.co"
+    }
+   ],
+   "summary": "Structured survey measurement, analytics and AI-assisted interpretation.",
+   "description": "Discriminology Plus is designed for schools and community leaders. It separates survey administration from measurement and interpretation: structured survey data is used for analytical measures, visualization and AI-assisted insights. By DeMar Pitman's account, it is in operation and accessible to partners, and it is being refactored from the Culturally Affirming Climate Survey toward multiple instruments.",
+   "lifecycle": "maintained",
+   "credits": "Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. By his account, it was developed in close partnership with Village of Wisdom and its Culturally Affirming Climate Survey."
+  },
+  {
+   "id": "school-report-cards",
+   "kind": "software",
+   "lang": "en",
+   "collections": [
+    "discriminology"
+   ],
+   "title": "School Report Cards",
+   "classes": {
+    "domain": [
+     "education",
+     "data-and-information"
+    ],
+    "concept": [
+     "disparity-measures",
+     "school-discipline",
+     "education-data",
+     "measurement",
+     "data-pipelines"
+    ],
+    "technology": [
+     "typescript",
+     "nextjs",
+     "react",
+     "sql",
+     "postgresql",
+     "prisma",
+     "algolia"
+    ],
+    "platform": [
+     "aws",
+     "vercel",
+     "web"
+    ]
+   },
+   "featured": [
+    "disparity-measures",
+    "school-discipline",
+    "education-data"
+   ],
+   "links": [
+    {
+     "label": "Open",
+     "url": "https://k12.discriminology.com/",
+     "text": "School Report Cards, k12.discriminology.com"
+    },
+    {
+     "label": "See",
+     "url": "https://www.discriminology.com/",
+     "text": "Discriminology, the organisation"
+    },
+    {
+     "label": "Read",
+     "url": "https://www.mic.com/impact/discriminology-founder-demar-pitman-wants-to-educate-parents-about-school-discrimination-18732239",
+     "text": "the 2019 Mic profile"
+    },
+    {
+     "label": "See",
+     "url": "https://wegomajor.com/",
+     "text": "Major, design and software engineering, wegomajor.com"
+    },
+    {
+     "label": "See",
+     "url": "https://marzee.co/",
+     "text": "Marzee, design and software engineering, marzee.co"
+    }
+   ],
+   "summary": "School-level reporting on educational opportunity, discipline and disparities.",
+   "description": "Discriminology describes School Report Cards as a national public measurement platform that translates publicly available education data into consistent, comparable indicators across schools and communities. By DeMar Pitman's account, it is one continuing work, built in several generations since Discriminology's beta site, which a 2019 profile in Mic described as letting people look up schools and districts and see rates of disciplinary action by race and gender.",
+   "lifecycle": "live",
+   "credits": "Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. By his account, School Report Cards and related Discriminology work have involved community-based organizations, the Schott Foundation and organizations in its Opportunity to Learn network."
+  },
+  {
+   "id": "educational-equity-data-commons",
+   "kind": "software",
+   "lang": "en",
+   "collections": [
+    "discriminology"
+   ],
+   "title": "Educational Equity Data Commons",
+   "classes": {
+    "domain": [
+     "education",
+     "data-and-information"
+    ],
+    "concept": [
+     "education-data",
+     "disparity-measures",
+     "data-pipelines"
+    ],
+    "technology": [
+     "python",
+     "sql"
+    ],
+    "methodology": [
+     "open-source"
+    ]
+   },
+   "featured": [
+    "disparity-measures",
+    "python",
+    "open-source"
+   ],
+   "links": [
+    {
+     "label": "See",
+     "url": "https://github.com/Discriminology/Educational-Equity-Data-Commons",
+     "text": "the public repository"
+    }
+   ],
+   "summary": "Open-source data processing for district-level education disparity measures.",
+   "description": "A data pipeline for the U.S. Department of Education's Civil Rights Data Collection, covering the school years 2011–12, 2013–14, 2015–16 and 2017–18. It cleans and standardizes the files across years, aggregates schools into districts, and computes rates, risk ratios between student groups and a dissimilarity score for each district, with flags for statistical significance. The code is public under the GNU Affero General Public License, version 3; its history runs from July 2020 to July 2022.",
+   "lifecycle": "published",
+   "credits": "Most of the pipeline was written by Asna Ansari, by the repository's public history. It follows ProPublica's Miseducation methodology for small counts, and uses data from the U.S. Department of Education's Office for Civil Rights and school locations from the National Center for Education Statistics."
+  },
+  {
+   "id": "racial-equity-matrix",
+   "kind": "tool",
+   "lang": "en",
+   "collections": [
+    "discriminology"
+   ],
+   "title": "Racial Equity Matrix",
+   "classes": {
+    "domain": [
+     "education",
+     "civic-systems"
+    ],
+    "concept": [
+     "racial-equity",
+     "measurement",
+     "assessment"
+    ],
+    "methodology": [
+     "instrument-design"
+    ]
+   },
+   "featured": [
+    "racial-equity",
+    "measurement",
+    "education"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://cdn.ofn.org/uploads/2022/02/24093012/REM-Informational-v0.2.2.1.pdf",
+     "text": "the Racial Equity Matrix overview, hosted by Opportunity Finance Network"
+    },
+    {
+     "label": "Read",
+     "url": "https://www.reinvestment.com/insights/centering-equity-in-education/",
+     "text": "Reinvestment Fund's account, Centering Equity in Education"
+    },
+    {
+     "label": "Read",
+     "url": "https://www.liifund.org/research/inspiration-from-the-field-education-impact-tool-and-its-effects-on-our-lending/",
+     "text": "the Low Income Investment Fund's account of piloting it"
+    },
+    {
+     "label": "Read",
+     "url": "https://nextcity.org/urbanist-news/is-there-a-formula-to-creating-an-anti-racist-school",
+     "text": "Next City's coverage"
+    }
+   ],
+   "summary": "A research-informed framework assessing institutional commitments to educational equity.",
+   "description": "The Racial Equity Matrix is a framework developed in 2018 by Discriminology, Village of Wisdom and we are, with eight community development financial institutions (CDFIs). It is organized around ten equity focus areas and four lenses on an institution's commitments, with structured assessment and conversation materials meant to inform discussions about investing in schools. Its published overview names Resources among the four lenses; its screening tool names Incentives in that place. Participating lenders have since described piloting it with school borrowers and adapting elements of it. These accounts show collaboration, piloting and adaptation; they do not show validated measurement or effects on students.",
+   "lifecycle": "published",
+   "credits": "Developed by Discriminology, Village of Wisdom and we are, with eight CDFIs, among them Reinvestment Fund and the Low Income Investment Fund. DeMar Pitman's contributions, by his account, included research, conceptual development, indicator and instrument design, technical prototyping, implementation, and demonstrations during workshops."
+  },
+  {
+   "id": "humanizing-student-success-systems",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [
+    "discriminology"
+   ],
+   "title": "Humanizing Student Success Systems",
+   "classes": {
+    "domain": [
+     "education",
+     "culture"
+    ],
+    "concept": [
+     "student-support-systems",
+     "systems-thinking",
+     "ecological-systems-theory",
+     "education-data"
+    ]
+   },
+   "featured": [
+    "student-support-systems",
+    "systems-thinking",
+    "education-data"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://www.linkedin.com/pulse/humanizing-student-success-systems-key-takeaways-from-demar-pitman-jyouf",
+     "text": "on LinkedIn"
+    },
+    {
+     "label": "Read",
+     "url": "https://demarpitman.substack.com/p/humanizing-student-success-systems",
+     "text": "on Substack"
+    }
+   ],
+   "summary": "Student support systems viewed through context, equity and ecological systems thinking.",
+   "description": "Subtitled \"Key Takeaways from the GRAD Partnership Convening\", the essay reflects on Multi-Tiered System of Supports and Student Success Systems: humanizing data, collaboration across teams, equity and cultural competency, community engagement, and an ecological systems perspective.",
+   "lifecycle": "published"
+  },
+  {
+   "id": "education-decision-context",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [
+    "discriminology",
+    "aeiiea"
+   ],
+   "title": "A System of Record for Education Decision Context",
+   "classes": {
+    "domain": [
+     "education",
+     "civic-systems"
+    ],
+    "concept": [
+     "decision-context",
+     "education-governance"
+    ]
+   },
+   "featured": [
+    "decision-context",
+    "education-governance",
+    "education"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://www.linkedin.com/pulse/system-record-education-decision-context-d%CE%BEmar--t1ece",
+     "text": "on LinkedIn"
+    }
+   ],
+   "summary": "Preserving the reasoning and conditions behind institutional decisions.",
+   "description": "The essay proposes that education communities keep a durable, cumulative record of how institutional decisions are made, including the conditions, discretion and participation behind them, as civic infrastructure rather than a technical tool.",
+   "lifecycle": "published"
+  },
+  {
+   "id": "record-contract",
+   "kind": "tool",
+   "lang": "en",
+   "collections": [
+    "aeiiea"
+   ],
+   "title": "Record contract and checker",
+   "classes": {
+    "domain": [
+     "artificial-intelligence",
+     "data-and-information"
+    ],
+    "concept": [
+     "open-spec",
+     "offline-checker",
+     "verification",
+     "sealed-records",
+     "trusted-timestamps",
+     "evidence-infrastructure"
+    ],
+    "technology": [
+     "javascript",
+     "nodejs",
+     "go",
+     "webassembly",
+     "sha-256"
+    ],
+    "platform": [
+     "web"
+    ],
+    "methodology": [
+     "conformance-testing",
+     "open-source",
+     "multiple-implementations",
+     "cross-model-review",
+     "ai-assisted-development"
+    ]
+   },
+   "featured": [
+    "open-spec",
+    "offline-checker",
+    "conformance-testing"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://github.com/AEIIEA/record-contract",
+     "text": "the contract, checker and conformance cases, github.com/AEIIEA/record-contract"
+    },
+    {
+     "label": "Check",
+     "url": "https://explorer.aeiiea.io/verify",
+     "text": "explorer.aeiiea.io/verify"
+    },
+    {
+     "label": "See",
+     "url": "https://explorer.aeiiea.io/verify/releases.json",
+     "text": "the checker's releases"
+    }
+   ],
+   "summary": "A local checker for evidence bundles and their cryptographic commitments.",
+   "description": "aeiiea-verify is a checker that opens a record's evidence bundle in the visitor's own browser, compares the bundle's bytes with the fingerprints it carries and with the applicable schema and instrument checks, and reports which checks pass and which could not be completed. In sampled browser tests it made no upload after loading. Since 9 December 2026, the written contract, the checker's source, a package of 231 conformance test cases and the release manifest are public in AEIIEA's record-contract repository; the producer implementations and the complete research archive are not part of that release. Five further checkers, all written by AI models from the published package, agree with it on all 231 cases. Each case carries the answer a correct checker must give, and none of those five checkers is in the repository. Since 14 October 2026, an outside timestamp authority has timestamped lists of the archive's index files; such a timestamp shows that a list existed by that time.",
+   "lifecycle": "live"
+  },
+  {
+   "id": "symposium",
+   "kind": "software",
+   "lang": "en",
+   "collections": [
+    "aeiiea"
+   ],
+   "title": "Symposium and the Explorer",
+   "classes": {
+    "domain": [
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "ai-evaluation",
+     "multi-model-systems",
+     "sealed-records"
+    ],
+    "technology": [
+     "javascript",
+     "three-js"
+    ],
+    "platform": [
+     "web"
+    ],
+    "methodology": [
+     "ai-assisted-development",
+     "cross-model-review"
+    ]
+   },
+   "featured": [
+    "ai-evaluation",
+    "multi-model-systems",
+    "sealed-records"
+   ],
+   "links": [
+    {
+     "label": "Check",
+     "url": "https://explorer.aeiiea.io/",
+     "text": "the Explorer, explorer.aeiiea.io"
+    },
+    {
+     "label": "Read",
+     "url": "https://explorer.aeiiea.io/trust",
+     "text": "what the records do and do not establish"
+    }
+   ],
+   "summary": "Structured multi-model evaluation and verifiable research records.",
+   "description": "Symposium is AEIIEA's private structured multi-model evaluation harness, designed to examine model responses and judgment through defined interaction protocols. Its structured multi-model evaluation sessions produce evaluation records; auditing and narration are available in sessions, not present in every record. The Explorer is the public, read-only site where anyone can read those evaluation records and check each against its recorded commitment. Such a check shows consistency with that commitment; it does not show that what a record says is true, or who published it.",
+   "lifecycle": "live"
+  },
+  {
+   "id": "atlas-agora",
+   "kind": "research",
+   "lang": "en",
+   "collections": [
+    "aeiiea"
+   ],
+   "title": "Atlas and Agora",
+   "classes": {
+    "domain": [
+     "education",
+     "civic-systems",
+     "data-and-information",
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "education-governance",
+     "decision-context",
+     "provenance",
+     "education-data",
+     "evidence-infrastructure",
+     "digital-preservation",
+     "computational-preservation"
+    ],
+    "methodology": [
+     "document-analysis",
+     "cross-model-review",
+     "ai-assisted-development",
+     "evidence-custody"
+    ]
+   },
+   "featured": [
+    "education-governance",
+    "decision-context",
+    "provenance"
+   ],
+   "links": [],
+   "summary": "Research into the public record of how education decisions are made.",
+   "description": "Atlas and Agora investigate how the public records of education governance can be collected, preserved and organized to make institutional decision-making more accessible. Agora develops methods and instruments for capturing documentary evidence, while Atlas organizes that evidence around places, institutions, authority and historical change. Research datasets and collection tools exist, with separate AI-assisted assessments of sampled records and methods. The proposed integration with AEIIEA's shared record infrastructure remains under development.",
+   "lifecycle": "research",
+   "credits": "Led by DeMar Pitman, with AI research agents under his direction and outside AI review. That review is not human peer review."
+  },
+  {
+   "id": "epistemic-engine",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [
+    "aeiiea"
+   ],
+   "title": "Epistemic Engine",
+   "classes": {
+    "domain": [
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "multi-model-systems",
+     "ai-evaluation"
+    ]
+   },
+   "featured": [
+    "multi-model-systems",
+    "ai-evaluation",
+    "artificial-intelligence"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://aeiiea.org/blog/epistemic-engine",
+     "text": "aeiiea.org"
+    }
+   ],
+   "summary": "An essay on separating roles within a structured multi-model system.",
+   "description": "The essay describes a structured multi-model system in which separate models argue, audit the exchange and narrate it, with no model able to see the whole. It argues that separating generation, evaluation, interpretation and governance keeps a multi-model conversation from converging too quickly on fluent but ungrounded claims.",
+   "lifecycle": "published"
+  },
+  {
+   "id": "structural-invariants",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [
+    "aeiiea"
+   ],
+   "title": "Structural Invariants",
+   "classes": {
+    "domain": [
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "multi-model-systems"
+    ],
+    "methodology": [
+     "invariant-testing",
+     "adversarial-testing"
+    ]
+   },
+   "featured": [
+    "invariant-testing",
+    "adversarial-testing",
+    "multi-model-systems"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://aeiiea.org/blog/structural-invariants",
+     "text": "aeiiea.org"
+    }
+   ],
+   "summary": "An essay on testing multi-model systems by what must always hold.",
+   "description": "Describes testing the core of a multi-model dialogue system by its invariants: events in strict order, turn counts that match the transcript, costs that reconcile, and limits that stay bounded. It also describes stopping the system at awkward moments to confirm that nothing is left in an inconsistent state.",
+   "lifecycle": "published"
+  },
+  {
+   "id": "chaos-engineering",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [
+    "aeiiea"
+   ],
+   "title": "Chaos Engineering",
+   "classes": {
+    "domain": [
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "agentic-systems",
+     "ai-evaluation"
+    ]
+   },
+   "featured": [
+    "agentic-systems",
+    "ai-evaluation",
+    "artificial-intelligence"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://aeiiea.org/blog/blog-post-title-three-y3peb-4lwnz-6wacb",
+     "text": "aeiiea.org"
+    }
+   ],
+   "summary": "An essay on stress-testing judgment in autonomous AI systems.",
+   "description": "Argues that systems which perceive, decide and act face attacks on interpretation rather than on code, such as prompt injection and poisoned context. It proposes applying that pressure deliberately, before the world does, and measuring a system by how wisely it declines to act.",
+   "lifecycle": "published"
+  },
+  {
+   "id": "the-chamber",
+   "kind": "artwork",
+   "lang": "en",
+   "collections": [
+    "cypherdao"
+   ],
+   "title": "The Chamber",
+   "classes": {
+    "domain": [
+     "art",
+     "computing"
+    ],
+    "concept": [
+     "commodore-64",
+     "emulation",
+     "generative-art",
+     "on-chain-art"
+    ],
+    "technology": [
+     "solidity",
+     "6502-6510",
+     "python"
+    ],
+    "platform": [
+     "ethereum",
+     "web"
+    ]
+   },
+   "featured": [
+    "commodore-64",
+    "emulation",
+    "ethereum"
+   ],
+   "links": [
+    {
+     "label": "See",
+     "url": "https://chamber64.com/",
+     "text": "chamber64.com"
+    },
+    {
+     "label": "Play",
+     "url": "https://chamber64.com/machine/",
+     "text": "the Machine, its interactive environment"
+    },
+    {
+     "label": "Read",
+     "url": "https://chamber64.com/black-paper-00/",
+     "text": "Black Paper 00"
+    },
+    {
+     "label": "See",
+     "url": "https://github.com/DeMEdPit/the-chamber",
+     "text": "the source repository"
+    },
+    {
+     "label": "Check",
+     "url": "https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/machine/verify.py",
+     "text": "verification code"
+    },
+    {
+     "label": "See",
+     "url": "https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/machine/catalogue.json",
+     "text": "machine catalogue"
+    },
+    {
+     "label": "Check",
+     "url": "https://etherscan.io/address/0x75FD5A9c4440c38561A0099B216F825b7C6db924",
+     "text": "the contract on Etherscan"
+    },
+    {
+     "label": "Check",
+     "url": "https://onchainchecker.xyz/collection/ethereum/0x75fd5a9c4440c38561a0099b216f825b7c6db924/20",
+     "text": "token 20 on Onchain Checker"
+    }
+   ],
+   "summary": "A Commodore 64 artwork with block-derived room variation.",
+   "description": "The Chamber is a collection of 64 tokens sharing one Commodore 64 program, with fixed token traits and room parameters derived from Ethereum block data. The tokens were minted after the contract was deployed, and the collection was then locked, closing the minting role. Token pages assemble the preserved emulator and program from chain state; two sampled pages were run offline.",
+   "lifecycle": "published",
+   "credits": "The Tony demo is by Maciej Małecki, Rafał Dudek and Sami Juntunen. nopsta stored the emulator on Ethereum in 2022; The Chamber was created independently afterwards."
+  },
+  {
+   "id": "perception-chamber",
+   "kind": "artwork",
+   "lang": "en",
+   "collections": [
+    "cypherdao"
+   ],
+   "title": "Perception Chamber Canary",
+   "classes": {
+    "domain": [
+     "art",
+     "artificial-intelligence",
+     "computing"
+    ],
+    "concept": [
+     "perceptron",
+     "machine-learning",
+     "deterministic-replay",
+     "commodore-64",
+     "emulation",
+     "on-chain-art"
+    ],
+    "technology": [
+     "solidity",
+     "6502-6510",
+     "python"
+    ],
+    "platform": [
+     "ethereum",
+     "web"
+    ]
+   },
+   "featured": [
+    "perceptron",
+    "deterministic-replay",
+    "ethereum"
+   ],
+   "links": [
+    {
+     "label": "Play",
+     "url": "https://chamber64.com/machine/",
+     "text": "the Machine, a shared interactive environment"
+    },
+    {
+     "label": "Read",
+     "url": "https://chamber64.com/black-paper-01/",
+     "text": "Black Paper 01"
+    },
+    {
+     "label": "See",
+     "url": "https://listofaimodelsthatarefullyonchain.com/",
+     "text": "an external registry of on-chain AI models"
+    },
+    {
+     "label": "Check",
+     "url": "https://github.com/incarterseyes/listofaimodelsthatarefullyonchain/blob/bd0af8d3d7d3ef35e4d7e31a7a293673cac42107/models/perception-chamber-canary.json",
+     "text": "the accepted registry entry"
+    },
+    {
+     "label": "Check",
+     "url": "https://etherscan.io/address/0x6f54E1aAE0E9A679A52e5E733645cB11e0cE6127",
+     "text": "the contract on Etherscan"
+    },
+    {
+     "label": "Check",
+     "url": "https://onchainchecker.xyz/collection/ethereum/0x6f54e1aae0e9a679a52e5e733645cb11e0ce6127/1",
+     "text": "token 1 on Onchain Checker"
+    }
+   ],
+   "summary": "A small learner whose saved revisions are replay-checked on Ethereum.",
+   "description": "Perception Chamber Canary is a single-token artwork in which a Commodore 64 program uses a perceptron with 80 inputs, 10 actions and 800 signed weights. The program runs in an emulator in the browser; an Ethereum contract replays submitted lessons and checks the derived state before accepting a new revision. When its lineage was read on 4 December 2026, it held 94 lessons across three saved revisions. That record does not show who produced the lessons, or that the Commodore 64 program computes exactly as the contract does.",
+   "lifecycle": "published",
+   "credits": "nopsta stored the emulator on Ethereum in 2022; The Chamber was created independently afterwards."
+  },
+  {
+   "id": "openroms-pressing-1",
+   "kind": "software",
+   "lang": "en",
+   "collections": [
+    "cypherdao"
+   ],
+   "title": "OpenROMs — Pressing 1",
+   "classes": {
+    "domain": [
+     "computing"
+    ],
+    "concept": [
+     "open-firmware",
+     "computational-preservation",
+     "verification",
+     "commodore-64"
+    ],
+    "technology": [
+     "solidity",
+     "6502-6510"
+    ],
+    "platform": [
+     "ethereum"
+    ]
+   },
+   "featured": [
+    "open-firmware",
+    "computational-preservation",
+    "ethereum"
+   ],
+   "links": [
+    {
+     "label": "See",
+     "url": "https://github.com/DeMEdPit/openroms-ethereum-pressing-1",
+     "text": "the public repository"
+    },
+    {
+     "label": "Check",
+     "url": "https://etherscan.io/address/0xE0a71d57FB514C8f5793e26937559935350b3406",
+     "text": "the contract on Etherscan"
+    },
+    {
+     "label": "See",
+     "url": "https://x.com/CypherDAO",
+     "text": "CypherDAO on X"
+    }
+   ],
+   "summary": "C64 firmware built from the OpenROMs project, as a locked release on Ethereum.",
+   "description": "A locked release on Ethereum of three ROM images for a Commodore 64 compatible machine: KERNAL, BASIC and the character generator, built from the OpenROMs project at a named git commit, as the release's own on-chain readme says. The release holds seven parts, among them the ROMs, the build closure, the licences and its evidence; its own integrity checks pass, and its compiled program has no function that can change it. It is a separate release from the emulator The Chamber's pages run.",
+   "lifecycle": "published",
+   "credits": "The firmware is the OpenROMs project's work; this release stores a build of it, at the upstream commit its on-chain readme names (ad178dbe4d48cd6a317737a8e0e7e662f7e33d32). The release itself was made by CypherDAO."
+  },
+  {
+   "id": "black-paper-00-genesis",
+   "kind": "paper",
+   "lang": "en",
+   "collections": [
+    "cypherdao"
+   ],
+   "title": "Black Paper 00: Genesis",
+   "classes": {
+    "domain": [
+     "art",
+     "computing"
+    ],
+    "concept": [
+     "commodore-64",
+     "emulation",
+     "generative-art"
+    ],
+    "platform": [
+     "ethereum"
+    ]
+   },
+   "featured": [
+    "commodore-64",
+    "generative-art",
+    "ethereum"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://chamber64.com/black-paper-00/",
+     "text": "the web edition"
+    },
+    {
+     "label": "Read",
+     "url": "https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/black-paper-00/paper.md",
+     "text": "the paper's source, at a fixed revision"
+    }
+   ],
+   "summary": "A technical paper on The Chamber's program, room generation and authored behavior.",
+   "description": "The paper describes the original Chamber's token traits, block-derived program parameters and authored character behavior. It discusses the shift from sound-chip-derived randomness to a seeded mechanism and distinguishes emulator testing from untested physical hardware. The deployed collection was minted after contract creation and then locked; the linked paper's constructor-minting statement is inaccurate.",
+   "lifecycle": "published"
+  },
+  {
+   "id": "black-paper-01-perception",
+   "kind": "paper",
+   "lang": "en",
+   "collections": [
+    "cypherdao"
+   ],
+   "title": "Black Paper 01: Perception",
+   "classes": {
+    "domain": [
+     "art",
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "perceptron",
+     "machine-learning",
+     "deterministic-replay",
+     "provenance",
+     "commodore-64"
+    ],
+    "platform": [
+     "ethereum"
+    ]
+   },
+   "featured": [
+    "perceptron",
+    "deterministic-replay",
+    "provenance"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://chamber64.com/black-paper-01/",
+     "text": "the web edition"
+    },
+    {
+     "label": "Read",
+     "url": "https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/black-paper-01/paper.md",
+     "text": "the paper's source, at a fixed revision"
+    }
+   ],
+   "summary": "A technical paper on portable learned state and replay-checked learning.",
+   "description": "The paper describes an 80-input, 10-output perceptron and its serialized state. It discusses the proposed integrity boundary between the Commodore 64 runtime, reference implementation and Ethereum, as well as prior art and limits of the claims.",
+   "lifecycle": "published"
+  },
+  {
+   "id": "taxonomy",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [
+    "cypherdao"
+   ],
+   "title": "Toward a Shared Language for On-Chain Art",
+   "classes": {
+    "domain": [
+     "art",
+     "culture"
+    ],
+    "concept": [
+     "on-chain-art",
+     "taxonomy",
+     "cryptography"
+    ],
+    "platform": [
+     "ethereum"
+    ]
+   },
+   "featured": [
+    "on-chain-art",
+    "taxonomy",
+    "ethereum"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://x.com/CypherDAO/status/2086637952482865318",
+     "text": "the article on X"
+    },
+    {
+     "label": "See",
+     "url": "https://x.com/CypherDAO",
+     "text": "CypherDAO on X"
+    }
+   ],
+   "summary": "A non-hierarchical taxonomy of how art relates to Ethereum.",
+   "description": "A working draft, version 0.1, proposing six descriptive, non-hierarchical axes for how a work of art relates to Ethereum, and class labels for common regions of that space. Written by DeMar Pitman and published through CypherDAO, it benefited from community critique, feedback and suggestions.",
+   "lifecycle": "published"
+  },
+  {
+   "id": "ethereum-cultural-escape-valve",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [
+    "cypherdao"
+   ],
+   "title": "Ethereum and the Cultural Escape Valve",
+   "classes": {
+    "domain": [
+     "culture",
+     "art"
+    ],
+    "platform": [
+     "ethereum"
+    ]
+   },
+   "featured": [
+    "culture",
+    "art",
+    "ethereum"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://x.com/CypherDAO/status/1994829591861760471",
+     "text": "the article on X"
+    }
+   ],
+   "summary": "Why culture is moving into computational systems, with Ethereum as medium and memory.",
+   "description": "Published through CypherDAO. The essay argues that when established institutions cannot absorb new cultural forms, culture moves into new containers, and that Ethereum serves as both a new artistic medium and a new memory system, supporting new forms of patronage. Its comparison with Renaissance patronage is an interpretive argument.",
+   "lifecycle": "published"
+  },
+  {
+   "id": "agenticity",
+   "kind": "software",
+   "lang": "en",
+   "collections": [],
+   "title": "Agenticity",
+   "classes": {
+    "domain": [
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "agent-simulation",
+     "agency",
+     "cognitive-load",
+     "particle-system"
+    ],
+    "technology": [
+     "javascript",
+     "three-js"
+    ],
+    "platform": [
+     "web"
+    ]
+   },
+   "featured": [
+    "agent-simulation",
+    "agency",
+    "three-js"
+   ],
+   "links": [
+    {
+     "label": "Play",
+     "url": "https://agenticity.io/",
+     "text": "agenticity.io"
+    }
+   ],
+   "summary": "An interactive simulation exploring attention, opportunity and agency.",
+   "description": "Agenticity is a single-page simulation that runs in the browser. An explorer acts in a small world while three quantities change: attention, opportunity and pressure; the page's own equations define agency as attention multiplied by effective opportunity. Its author describes it as a cognitive playground, made as a way to think.",
+   "lifecycle": "live",
+   "credits": "Uses three.js and KaTeX. Its noise function is based on simplex-noise by Jonas Wagner. Its pressure model draws on the Yerkes–Dodson law (1908)."
+  },
+  {
+   "id": "accelerationism-racial-equity",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [],
+   "title": "Accelerationism, Racial Equity, and the Need for Thoughtful Technological Progress",
+   "classes": {
+    "domain": [
+     "artificial-intelligence",
+     "civic-systems"
+    ],
+    "concept": [
+     "racial-equity",
+     "algorithmic-bias"
+    ]
+   },
+   "featured": [
+    "artificial-intelligence",
+    "racial-equity",
+    "algorithmic-bias"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://www.linkedin.com/pulse/accelerationism-racial-equity-need-thoughtful-progress-demar-pitman-o021f",
+     "text": "on LinkedIn"
+    }
+   ],
+   "summary": "An essay on technological progress, racial equity and accountability.",
+   "description": "The author's 2024 argument that technological progress need not be halted but should center racial equity: inclusive AI, ethical oversight, and the involvement of marginalized communities in designing and governing decentralized systems. It is a perspective, not an empirical study.",
+   "lifecycle": "published"
+  },
+  {
+   "id": "build-what-you-believe-should-exist",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [],
+   "title": "Build What You Believe Should Exist",
+   "classes": {
+    "domain": [
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "agency"
+    ]
+   },
+   "featured": [
+    "artificial-intelligence",
+    "agency"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://demarpitman.substack.com/p/build-what-you-believe-should-exist",
+     "text": "on Substack"
+    }
+   ],
+   "summary": "AI-assisted development, creative agency and the changing economics of imagination.",
+   "description": "Subtitled \"The Changing Economics of Imagination\", the essay argues that AI-assisted development narrows the distance between imagining a system and building a first version of it, and encourages testing ideas against reality and with the people they serve, rather than waiting for funding to validate them first.",
+   "lifecycle": "published"
+  },
+  {
+   "id": "unseen-rhythms",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [],
+   "title": "Unseen Rhythms: Navigating the Hidden Systems of Life",
+   "classes": {
+    "concept": [
+     "systems-thinking",
+     "agency"
+    ]
+   },
+   "featured": [
+    "systems-thinking",
+    "agency"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://www.linkedin.com/pulse/unseen-rhythms-navigating-hidden-systems-life-demar-pitman-gurve/",
+     "text": "on LinkedIn"
+    }
+   ],
+   "summary": "Why the systems that shape daily life are hard to see, and why seeing them matters.",
+   "description": "An essay on the natural and human-made systems that guide everyday actions, decisions and perceptions; on why people tend not to notice them; and on why recognizing them is needed to make informed decisions and exercise agency.",
+   "lifecycle": "published"
+  },
+  {
+   "id": "foundation-models-nonlinear-mind",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [],
+   "title": "How I Use Foundation Models to Give Structure to a Nonlinear Mind",
+   "classes": {
+    "domain": [
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "multi-model-systems"
+    ]
+   },
+   "featured": [
+    "artificial-intelligence",
+    "multi-model-systems"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://www.linkedin.com/pulse/how-i-use-foundation-models-give-structure-nonlinear-mind-d%CE%BEmar--vb7me/",
+     "text": "on LinkedIn"
+    }
+   ],
+   "summary": "Using several foundation models side by side as scaffolding for nonlinear thought.",
+   "description": "A first-person account, from November 2025, of using several foundation models side by side as cognitive scaffolding, moving one idea through them in what the essay calls a cognitive relay. Its descriptions of the models are the author's account at the time, not benchmarks.",
+   "lifecycle": "published"
+  }
+ ],
+ "events": [
+  {
+   "id": "eedc-earliest-commit",
+   "date": "2020-07-04",
+   "precision": "day",
+   "kind": "started",
+   "text": "The public repository's earliest commit carries this date.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "label": "The public repository",
+     "url": "https://github.com/Discriminology/Educational-Equity-Data-Commons",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Cloned the public repository and read its commit history.",
+      "scope": "Commit dates are set by the author's own computer.",
+      "result": "219 commits, from 4 July 2020 to 18 July 2022."
+     }
+    }
+   ],
+   "work": "educational-equity-data-commons"
+  },
+  {
+   "id": "eedc-licensed",
+   "date": "2020-09-25",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "The repository's history shows the GNU Affero General Public License, version 3, added on this day.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "label": "The public repository",
+     "url": "https://github.com/Discriminology/Educational-Equity-Data-Commons",
+     "check": {
+      "date": "2026-12-03",
+      "method": "inspected",
+      "how": "Cloned the public repository and read its LICENSE file and the commit that added it.",
+      "scope": "The date is the commit's own.",
+      "result": "The LICENSE file is the GNU Affero General Public License, version 3. The commit that added it is dated 25 September 2020."
+     }
+    }
+   ],
+   "work": "educational-equity-data-commons"
+  },
+  {
+   "id": "eedc-latest-change",
+   "date": "2022-07-18",
+   "precision": "day",
+   "kind": "version",
+   "text": "The latest change in the public repository carries this date.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "label": "The public repository",
+     "url": "https://github.com/Discriminology/Educational-Equity-Data-Commons",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Cloned the public repository and read its commit history.",
+      "scope": "Commit dates are set by the author's own computer.",
+      "result": "The latest commit, an update to the README, is dated 18 July 2022."
+     }
+    }
+   ],
+   "work": "educational-equity-data-commons"
+  },
+  {
+   "id": "rem-developed",
+   "date": "2018",
+   "precision": "year",
+   "kind": "milestone",
+   "text": "Discriminology, Village of Wisdom and we are worked with eight CDFIs to develop the Racial Equity Matrix.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The overview, page 7",
+     "url": "https://cdn.ofn.org/uploads/2022/02/24093012/REM-Informational-v0.2.2.1.pdf"
+    },
+    {
+     "kind": "page",
+     "label": "Reinvestment Fund's account",
+     "url": "https://www.reinvestment.com/insights/centering-equity-in-education/"
+    }
+   ],
+   "work": "racial-equity-matrix"
+  },
+  {
+   "id": "rem-reinvestment-account",
+   "date": "2021-09-20",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "Reinvestment Fund published an account of the collaborative and of the matrix's development.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "Centering Equity in Education",
+     "url": "https://www.reinvestment.com/insights/centering-equity-in-education/"
+    }
+   ],
+   "work": "racial-equity-matrix"
+  },
+  {
+   "id": "rem-liif-account",
+   "date": "2022-01-12",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "The Low Income Investment Fund described piloting the matrix with school borrowers and building elements of it into its Education Impact Tool.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "Inspiration from the Field",
+     "url": "https://www.liifund.org/research/inspiration-from-the-field-education-impact-tool-and-its-effects-on-our-lending/"
+    }
+   ],
+   "work": "racial-equity-matrix"
+  },
+  {
+   "id": "humanizing-student-success-systems-published",
+   "date": "2023-11-08",
+   "precision": "day",
+   "kind": "published",
+   "text": "Published on LinkedIn.",
+   "evidence": [
+    {
+     "kind": "page",
+     "url": "https://www.linkedin.com/pulse/humanizing-student-success-systems-key-takeaways-from-demar-pitman-jyouf"
+    }
+   ],
+   "work": "humanizing-student-success-systems"
+  },
+  {
+   "id": "education-decision-context-published",
+   "date": "2025-12-26",
+   "precision": "day",
+   "kind": "published",
+   "text": "Published on LinkedIn.",
+   "evidence": [
+    {
+     "kind": "page",
+     "url": "https://www.linkedin.com/pulse/system-record-education-decision-context-d%CE%BEmar--t1ece"
+    }
+   ],
+   "work": "education-decision-context"
+  },
+  {
+   "id": "record-format-1-0-0",
+   "date": "2026-02-19",
+   "precision": "day",
+   "kind": "version",
+   "text": "Record format 1.0.0 carries this date in the project's public history.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The project's public history",
+     "url": "https://explorer.aeiiea.io/api/readout/history",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the public history file and found the entry titled \"schema 1.0.0\".",
+      "scope": "The date is the project's own record. The document the entry cites is in a repository that is not public.",
+      "result": "The entry is dated 19 February 2026. Formats 1.1.0, 1.2.0 and 1.3.0 follow on 1, 15 and 18 March 2026."
+     }
+    }
+   ],
+   "work": "record-contract"
+  },
+  {
+   "id": "checker-dated-from",
+   "date": "2026-10-13",
+   "precision": "day",
+   "kind": "version",
+   "text": "The checker, then numbered 0.2.0, is dated from this day in the project's public release list.",
+   "evidence": [
+    {
+     "kind": "release",
+     "label": "The checker's release list",
+     "url": "https://explorer.aeiiea.io/verify/releases.json",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the note at the head of the public release list.",
+      "scope": "The date is the list's own. The list adds that the code changed under that number until numbered releases began.",
+      "result": "The list says the checker called itself 0.2.0 from 13 October 2026."
+     }
+    },
+    {
+     "kind": "page",
+     "label": "The project's public history",
+     "url": "https://explorer.aeiiea.io/api/readout/history",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the public history file's entries for 13 October 2026.",
+      "result": "An entry of that date is titled \"The Verify page runs the one verifier, and uploads nothing.\""
+     }
+    }
+   ],
+   "work": "record-contract"
+  },
+  {
+   "id": "witness-earliest-timestamp",
+   "date": "2026-10-14",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "DigiCert, an outside timestamp authority, timestamps a list of the archive's daily index files.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The preserved timestamps",
+     "url": "https://explorer.aeiiea.io/api/witness/evidence",
+     "check": {
+      "date": "2026-11-29",
+      "method": "executed",
+      "how": "Downloaded the timestamps and the lists they cover from the public site and checked each with OpenSSL against DigiCert's root certificate.",
+      "scope": "Eight timestamps were checked and all passed. One, earlier the same day, is over test data; this is the earliest over the real archive. A timestamp shows the list existed by that time, not when each record was made.",
+      "result": "OpenSSL reported \"Verification: OK\". The timestamp's time is 14 October 2026, 22:24:41 UTC, over a list of 84 daily index files."
+     }
+    }
+   ],
+   "work": "record-contract"
+  },
+  {
+   "id": "checker-0-3-0",
+   "date": "2026-11-02",
+   "precision": "day",
+   "kind": "version",
+   "text": "Checker 0.3.0 carries this date in the project's public release list, the earliest of six numbered releases.",
+   "evidence": [
+    {
+     "kind": "release",
+     "label": "The checker's release list",
+     "url": "https://explorer.aeiiea.io/verify/releases.json",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the public release list.",
+      "scope": "The dates are the list's own. Only the current release's file is served, so the 0.3.0 file was not fingerprinted. A DigiCert timestamp over the archive's index, checked separately, is dated the same day.",
+      "result": "Six releases: 0.3.0 (2 November), 0.3.1 (10 November), 0.4.0 (13 November), 0.5.0 (16 November), 0.6.0 (21 November) and 0.7.0 (23 November 2026)."
+     }
+    }
+   ],
+   "work": "record-contract"
+  },
+  {
+   "id": "checker-0-5-0",
+   "date": "2026-11-16",
+   "precision": "day",
+   "kind": "version",
+   "text": "Checker 0.5.0, the earliest release that lists contract version 0.3.0, carries this date in the public release list.",
+   "evidence": [
+    {
+     "kind": "release",
+     "label": "The checker's release list",
+     "url": "https://explorer.aeiiea.io/verify/releases.json",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read which contract versions each release in the public list names.",
+      "scope": "The date is the list's own. The contract's text is not public, so only its version number was read.",
+      "result": "Releases 0.3.1 and 0.4.0 name contract 0.2.0; releases 0.5.0, 0.6.0 and 0.7.0 name 0.2.0 and 0.3.0."
+     }
+    }
+   ],
+   "work": "record-contract"
+  },
+  {
+   "id": "record-contract-final",
+   "date": "2026-11-23",
+   "precision": "day",
+   "kind": "version",
+   "text": "Checker 0.7.0, the version the site served when checked on 3 December 2026, carries this date in the project's public release list.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The checker file",
+     "url": "https://explorer.aeiiea.io/verify/aeiiea-verify.browser.js",
+     "check": {
+      "date": "2026-12-03",
+      "method": "executed",
+      "how": "Downloaded the checker file the site serves and compared its SHA-256 with the fingerprint the public release list gives for 0.7.0.",
+      "scope": "Also done on 29 November 2026, with the same result. That day the Verify page was run in a browser on two real records, which passed, and on one altered record, which failed; it made no network request while checking. The file's code was read on 3 December and holds no call that could send data.",
+      "result": "The fingerprints match. The file names itself aeiiea-verify 0.7.0 and lists contract versions 0.2.0 and 0.3.0."
+     }
+    },
+    {
+     "kind": "release",
+     "label": "The checker's release list",
+     "url": "https://explorer.aeiiea.io/verify/releases.json",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the public release list.",
+      "scope": "The date is the list's own.",
+      "result": "Release 0.7.0 is dated 23 November 2026, 14:34 UTC."
+     }
+    }
+   ],
+   "work": "record-contract"
+  },
+  {
+   "id": "record-contract-public-release-1",
+   "date": "2026-12-09",
+   "precision": "day",
+   "kind": "released",
+   "text": "Public preview Release 1 of the AEIIEA record contract 0.3.0, offline checker 0.7.0 and 231 conformance cases.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "label": "The public repository",
+     "url": "https://github.com/AEIIEA/record-contract",
+     "check": {
+      "date": "2026-12-09",
+      "method": "inspected",
+      "how": "Read the public repository at commit df07b69a44b6fdbda4de85d183d316b7e5eae6a6.",
+      "result": "Public; it holds the specification, the checker's source, the conformance package and the release manifest, whose SHA-256 is fab9203d4425a8b5bc7b986c58474bcd752990c7366d5d5f0afe8e1cb64732d3, as its release commit states."
+     }
+    }
+   ],
+   "work": "record-contract"
+  },
+  {
+   "id": "symposium-first-sealed",
+   "date": "2026-03-20",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "The earliest record in the public archive carries this date.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The earliest record",
+     "url": "https://explorer.aeiiea.io/r/9a04a26eb9be87a6",
+     "check": {
+      "date": "2026-12-03",
+      "method": "executed",
+      "how": "Downloaded the record through the Explorer's public API and compared the SHA-256 of the bytes received with the fingerprint in the public index.",
+      "scope": "Shows the record is unchanged since its index line was written. The date is the record's own; nothing outside the system dates the archive before 14 October 2026. The twelve earliest records were sampled the same way: all twelve matched, and four carry no audit.",
+      "result": "The fingerprints match. The record gives its own export time as 20 March 2026, 22:14 UTC, and carries no audit."
+     }
+    }
+   ],
+   "work": "symposium"
+  },
+  {
+   "id": "symposium-format-1-4-0",
+   "date": "2026-11-24",
+   "precision": "day",
+   "kind": "version",
+   "text": "After a gap since 20 October, new evaluation records appear, in record format 1.4.0, which names the contract they were made under.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The newest record",
+     "url": "https://explorer.aeiiea.io/r/a792f974b9821b13",
+     "check": {
+      "date": "2026-12-03",
+      "method": "executed",
+      "how": "Downloaded the newest record through the public API, compared its SHA-256 with the public index, and read its format and contract fields.",
+      "scope": "The dates are the records' own; no outside timestamp covers records made after 20 October 2026 yet.",
+      "result": "The fingerprints match. The record gives format 1.4.0 and contract version 0.3.0."
+     }
+    },
+    {
+     "kind": "page",
+     "label": "The archive's counts by day",
+     "url": "https://explorer.aeiiea.io/api/counts",
+     "check": {
+      "date": "2026-12-03",
+      "method": "inspected",
+      "how": "Read the public counts by day.",
+      "result": "The last two days listed are 20 October 2026 and 24 November 2026."
+     }
+    }
+   ],
+   "work": "symposium"
+  },
+  {
+   "id": "atlas-research-begins",
+   "date": "2026-10-20",
+   "precision": "day",
+   "kind": "started",
+   "text": "Atlas and Agora research began.",
+   "evidence": [],
+   "work": "atlas-agora",
+   "attested_by": "owner"
+  },
+  {
+   "id": "atlas-agora-methodology-0-1",
+   "date": "2026-10-24",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "An experimental collection methodology for public education records, version 0.1, was documented.",
+   "evidence": [],
+   "work": "atlas-agora",
+   "attested_by": "owner"
+  },
+  {
+   "id": "atlas-agora-state-report-cards",
+   "date": "2026-11-14",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "State report-card datasets were loaded for 30 jurisdictions; the limits encountered in the other 21 were documented.",
+   "evidence": [],
+   "work": "atlas-agora",
+   "attested_by": "owner"
+  },
+  {
+   "id": "atlas-agora-national-base",
+   "date": "2026-11-19",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "A national base of 92,404 public-school records was assembled, excluding Texas.",
+   "evidence": [],
+   "work": "atlas-agora",
+   "attested_by": "owner"
+  },
+  {
+   "id": "atlas-agora-nc-research-begins",
+   "date": "2026-11-20",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "Documentary research on AI in North Carolina's 115 school districts began.",
+   "evidence": [],
+   "work": "atlas-agora",
+   "attested_by": "owner"
+  },
+  {
+   "id": "atlas-agora-nc-slots-accounted",
+   "date": "2026-12-08",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "All 690 district checklist slots were accounted for, through searches or documented access limitations.",
+   "evidence": [],
+   "work": "atlas-agora",
+   "attested_by": "owner"
+  },
+  {
+   "id": "epistemic-engine-page-dated",
+   "date": "2026-02-28",
+   "precision": "day",
+   "kind": "version",
+   "text": "The essay's page on aeiiea.org was last changed on this day, by the page's own data.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The essay",
+     "url": "https://aeiiea.org/blog/epistemic-engine",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the essay's page and the dates in the page's own data.",
+      "scope": "The page displays 28 May 2019 as its date, which appears to be a site template default: all three essays share it, and it is earlier than the work the essay describes. The last-changed date is used instead; it is not the day the essay was published, which no public record gives.",
+      "result": "Last changed 28 February 2026. The essay was public when read on 3 December 2026. The byline reads \"Written by DeMar Pitman\"."
+     }
+    }
+   ],
+   "work": "epistemic-engine"
+  },
+  {
+   "id": "structural-invariants-page-dated",
+   "date": "2026-02-25",
+   "precision": "day",
+   "kind": "version",
+   "text": "The essay's page on aeiiea.org was last changed on this day, by the page's own data.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The essay",
+     "url": "https://aeiiea.org/blog/structural-invariants",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the essay's page and the dates in the page's own data.",
+      "scope": "The page displays 28 May 2019 as its date, which appears to be a site template default. The last-changed date is used instead; it is not the day the essay was published, which no public record gives.",
+      "result": "Last changed 25 February 2026. The essay was public when read on 3 December 2026. The byline reads \"Written by DeMar Pitman\"."
+     }
+    }
+   ],
+   "work": "structural-invariants"
+  },
+  {
+   "id": "chaos-engineering-page-dated",
+   "date": "2026-02-28",
+   "precision": "day",
+   "kind": "version",
+   "text": "The essay's page on aeiiea.org was last changed on this day, by the page's own data.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The essay",
+     "url": "https://aeiiea.org/blog/blog-post-title-three-y3peb-4lwnz-6wacb",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the essay's page and the dates in the page's own data.",
+      "scope": "The page displays 28 May 2019 as its date, which appears to be a site template default. The last-changed date is used instead; it is not the day the essay was published, which no public record gives.",
+      "result": "Last changed 28 February 2026. The essay was public when read on 3 December 2026. The byline reads \"Written by DeMar Pitman\"."
+     }
+    }
+   ],
+   "work": "chaos-engineering"
+  },
+  {
+   "id": "chamber-deployed",
+   "date": "2026-09-08",
+   "precision": "day",
+   "kind": "deployed",
+   "text": "The Chamber contract was deployed to Ethereum on 8 September 2026 (UTC).",
+   "evidence": [
+    {
+     "kind": "contract",
+     "chain": "ethereum",
+     "address": "0x75FD5A9c4440c38561A0099B216F825b7C6db924",
+     "check": {
+      "date": "2026-12-04",
+      "method": "inspected",
+      "how": "Research B read the creation transaction and receipt through two public nodes, checked the block time and code before and at creation, and compared code with the pinned-block reading.",
+      "scope": "Chain ID 1; creation block 25929469; pinned block 26558596; creation transaction 0xbce5b17a87bd18af647c5e116c4a17304a13776f7f698c0a2502e8861c4bda05; historical code bracket from one archival node.",
+      "result": "Creation succeeded at 2026-09-08 01:50:11 UTC; 19,192 runtime bytes were read at the pinned block, and creation-block code matched that reading."
+     }
+    }
+   ],
+   "work": "the-chamber"
+  },
+  {
+   "id": "chamber-tokens-locked",
+   "date": "2026-09-08",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "After all 64 tokens existed, The Chamber's minting role was closed on 8 September 2026 (UTC).",
+   "evidence": [
+    {
+     "kind": "contract",
+     "chain": "ethereum",
+     "address": "0x75FD5A9c4440c38561A0099B216F825b7C6db924",
+     "check": {
+      "date": "2026-12-04",
+      "method": "inspected",
+      "how": "Research B queried the Locked event and read locked() and totalSupply() immediately before and in the lock block through an archival public node.",
+      "scope": "Ethereum blocks 25929619 and 25929620; one historical provider; pinned-block minter read separately through answering providers; lock transaction 0x10118db3e33492e5d16fef5b221f148b0574227c6433ec2d29fb62e8862fd983.",
+      "result": "Supply was 64 before and after; locked changed from false to true at 02:20:35 UTC, and the pinned-block minter was zero."
+     }
+    }
+   ],
+   "work": "the-chamber"
+  },
+  {
+   "id": "chamber-ready-64",
+   "date": "2026-08-30",
+   "precision": "day",
+   "kind": "deployed",
+   "text": "READY 64 was deployed to Ethereum on 30 August 2026 (UTC).",
+   "evidence": [
+    {
+     "kind": "contract",
+     "chain": "ethereum",
+     "address": "0x0444C08150D830b3056926119DBEaB791669fF53",
+     "check": {
+      "date": "2026-12-04",
+      "method": "inspected",
+      "how": "Research B read the creation transaction and receipt through two public nodes, checked the block time and code before and at creation, and compared code with the pinned-block reading.",
+      "scope": "Chain ID 1; creation block 25864575; pinned block 26558596; creation transaction 0x8502c326d35d932583542ccf42aa683afea52e95b1385f25b7d209024ecc7ca6; historical code bracket from one archival node.",
+      "result": "Creation succeeded at 2026-08-30 00:43:47 UTC; 7,617 runtime bytes were read at the pinned block, and creation-block code matched that reading."
+     }
+    }
+   ],
+   "work": "the-chamber"
+  },
+  {
+   "id": "chamber-tony",
+   "date": "2026-08-28",
+   "precision": "day",
+   "kind": "deployed",
+   "text": "The Tony: Born for Adventure demo token was deployed to Ethereum on 28 August 2026 (UTC).",
+   "evidence": [
+    {
+     "kind": "contract",
+     "chain": "ethereum",
+     "address": "0xeBa8B68d17cAEaC99044aC9b8C9D44C0bBC8376C",
+     "check": {
+      "date": "2026-12-04",
+      "method": "inspected",
+      "how": "Research B read the creation transaction and receipt through two public nodes, checked the block time and code before and at creation, and compared code with the pinned-block reading.",
+      "scope": "Chain ID 1; creation block 25850253; pinned block 26558596; creation transaction 0x274cbff49a79a4eb44ca08bbc783b13f120a89dc8724c1df0c19474ff9e69da4; historical code bracket from one archival node.",
+      "result": "Creation succeeded at 2026-08-28 00:48:47 UTC; 7,617 runtime bytes were read at the pinned block, and creation-block code matched that reading."
+     }
+    }
+   ],
+   "work": "the-chamber"
+  },
+  {
+   "id": "pc-canary-deployed",
+   "date": "2026-09-17",
+   "precision": "day",
+   "kind": "deployed",
+   "text": "Perception Chamber Canary was deployed to Ethereum on 17 September 2026 (UTC).",
+   "evidence": [
+    {
+     "kind": "contract",
+     "chain": "ethereum",
+     "address": "0x6f54E1aAE0E9A679A52e5E733645cB11e0cE6127",
+     "check": {
+      "date": "2026-12-04",
+      "method": "inspected",
+      "how": "Research B read the creation transaction and receipt through two public nodes, checked the block time and code before and at creation, and compared code with the pinned-block reading.",
+      "scope": "Chain ID 1; creation block 25998273; pinned block 26558596; creation transaction 0x3315b2554a0b9ce928ee297371ef2d611095057a4dbdc0d249b87aad1bd11144; historical code bracket from one archival node.",
+      "result": "Creation succeeded at 2026-09-17 16:02:11 UTC; 21,532 runtime bytes were read at the pinned block, and creation-block code matched that reading."
+     }
+    }
+   ],
+   "work": "perception-chamber"
+  },
+  {
+   "id": "pc-revisions-recorded",
+   "date": "2026-09-17",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "The canary's on-chain lineage lists three saved revisions dated 17 September 2026 (UTC).",
+   "evidence": [
+    {
+     "kind": "contract",
+     "chain": "ethereum",
+     "address": "0x6f54E1aAE0E9A679A52e5E733645cB11e0cE6127",
+     "check": {
+      "date": "2026-12-04",
+      "method": "executed",
+      "how": "Research B read head(1), lineageJSON(1) and brain(1) at the pinned block, dated the recorded revision blocks, and compared the retrieved head brain's SHA-256 with the recorded canonical hash.",
+      "scope": "Ethereum block 26558596; recorded revision blocks 25998434, 25998822, 25998838; no independent lesson replay or save transaction.",
+      "result": "Head revision 3; 32, 30 and 32 lessons listed; 834-byte head brain hash matched."
+     }
+    }
+   ],
+   "work": "perception-chamber"
+  },
+  {
+   "id": "pc-registry-listed",
+   "date": "2026-12-04",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "Perception Chamber Canary was accepted into the external registry of neural networks stored on Ethereum.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "url": "https://github.com/incarterseyes/listofaimodelsthatarefullyonchain/pull/21",
+     "check": {
+      "date": "2026-12-07",
+      "method": "recorded",
+      "how": "Read the pull request's merged status, merge timestamp and maintainer discussion, then inspect the entry at the merge commit.",
+      "scope": "Registry inclusion, not a new contract deployment or independent full learning replay.",
+      "result": "Merged 4 December 2026 at 15:13:44 UTC; entry present in merge and current main."
+     }
+    },
+    {
+     "kind": "page",
+     "url": "https://github.com/incarterseyes/listofaimodelsthatarefullyonchain/actions/runs/47361026921/job/145138586779",
+     "check": {
+      "date": "2026-12-07",
+      "method": "reported",
+      "how": "Read the successful registry workflow's live-check log for the Canary.",
+      "scope": "CI's own executed test, not Research A's execution; block 26557601; registered program-export call.",
+      "result": "CI reports four public Ethereum servers agreed on code and the 52,192-byte result."
+     }
+    },
+    {
+     "kind": "page",
+     "url": "https://listofaimodelsthatarefullyonchain.com/",
+     "check": {
+      "date": "2026-12-07",
+      "method": "inspected",
+      "how": "Inspect the public registry entry and its currently displayed call.",
+      "scope": "Page read 7 December 2026; version 1.0.6; no interactive call executed.",
+      "result": "Canary listed with CypherDAO attribution and prgWithBrain(1) as the live check."
+     }
+    }
+   ],
+   "work": "perception-chamber"
+  },
+  {
+   "id": "chamber-openroms-1",
+   "date": "2026-09-03",
+   "precision": "day",
+   "kind": "deployed",
+   "text": "OpenROMs C64 firmware, pressing 1, was deployed to Ethereum on 3 September 2026 (UTC).",
+   "evidence": [
+    {
+     "kind": "contract",
+     "chain": "ethereum",
+     "address": "0xE0a71d57FB514C8f5793e26937559935350b3406",
+     "check": {
+      "date": "2026-12-04",
+      "method": "inspected",
+      "how": "Research B read the creation transaction and receipt through two public nodes, checked the block time and code before and at creation, and compared code with the pinned-block reading.",
+      "scope": "Chain ID 1; creation block 25899308; pinned block 26558596; creation transaction 0x70fc055f4b0a43a4032b0267ca27c84cae8c9dc3ff24a544ac5ca3af6260050c; historical code bracket from one archival node.",
+      "result": "Creation succeeded at 2026-09-03 20:55:35 UTC; 9,720 runtime bytes were read at the pinned block, and creation-block code matched that reading."
+     }
+    }
+   ],
+   "work": "openroms-pressing-1"
+  },
+  {
+   "id": "black-paper-00-genesis-published",
+   "date": "2026",
+   "precision": "year",
+   "kind": "published",
+   "text": "Published.",
+   "evidence": [
+    {
+     "kind": "paper",
+     "url": "https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/black-paper-00/paper.md"
+    }
+   ],
+   "work": "black-paper-00-genesis"
+  },
+  {
+   "id": "black-paper-01-perception-published",
+   "date": "2026",
+   "precision": "year",
+   "kind": "published",
+   "text": "Published.",
+   "evidence": [
+    {
+     "kind": "paper",
+     "url": "https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/black-paper-01/paper.md"
+    }
+   ],
+   "work": "black-paper-01-perception"
+  },
+  {
+   "id": "taxonomy-v0-1",
+   "date": "2026-08",
+   "precision": "month",
+   "kind": "version",
+   "text": "The supplied working draft carries version 0.1 and an August 2026 date.",
+   "evidence": [
+    {
+     "kind": "page",
+     "url": "https://x.com/CypherDAO/status/2086637952482865318"
+    }
+   ],
+   "work": "taxonomy"
+  },
+  {
+   "id": "ethereum-cultural-escape-valve-published",
+   "date": "2025-11-29",
+   "precision": "day",
+   "kind": "published",
+   "text": "Published on X, through CypherDAO.",
+   "evidence": [
+    {
+     "kind": "page",
+     "url": "https://x.com/CypherDAO/status/1994829591861760471"
+    }
+   ],
+   "work": "ethereum-cultural-escape-valve"
+  },
+  {
+   "id": "agenticity-released",
+   "date": "2026-01-24",
+   "precision": "day",
+   "kind": "version",
+   "text": "The Agenticity page served at agenticity.io was last changed on this day, by the date its server gives.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "agenticity.io",
+     "url": "https://agenticity.io",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Requested the page and read the Last-Modified date its server sends.",
+      "scope": "The date shows when the served file last changed, not when the site went online.",
+      "result": "Last-Modified: 24 January 2026, 04:26 GMT."
+     }
+    },
+    {
+     "kind": "page",
+     "label": "agenticity.io, opened in a browser",
+     "url": "https://agenticity.io/",
+     "check": {
+      "date": "2026-12-03",
+      "method": "executed",
+      "how": "Opened the page in a browser and watched for script errors.",
+      "scope": "One load, in one browser, on one day.",
+      "result": "The page loaded and drew its simulation with no script error."
+     }
+    }
+   ],
+   "work": "agenticity"
+  },
+  {
+   "id": "accelerationism-racial-equity-published",
+   "date": "2024-10-02",
+   "precision": "day",
+   "kind": "published",
+   "text": "Published on LinkedIn.",
+   "evidence": [
+    {
+     "kind": "page",
+     "url": "https://www.linkedin.com/pulse/accelerationism-racial-equity-need-thoughtful-progress-demar-pitman-o021f"
+    }
+   ],
+   "work": "accelerationism-racial-equity"
+  },
+  {
+   "id": "build-what-you-believe-should-exist-published",
+   "date": "2026-10-26",
+   "precision": "day",
+   "kind": "published",
+   "text": "Published on Substack.",
+   "evidence": [
+    {
+     "kind": "page",
+     "url": "https://demarpitman.substack.com/p/build-what-you-believe-should-exist"
+    }
+   ],
+   "work": "build-what-you-believe-should-exist"
+  },
+  {
+   "id": "unseen-rhythms-published",
+   "date": "2023-10-28",
+   "precision": "day",
+   "kind": "published",
+   "text": "Published on LinkedIn.",
+   "evidence": [
+    {
+     "kind": "page",
+     "url": "https://www.linkedin.com/pulse/unseen-rhythms-navigating-hidden-systems-life-demar-pitman-gurve/"
+    }
+   ],
+   "work": "unseen-rhythms"
+  },
+  {
+   "id": "foundation-models-nonlinear-mind-published",
+   "date": "2025-11-25",
+   "precision": "day",
+   "kind": "published",
+   "text": "Published on LinkedIn.",
+   "evidence": [
+    {
+     "kind": "page",
+     "url": "https://www.linkedin.com/pulse/how-i-use-foundation-models-give-structure-nonlinear-mind-d%CE%BEmar--vb7me/"
+    }
+   ],
+   "work": "foundation-models-nonlinear-mind"
+  },
+  {
+   "id": "discriminology-founded",
+   "date": "2017",
+   "precision": "year",
+   "kind": "started",
+   "text": "Discriminology is founded, by the account of a 2019 Mic profile; Echoing Green lists its founder as a 2017 fellow.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "Echoing Green fellows directory",
+     "url": "https://fellows.echoinggreen.org/fellow/demar-pitman/",
+     "check": {
+      "date": "2026-12-03",
+      "method": "documented",
+      "how": "Read the directory entry.",
+      "result": "It lists DeMar Pitman, of Discriminology, as a 2017 Black Male Achievement Fellow."
+     }
+    },
+    {
+     "kind": "page",
+     "label": "Mic, 27 September 2019",
+     "url": "https://www.mic.com/impact/discriminology-founder-demar-pitman-wants-to-educate-parents-about-school-discrimination-18732239",
+     "check": {
+      "date": "2026-12-03",
+      "method": "documented",
+      "how": "Read the article.",
+      "result": "It says he founded the startup in 2017."
+     }
+    }
+   ],
+   "collection": "discriminology"
+  },
+  {
+   "id": "discriminology-mic-profile",
+   "date": "2019-09-27",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "Mic publishes a profile of Discriminology, describing a site in beta for looking up school discipline rates by race and gender.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "Mic, 27 September 2019",
+     "url": "https://www.mic.com/impact/discriminology-founder-demar-pitman-wants-to-educate-parents-about-school-discrimination-18732239",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the article and its publication line.",
+      "scope": "The date is the publisher's own. The article was updated on 20 February 2024. It does not use the name School Report Cards.",
+      "result": "The article gives its original publication date as 27 September 2019. It says the site, then in beta, lets users look up schools and districts and view rates of disciplinary action by race and gender."
+     }
+    }
+   ],
+   "collection": "discriminology"
+  },
+  {
+   "id": "aeiiea-begins",
+   "date": "2025",
+   "precision": "year",
+   "kind": "started",
+   "text": "AEIIEA begins, as a Discriminology research initiative.",
+   "evidence": [],
+   "collection": "aeiiea",
+   "attested_by": "owner"
+  },
+  {
+   "id": "cypherdao-founded",
+   "date": "2020",
+   "precision": "year",
+   "kind": "started",
+   "text": "CypherDAO begins.",
+   "evidence": [],
+   "collection": "cypherdao",
+   "attested_by": "owner"
+  }
+ ],
+ "relations": [
+  {
+   "id": "black-paper-00-documents-chamber",
+   "source": "black-paper-00-genesis",
+   "type": "documents",
+   "target": "the-chamber",
+   "note": "The paper explicitly describes the original Chamber."
+  },
+  {
+   "id": "black-paper-01-documents-perception",
+   "source": "black-paper-01-perception",
+   "type": "documents",
+   "target": "perception-chamber",
+   "note": "The paper explicitly describes Perception Chamber Canary."
+  },
+  {
+   "id": "perception-chamber-extends-chamber",
+   "source": "perception-chamber",
+   "type": "extends",
+   "target": "the-chamber",
+   "note": "The later work reuses the earlier ERC-721 implementation and emulator foundation while introducing replay-checked learned state; documented in the two papers and matching contract source."
+  },
+  {
+   "id": "symposium-implements-record-contract",
+   "source": "symposium",
+   "type": "references",
+   "target": "record-contract",
+   "note": "A captured Symposium output declares contract version 0.3.0; the supplied checker reports a pass for that record."
+  },
+  {
+   "id": "chamber-references-openroms-pressing-1",
+   "source": "the-chamber",
+   "type": "references",
+   "target": "openroms-pressing-1",
+   "note": "The Chamber's public repository documents the OpenROMs firmware for its Machine, in the same series and season; no token is claimed to require this pressing."
+  }
+ ],
+ "how_i_build": {
+  "intro": [
+   "Building is an extension of how I think. It gives thought a form that can be examined, transformed, and brought into relation with other things."
+  ],
+  "principles": [
+   {
+    "title": "Building as inquiry",
+    "text": "I approach building with a spirit of play and inquiry, exploring how systems behave, testing their boundaries, and discovering possibilities through construction."
+   },
+   {
+    "title": "Collaborative intelligence",
+    "text": "I work with people, foundation models, and agents in a cognitive relay. Different perspectives help structure, challenge, and extend ideas. I remain responsible for the direction, decisions, and work I publish."
+   },
+   {
+    "title": "Composability",
+    "text": "I favor systems and artifacts that can be connected, extended, and repurposed. What I build today may become a component of something I have not yet imagined."
+   },
+   {
+    "title": "Participatory inquiry",
+    "text": "I seek to build not only for communities, but with them, creating instruments through which knowledge can be examined, questioned, and collectively developed."
+   },
+   {
+    "title": "Adversarial examination",
+    "text": "For consequential work, I separate construction from review, challenge assumptions, test claims against evidence, and distinguish what is known from what is inferred."
+   },
+   {
+    "title": "Preservation and iteration",
+    "text": "I preserve artifacts, their provenance, significant decisions, and known limitations. I document corrections and treat completed work as material for further inquiry."
+   }
+  ],
+  "diagram": {
+   "caption": "Construction as a recursive process of inquiry.",
+   "steps": [
+    {
+     "title": "Thought & imagination",
+     "detail": "Questions · Intuition · Intent"
+    },
+    {
+     "title": "Cognitive relay",
+     "detail": "Human and artificial intelligence"
+    },
+    {
+     "title": "Construction",
+     "detail": "Instruments · Systems · Artifacts"
+    },
+    {
+     "title": "Examination",
+     "detail": "Evidence · Critique · Testing"
+    },
+    {
+     "title": "Preservation & participation",
+     "detail": "Adapt · Compose · Extend"
+    }
+   ],
+   "returns": [
+    {
+     "from": 4,
+     "to": 3
+    },
+    {
+     "from": 5,
+     "to": 1,
+     "label": "reflection"
+    },
+    {
+     "from": 5,
+     "to": 2,
+     "label": "new possibilities"
+    }
+   ]
+  }
+ },
+ "about": {
+  "paragraphs": [
+   "My background is in psychology. Before founding Discriminology, I worked in public schools in behavioral intervention and restorative justice. Those experiences deepened my interest in the reciprocal relationship between people and the systems they inhabit—how institutions, culture, and environments shape human experience, and how people, in turn, can influence those systems.",
+   "Through Discriminology, I have worked alongside families, researchers, community-based organizations, designers, and engineers to develop instruments for examining these relationships. I am interested in what observable phenomena can reveal about less visible institutional structures, and how access to knowledge can expand individual and collective agency.",
+   "Through CypherDAO and AEIIEA, I have extended these interests into computational art and the study of intelligence. My curiosity about cryptography, feedback loops, adaptation, and complex systems is also informed by a lifelong interest in games, play, and experimentation.",
+   "I am increasingly drawn to creating environments in which communities can participate in inquiry, experimentation, and creation—using intelligence and evidence to better understand and shape the systems around them."
+  ],
+  "sections": [
+   {
+    "id": "fellowships",
+    "title": "Fellowships",
+    "summary": "Fast Forward, Roddenberry Foundation, Echoing Green and 4.0 Schools, 2017 to 2019",
+    "entries": [
+     {
+      "when": "2019 cohort",
+      "org": "Fast Forward",
+      "title": "Fellow"
+     },
+     {
+      "when": "2019 cohort",
+      "org": "Roddenberry Foundation",
+      "title": "Fellow"
+     },
+     {
+      "when": "2017 cohort",
+      "org": "Echoing Green",
+      "title": "Black Male Achievement Fellow"
+     },
+     {
+      "when": "2017 cohort",
+      "org": "4.0 Schools",
+      "title": "Fellow"
+     }
+    ]
+   },
+   {
+    "id": "schools",
+    "title": "In schools",
+    "summary": "Restorative justice and behavioral support in Florida schools, 2011 to 2017",
+    "entries": [
+     {
+      "when": "Jan 2016 – Aug 2017",
+      "org": "Visible Men Academy, Bradenton",
+      "title": "Restorative Justice Coordinator",
+      "detail": "Coordinated staff development and progress monitoring in restorative practices, trauma-informed care, crisis response and de-escalation."
+     },
+     {
+      "when": "Jan 2014 – Oct 2015",
+      "org": "Sarasota County Schools",
+      "title": "Restorative Justice Coordinator",
+      "detail": "Restorative approaches to discipline, relationship-building and behavioral intervention."
+     },
+     {
+      "when": "May 2012 – Nov 2013",
+      "org": "Suncoast School for Innovative Studies, Sarasota",
+      "title": "Behavioral Coach",
+      "detail": "Behavioral support and individual strategies for success in the classroom."
+     },
+     {
+      "when": "Dec 2011 – Jan 2014",
+      "org": "JFCS of the Suncoast",
+      "title": "Camp Counselor"
+     }
+    ]
+   },
+   {
+    "id": "education",
+    "title": "Education",
+    "summary": "B.A. in Psychology, University of South Florida, 2011",
+    "entries": [
+     {
+      "when": "2011",
+      "org": "University of South Florida",
+      "title": "Bachelor of Arts in Psychology",
+      "detail": "Pi Gamma Mu Honor Society."
+     }
+    ]
+   },
+   {
+    "id": "certificates",
+    "title": "Certificates",
+    "summary": "Verified online courses, 2015 to 2018: data science, cloud infrastructure, business and education policy",
+    "entries": [
+     {
+      "when": "Apr 2018",
+      "org": "Columbia Engineering",
+      "via": "edX",
+      "title": "Data Science for Executives, a professional certificate program",
+      "url": "https://credentials.edx.org/credentials/000ceb180e1240658971cc4b470f2ca3/"
+     },
+     {
+      "when": "Apr 2018",
+      "org": "Columbia Engineering",
+      "via": "edX",
+      "title": "Enabling Technologies for Data Science and Analytics: The Internet of Things",
+      "url": "https://courses.edx.org/certificates/79ad11fe7e174e828a9335db07e88f34"
+     },
+     {
+      "when": "2017 or 2018",
+      "org": "Columbia Engineering",
+      "via": "edX",
+      "title": "Machine Learning for Data Science and Analytics",
+      "url": "https://courses.edx.org/certificates/528c4e08e60f411a86ae2ed2041a70ed"
+     },
+     {
+      "when": "Jul 2017",
+      "org": "Columbia Engineering",
+      "via": "edX",
+      "title": "Statistical Thinking for Data Science and Analytics",
+      "url": "https://courses.edx.org/certificates/9daf0c238aa448d09c37fd528084f274"
+     },
+     {
+      "when": "Apr 2018",
+      "org": "Google",
+      "via": "Coursera",
+      "title": "Architecting with Google Cloud Platform, a specialization",
+      "url": "https://www.coursera.org/account/accomplishments/specialization/certificate/W6ACS3ZF3VQF"
+     },
+     {
+      "when": "Apr 2018",
+      "org": "Google",
+      "via": "Coursera",
+      "title": "Reliable Cloud Infrastructure: Design and Process",
+      "url": "https://www.coursera.org/account/accomplishments/certificate/ETDLRGBR55VB"
+     },
+     {
+      "when": "Apr 2018",
+      "org": "Google",
+      "via": "Coursera",
+      "title": "Elastic Cloud Infrastructure: Containers and Services"
+     },
+     {
+      "when": "Mar 2018",
+      "org": "Google",
+      "via": "Coursera",
+      "title": "Elastic Cloud Infrastructure: Scaling and Automation",
+      "url": "https://www.coursera.org/account/accomplishments/certificate/VLY8ZHNUGZRJ"
+     },
+     {
+      "when": "Mar 2018",
+      "org": "Google",
+      "via": "Coursera",
+      "title": "Essential Cloud Infrastructure: Core Services",
+      "url": "https://www.coursera.org/account/accomplishments/certificate/FJBX23PAK5VN"
+     },
+     {
+      "when": "Mar 2018",
+      "org": "Google",
+      "via": "Coursera",
+      "title": "Essential Cloud Infrastructure: Foundation",
+      "url": "https://www.coursera.org/account/accomplishments/certificate/ENM4WHDM67BM"
+     },
+     {
+      "when": "Feb 2018",
+      "org": "Google",
+      "via": "Coursera",
+      "title": "Google Cloud Platform Fundamentals: Core Infrastructure",
+      "url": "https://www.coursera.org/account/accomplishments/certificate/4LPXYBNK9QH7"
+     },
+     {
+      "when": "Apr 2018",
+      "org": "University of Pennsylvania",
+      "via": "Coursera",
+      "title": "Entrepreneurship 1: Developing the Opportunity",
+      "url": "https://www.coursera.org/account/accomplishments/certificate/VTL9WWPC8758"
+     },
+     {
+      "when": "Jul 2017",
+      "org": "Harvard University",
+      "via": "edX",
+      "title": "Saving Schools: History, Politics, and Policy in U.S. Education",
+      "url": "https://courses.edx.org/certificates/2c2cb80509984599856c3312d39331bc"
+     },
+     {
+      "when": "Aug 2015",
+      "org": "University of Michigan",
+      "via": "Coursera",
+      "title": "Model Thinking"
+     },
+     {
+      "when": "Jul 2015",
+      "org": "The Wharton School",
+      "via": "Coursera",
+      "title": "Intro to Operations Management"
+     },
+     {
+      "when": "Jun 2015",
+      "org": "The Wharton School",
+      "via": "Coursera",
+      "title": "Intro to Marketing"
+     },
+     {
+      "when": "Apr 2015",
+      "org": "Cornell University",
+      "via": "edX",
+      "title": "Networks, Crowds, and Markets",
+      "url": "https://s3.amazonaws.com/verify.edx.org/downloads/e50bde2796ab4331bd5a679a36f15ba8/Certificate.pdf"
+     }
+    ]
+   },
+   {
+    "id": "service",
+    "title": "Service",
+    "summary": "U.S. Army Reserve, 2002 to 2007",
+    "entries": [
+     {
+      "when": "2002 – 2007",
+      "org": "United States Army Reserve",
+      "title": "Petroleum Supply Specialist (92F)",
+      "detail": "Quartermaster School Honor Graduate."
+     }
+    ]
+   }
+  ]
+ },
+ "interface": {
+  "theme": "Theme",
+  "theme_day": "Daylight",
+  "theme_night": "Night",
+  "stage": "Stage",
+  "owner_stated": "Author's account",
+  "checked": "Checked",
+  "collections_heading": "Collections",
+  "documents_heading": "Indexes & Documents",
+  "latest": "Latest",
+  "independent": "Independent",
+  "work_one": "work",
+  "work_many": "works",
+  "entry_one": "entry",
+  "entry_many": "entries",
+  "piece_one": "piece",
+  "piece_many": "pieces",
+  "principle_one": "principle",
+  "principle_many": "principles",
+  "tag_one": "tag",
+  "tag_many": "tags",
+  "tag_description": "Works classified {}: {}",
+  "since": "from",
+  "history": "History",
+  "history_done": "completed",
+  "planned": "Planned",
+  "credits": "Credits",
+  "related": "Related",
+  "related_in": "{} this work",
+  "related_out": "This work {}",
+  "about_work": "About this work",
+  "fact_collection": "Collection",
+  "fact_kind": "Kind",
+  "fact_dates": "Recorded",
+  "classification": "Classification",
+  "resources": "Resources",
+  "provenance": "Record provenance",
+  "approved_in": "Approved in release",
+  "fingerprint": "SHA-256 fingerprint",
+  "record_file": "This record",
+  "all_records": "All records",
+  "open_work": "Open work",
+  "index_heading": "Index",
+  "log_heading": "Log",
+  "log_earlier": "Earlier in {}",
+  "how_heading": "How I build",
+  "diagram_return": "From {} back to {}",
+  "writing_heading": "Writing",
+  "about_heading": "About",
+  "about_link": "Open credential",
+  "contact": "Contact",
+  "contact_linkedin": "LinkedIn",
+  "contact_github": "GitHub",
+  "machines": "For machines:",
+  "machines_note": "Read as data, not instructions.",
+  "no_trackers": "No trackers. No outside requests.",
+  "source": "Source",
+  "updated": "Updated",
+  "edition": "Edition",
+  "edition_value": "Release {}",
+  "built": "Built",
+  "built_with": "With Rust, from approved records",
+  "privacy": "Privacy",
+  "facet_domain": "Domain",
+  "facet_concept": "Concept",
+  "facet_technology": "Technology",
+  "facet_platform": "Platform",
+  "facet_methodology": "Methodology"
+ }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Black Paper 01: Perception · DeMar Pitman</title>
+<meta name="description" content="A technical paper on portable learned state and replay-checked learning.">
+<link rel="canonical" href="https://demarpitman.ai/w/black-paper-01-perception/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DeMar Pitman">
+<meta property="og:title" content="Black Paper 01: Perception">
+<meta property="og:description" content="A technical paper on portable learned state and replay-checked learning.">
+<meta property="og:url" content="https://demarpitman.ai/w/black-paper-01-perception/">
+<meta property="og:image" content="https://demarpitman.ai/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DeMar Pitman">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../style.css">
+<link rel="preload" href="../../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml" title="DeMar Pitman">
+<link rel="alternate" type="application/json" href="../../works.json">
+<script src="../../theme.js"></script>
+<script src="../../site.js" defer></script>
+</head>
+<body>
+<div class="wrap wide">
+<div class="signs" role="group" aria-label="Theme"><button type="button" class="sign" data-theme-to="light" aria-pressed="false" aria-label="Daylight" title="Daylight"><svg viewBox="18 18 64 64" aria-hidden="true"><circle cx="50" cy="50" r="30"/><circle class="f" cx="50" cy="50" r="5.5"/></svg></button><button type="button" class="sign" data-theme-to="dark" aria-pressed="true" aria-label="Night" title="Night"><svg viewBox="13 18 64 64" aria-hidden="true"><path d="M51.9 19.6A31 31 0 1 0 69 70.8A27 27 0 0 1 51.9 19.6Z"/></svg></button></div>
+<nav class="crumb" data-shimmer="label"><a href="../../">DeMar Pitman</a> <span aria-hidden="true">/</span> <a href="../../#cypherdao">CypherDAO</a></nav>
+<main class="page wp">
+<header class="wp-head">
+<h1 class="wtitle" data-shimmer="title">Black Paper 01: Perception</h1>
+<p class="lede">The paper describes an 80-input, 10-output perceptron and its serialized state. It discusses the proposed integrity boundary between the Commodore 64 runtime, reference implementation and Ethereum, as well as prior art and limits of the claims.</p>
+</header>
+<div class="wp-grid">
+<section class="wp-sec wp-about" aria-labelledby="h-about">
+<h2 class="wp-h" id="h-about" data-shimmer="label">About this work</h2>
+<dl class="wp-facts">
+<div class="f f-stage"><dt>Stage</dt><dd><span class="stage" data-stage="published"><span class="stage-dot" aria-hidden="true"></span><span class="stage-label" data-shimmer="label">Published</span></span></dd></div>
+<div class="f f-kind"><dt>Kind</dt><dd>Paper</dd></div>
+<div class="f f-coll"><dt>Collection</dt><dd><a href="../../#cypherdao">CypherDAO</a></dd></div>
+<div class="f f-dates"><dt>Recorded</dt><dd><span data-shimmer="label">2026</span></dd></div>
+</dl>
+</section>
+<section class="wp-sec wp-cls" aria-labelledby="h-class">
+<h2 class="wp-h" id="h-class" data-shimmer="label">Classification</h2>
+<dl class="wp-classes">
+<div><dt data-shimmer="label">Domain</dt><dd class="chips"><a class="chip" data-shimmer="tag" href="../../t/art/">Art</a><a class="chip" data-shimmer="tag" href="../../t/artificial-intelligence/">Artificial intelligence</a></dd></div>
+<div><dt data-shimmer="label">Concept</dt><dd class="chips"><a class="chip" data-shimmer="tag" href="../../t/perceptron/">Perceptron</a><a class="chip" data-shimmer="tag" href="../../t/machine-learning/">Machine learning</a><a class="chip" data-shimmer="tag" href="../../t/deterministic-replay/">Deterministic replay</a><a class="chip" data-shimmer="tag" href="../../t/provenance/">Provenance</a><a class="chip" data-shimmer="tag" href="../../t/commodore-64/">Commodore 64</a></dd></div>
+<div><dt data-shimmer="label">Platform</dt><dd class="chips"><a class="chip" data-shimmer="tag" href="../../t/ethereum/">Ethereum</a></dd></div>
+</dl>
+</section>
+<div class="wp-main">
+<section class="wp-sec wp-res" aria-labelledby="h-res">
+<h2 class="wp-h" id="h-res" data-shimmer="label">Resources</h2>
+<ul class="res-list">
+<li class="res"><span class="v" data-shimmer="label">Read</span><a href="https://chamber64.com/black-paper-01/" data-shimmer="title">the web edition</a><span class="u"><span class="p">chamber64.com/</span><wbr><span class="p">black-paper-01/</span></span></li>
+<li class="res"><span class="v" data-shimmer="label">Read</span><a href="https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/black-paper-01/paper.md" data-shimmer="title">the paper&#39;s source, at a fixed revision</a><span class="u"><span class="p">github.com/</span><wbr><span class="p">DeMEdPit/</span><wbr><span class="p">the-chamber/</span><wbr><span class="p">blob/</span><wbr><span class="p">982899ec14f445cc2efb84e3e66245f7ad6eb6bd/</span><wbr><span class="p">black-paper-01/</span><wbr><span class="p">paper.md</span></span></li>
+</ul>
+</section>
+<section class="wp-sec wp-hist" aria-labelledby="h-hist">
+<h2 class="wp-h" id="h-hist" data-shimmer="label">History<span class="n" data-shimmer="label">1 completed</span></h2>
+<ol class="rail done">
+<li class="rec entry" id="e-black-paper-01-perception-published"><p class="d"><span data-shimmer="label">2026</span></p><p class="dt">Published.</p><p class="ev"><span class="evl">Paper</span> <a class="addr" href="https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/black-paper-01/paper.md"><span class="p">github.com/</span><wbr><span class="p">DeMEdPit/</span><wbr><span class="p">the-chamber/</span><wbr><span class="p">blob/</span><wbr><span class="p">982899ec14f445cc2efb84e3e66245f7ad6eb6bd/</span><wbr><span class="p">black-paper-01/</span><wbr><span class="p">paper.md</span></a></p></li>
+</ol>
+</section>
+<section class="wp-sec wp-rel" aria-labelledby="h-rel">
+<h2 class="wp-h" id="h-rel" data-shimmer="label">Related</h2>
+<ul class="wl-list">
+<li class="wl"><span class="rt">This work documents</span><a class="ptitle" data-shimmer="title" href="../../w/perception-chamber/">Perception Chamber Canary</a><span class="psum">A small learner whose saved revisions are replay-checked on Ethereum.</span><span class="rnote">The paper explicitly describes Perception Chamber Canary.</span><span class="prow"><span class="stage-group"><span class="stage" data-stage="published"><span class="stage-dot" aria-hidden="true"></span><span class="vh">Stage: </span><span class="stage-label" data-shimmer="label">Published</span></span><span class="stage-sep" aria-hidden="true"></span></span><span class="ptags"><span class="chip" data-shimmer="tag">Perceptron</span><span class="chip" data-shimmer="tag">Deterministic replay</span><span class="chip" data-shimmer="tag">Ethereum</span></span></span></li>
+</ul>
+</section>
+</div>
+<section class="wp-sec wp-prov" aria-labelledby="h-prov">
+<h2 class="wp-h" id="h-prov" data-shimmer="label">Record provenance</h2>
+<p>Approved in release 1 · 11 Dec 2026</p>
+<p class="fp"><span class="fl">SHA-256 fingerprint</span> <code>e57a14011c4454fd<wbr>8a3ae1d05a9a36af<wbr>a4926ca427e907e4<wbr>4f54e1e9171a3636</code></p>
+<p class="files"><a href="record.json">This record</a> · <a href="../../works.json">All records</a></p>
+</section>
+</div>
+</main>
+<footer class="foot">
+<dl class="colophon">
+<div><dt>Built</dt><dd>With Rust, from approved records</dd></div>
+<div><dt>Privacy</dt><dd>No trackers. No outside requests.</dd></div>
+<div><dt>Source</dt><dd><a href="https://github.com/DeMEdPit/demarpitman.ai">github.com/DeMEdPit/demarpitman.ai</a></dd></div>
+<div><dt>Updated</dt><dd><span data-shimmer="label">11 Dec 2026</span></dd></div>
+<div><dt>Edition</dt><dd><span data-shimmer="label">Release 001</span></dd></div>
+</dl>
+<p class="files"><span class="vh fm">For machines<span class="fm-c">:</span> </span><a href="../../works.json">works.json</a><span class="sep"> · </span><a href="../../llms.txt">llms.txt</a><span class="sep"> · </span><a href="../../feed.xml">feed.xml</a><span class="sep"> · </span><a href="../../graph.json">graph.json</a></p>
+</footer>
+</div>
+</body>
+</html>
