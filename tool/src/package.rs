@@ -77,7 +77,7 @@ pub const TOOL_FILES: &[(&str, Option<&str>)] = &[
     ("assets/identity/favicon.svg", None),
     (
         "assets/identity/share.png",
-        Some("526053e8b8bb2df0ceeece0fe670716afc055c2853f23881b6aad4521dfa656f"),
+        Some("812817d7c72ba039deb2280a20b3ed3a96c6f8e4431c48c8fb80f9b9a952d45e"),
     ),
     ("assets/licenses/SOURCES.md", None),
     ("assets/licenses/eb-garamond-OFL.txt", None),
