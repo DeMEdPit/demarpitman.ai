@@ -6,6 +6,11 @@
    "release": 1,
    "date": "2026-12-11",
    "manifest_sha256": "b0aa80c4de851eb1e42366c6edcb1331683f48a4d06047fd4fa98a46e2038169"
+  },
+  {
+   "release": 2,
+   "date": "2026-12-11",
+   "manifest_sha256": "a4bbed0ec1f624c68720e88ffa47ad2b7c484fa10ad40784f12f027bf560c4b2"
   }
  ],
  "items": [
@@ -1043,8 +1048,8 @@
   },
   {
    "key": "work:the-chamber",
-   "sha256": "ccd349e0c0c40722fe7bf10d568cf9d2b84a55ecbb00cefd81c98adf1c2740c5",
-   "release": 1,
+   "sha256": "b3403cc12fed62c735e3213ad83716c64e6fb3108c9bda8af39cc1fa6796a293",
+   "release": 2,
    "date": "2026-12-11"
   },
   {
@@ -1073,8 +1078,8 @@
   },
   {
    "key": "work:perception-chamber",
-   "sha256": "3ceb4b3e8f2081172a407e47f8d0be07a5ed14075ed0e408c6a6d94369f5a4ac",
-   "release": 1,
+   "sha256": "621d442254df63123cecb971d96e815e776bea4ebcf00116bac38fcd8d08b6f9",
+   "release": 2,
    "date": "2026-12-11"
   },
   {

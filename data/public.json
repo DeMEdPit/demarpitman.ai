@@ -1281,7 +1281,7 @@
    ],
    "summary": "A Commodore 64 artwork with block-derived room variation.",
    "description": "The Chamber is a collection of 64 tokens sharing one Commodore 64 program, with fixed token traits and room parameters derived from Ethereum block data. The tokens were minted after the contract was deployed, and the collection was then locked, closing the minting role. Token pages assemble the preserved emulator and program from chain state; two sampled pages were run offline.",
-   "lifecycle": "published",
+   "lifecycle": "live",
    "credits": "The Tony demo is by Maciej Małecki, Rafał Dudek and Sami Juntunen. nopsta stored the emulator on Ethereum in 2022; The Chamber was created independently afterwards."
   },
   {
@@ -1355,7 +1355,7 @@
    ],
    "summary": "A small learner whose saved revisions are replay-checked on Ethereum.",
    "description": "Perception Chamber Canary is a single-token artwork in which a Commodore 64 program uses a perceptron with 80 inputs, 10 actions and 800 signed weights. The program runs in an emulator in the browser; an Ethereum contract replays submitted lessons and checks the derived state before accepting a new revision. When its lineage was read on 4 December 2026, it held 94 lessons across three saved revisions. That record does not show who produced the lessons, or that the Commodore 64 program computes exactly as the contract does.",
-   "lifecycle": "published",
+   "lifecycle": "live",
    "credits": "nopsta stored the emulator on Ethereum in 2022; The Chamber was created independently afterwards."
   },
   {

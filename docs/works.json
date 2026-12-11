@@ -2629,12 +2629,12 @@
    ],
    "summary": "A Commodore 64 artwork with block-derived room variation.",
    "description": "The Chamber is a collection of 64 tokens sharing one Commodore 64 program, with fixed token traits and room parameters derived from Ethereum block data. The tokens were minted after the contract was deployed, and the collection was then locked, closing the minting role. Token pages assemble the preserved emulator and program from chain state; two sampled pages were run offline.",
-   "lifecycle": "published",
+   "lifecycle": "live",
    "credits": "The Tony demo is by Maciej Małecki, Rafał Dudek and Sami Juntunen. nopsta stored the emulator on Ethereum in 2022; The Chamber was created independently afterwards.",
    "approval": {
-    "release": 1,
+    "release": 2,
     "date": "2026-12-11",
-    "sha256": "ccd349e0c0c40722fe7bf10d568cf9d2b84a55ecbb00cefd81c98adf1c2740c5"
+    "sha256": "b3403cc12fed62c735e3213ad83716c64e6fb3108c9bda8af39cc1fa6796a293"
    }
   },
   {
@@ -2709,12 +2709,12 @@
    ],
    "summary": "A small learner whose saved revisions are replay-checked on Ethereum.",
    "description": "Perception Chamber Canary is a single-token artwork in which a Commodore 64 program uses a perceptron with 80 inputs, 10 actions and 800 signed weights. The program runs in an emulator in the browser; an Ethereum contract replays submitted lessons and checks the derived state before accepting a new revision. When its lineage was read on 4 December 2026, it held 94 lessons across three saved revisions. That record does not show who produced the lessons, or that the Commodore 64 program computes exactly as the contract does.",
-   "lifecycle": "published",
+   "lifecycle": "live",
    "credits": "nopsta stored the emulator on Ethereum in 2022; The Chamber was created independently afterwards.",
    "approval": {
-    "release": 1,
+    "release": 2,
     "date": "2026-12-11",
-    "sha256": "3ceb4b3e8f2081172a407e47f8d0be07a5ed14075ed0e408c6a6d94369f5a4ac"
+    "sha256": "621d442254df63123cecb971d96e815e776bea4ebcf00116bac38fcd8d08b6f9"
    }
   },
   {
