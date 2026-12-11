@@ -126,8 +126,8 @@ a.gl-w{text-decoration:underline;text-decoration-color:var(--rule);text-underlin
 @media (hover:hover){a.gl-w:hover{text-decoration-color:currentColor}}
 @media (max-width:719.98px){.ghead .glatest{display:none}}
 .row{border-bottom:1px solid var(--rule)}
-/* The page's last row has no line under it: the closing mark ends the page (0059). The last row of an earlier section keeps its line, which closes that list before the next heading. */
-main>.group:last-child>.row:last-child{border-bottom:0}
+/* No list's last row has a line under it (0122): the next section's heading rule, or the closing mark, ends it. Until 0122 only the page's last row went without (0059). */
+main>.group>.row:last-child{border-bottom:0}
 .row>summary{display:grid;grid-template-columns:var(--gutter) minmax(0,1fr) auto;align-items:center;min-height:52px;padding:var(--s2) 0;box-sizing:border-box}
 .ico{display:flex;align-items:center}
 .ic{width:var(--ic);height:var(--ic);fill:var(--muted)}
@@ -451,7 +451,8 @@ main>.group:last-child>.row:last-child{border-bottom:0}
 /* ---- Phone ---------------------------------------------------------------- */
 @media (max-width:520px){
   :root{--t-name:36px;--t-coll:18px;--gutter:28px}
-  .wrap{padding-top:48px}
+  /* Less space below the footer's last links on a phone, clear of the home indicator where the browser reports a safe area (0122). */
+  .wrap{padding-top:48px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   .rmeta{font-size:11.5px}
 }
 /* Very narrow, as with text enlarged on a phone: a row's count and date move
