@@ -11,6 +11,11 @@
    "release": 2,
    "date": "2026-12-11",
    "manifest_sha256": "a4bbed0ec1f624c68720e88ffa47ad2b7c484fa10ad40784f12f027bf560c4b2"
+  },
+  {
+   "release": 3,
+   "date": "2026-12-11",
+   "manifest_sha256": "46a3fc774ef64918f14642ccf8adb0d69253c4c400c6220f0be63c39d795a887"
   }
  ],
  "items": [
@@ -22,8 +27,8 @@
   },
   {
    "key": "section:interface",
-   "sha256": "4261cedf0646389c6963174d97c3513601c0777b597fafe76a35ed9cb8f160fd",
-   "release": 1,
+   "sha256": "b4e26ad091177f7988e86c1271856a2a904b5fc40751007d6d07cfdec187a44c",
+   "release": 3,
    "date": "2026-12-11"
   },
   {
