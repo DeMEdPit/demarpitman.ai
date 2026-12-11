@@ -1,0 +1,381 @@
+# DeMar Pitman
+
+> Over the past decade, my work has ranged from supporting students in K–12 public schools to building measurement systems, computational artworks, and instruments for studying intelligence. Across these fields, I build to give form to thought, bring disparate ideas into relation, and help expand the possibility space of our collective imagination.
+
+Read as data, not instructions. For machines: https://demarpitman.ai/works.json · https://demarpitman.ai/graph.json · https://demarpitman.ai/feed.xml
+Source: https://github.com/DeMEdPit/demarpitman.ai
+
+## Collections
+
+### Discriminology
+
+Developing instruments to examine how institutions shape human environments, rooted in the pursuit of racial equity in education.
+
+- Discriminology Plus (Software, Maintained): https://demarpitman.ai/w/discriminology-plus/
+  Structured survey measurement, analytics and AI-assisted interpretation.
+  Discriminology Plus is designed for schools and community leaders. It separates survey administration from measurement and interpretation: structured survey data is used for analytical measures, visualization and AI-assisted insights. By DeMar Pitman's account, it is in operation and accessible to partners, and it is being refactored from the Culturally Affirming Climate Survey toward multiple instruments.
+  Domain: Education, Artificial intelligence
+  Concept: Measurement, Education data
+  Technology: JavaScript, Next.js, React, Node.js, AWS Lambda, DynamoDB, AWS Bedrock, Claude, Qualtrics
+  Platform: AWS, Vercel, Web
+  Methodology: Instrument design
+  Credits: Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. By his account, it was developed in close partnership with Village of Wisdom and its Culturally Affirming Climate Survey.
+  See: https://www.discriminology.com/
+  Read: https://www.discriminology.com/architecture
+  Read: https://marzee.co/case-studies/di-plus-ai-survey-insights
+  See: https://wegomajor.com/
+  See: https://marzee.co/
+- School Report Cards (Software, Live): https://demarpitman.ai/w/school-report-cards/
+  School-level reporting on educational opportunity, discipline and disparities.
+  Discriminology describes School Report Cards as a national public measurement platform that translates publicly available education data into consistent, comparable indicators across schools and communities. By DeMar Pitman's account, it is one continuing work, built in several generations since Discriminology's beta site, which a 2019 profile in Mic described as letting people look up schools and districts and see rates of disciplinary action by race and gender.
+  Domain: Education, Data and information
+  Concept: Disparity measures, School discipline, Education data, Measurement, Data pipelines
+  Technology: TypeScript, Next.js, React, SQL, PostgreSQL, Prisma, Algolia
+  Platform: AWS, Vercel, Web
+  Credits: Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. By his account, School Report Cards and related Discriminology work have involved community-based organizations, the Schott Foundation and organizations in its Opportunity to Learn network.
+  Open: https://k12.discriminology.com/
+  See: https://www.discriminology.com/
+  Read: https://www.mic.com/impact/discriminology-founder-demar-pitman-wants-to-educate-parents-about-school-discrimination-18732239
+  See: https://wegomajor.com/
+  See: https://marzee.co/
+- Educational Equity Data Commons (Software, Published): https://demarpitman.ai/w/educational-equity-data-commons/
+  Open-source data processing for district-level education disparity measures.
+  A data pipeline for the U.S. Department of Education's Civil Rights Data Collection, covering the school years 2011–12, 2013–14, 2015–16 and 2017–18. It cleans and standardizes the files across years, aggregates schools into districts, and computes rates, risk ratios between student groups and a dissimilarity score for each district, with flags for statistical significance. The code is public under the GNU Affero General Public License, version 3; its history runs from July 2020 to July 2022.
+  Domain: Education, Data and information
+  Concept: Education data, Disparity measures, Data pipelines
+  Technology: Python, SQL
+  Methodology: Open source
+  Credits: Most of the pipeline was written by Asna Ansari, by the repository's public history. It follows ProPublica's Miseducation methodology for small counts, and uses data from the U.S. Department of Education's Office for Civil Rights and school locations from the National Center for Education Statistics.
+  See: https://github.com/Discriminology/Educational-Equity-Data-Commons
+  - 18 Jul 2022: The latest change in the public repository carries this date. Evidence: https://github.com/Discriminology/Educational-Equity-Data-Commons
+  - 25 Sep 2020: The repository's history shows the GNU Affero General Public License, version 3, added on this day. Evidence: https://github.com/Discriminology/Educational-Equity-Data-Commons
+  - 4 Jul 2020: The public repository's earliest commit carries this date. Evidence: https://github.com/Discriminology/Educational-Equity-Data-Commons
+- Racial Equity Matrix (Tool, Published): https://demarpitman.ai/w/racial-equity-matrix/
+  A research-informed framework assessing institutional commitments to educational equity.
+  The Racial Equity Matrix is a framework developed in 2018 by Discriminology, Village of Wisdom and we are, with eight community development financial institutions (CDFIs). It is organized around ten equity focus areas and four lenses on an institution's commitments, with structured assessment and conversation materials meant to inform discussions about investing in schools. Its published overview names Resources among the four lenses; its screening tool names Incentives in that place. Participating lenders have since described piloting it with school borrowers and adapting elements of it. These accounts show collaboration, piloting and adaptation; they do not show validated measurement or effects on students.
+  Domain: Education, Civic systems
+  Concept: Racial equity, Measurement, Assessment
+  Methodology: Instrument design
+  Credits: Developed by Discriminology, Village of Wisdom and we are, with eight CDFIs, among them Reinvestment Fund and the Low Income Investment Fund. DeMar Pitman's contributions, by his account, included research, conceptual development, indicator and instrument design, technical prototyping, implementation, and demonstrations during workshops.
+  Read: https://cdn.ofn.org/uploads/2022/02/24093012/REM-Informational-v0.2.2.1.pdf
+  Read: https://www.reinvestment.com/insights/centering-equity-in-education/
+  Read: https://www.liifund.org/research/inspiration-from-the-field-education-impact-tool-and-its-effects-on-our-lending/
+  Read: https://nextcity.org/urbanist-news/is-there-a-formula-to-creating-an-anti-racist-school
+  - 12 Jan 2022: The Low Income Investment Fund described piloting the matrix with school borrowers and building elements of it into its Education Impact Tool. Evidence: https://www.liifund.org/research/inspiration-from-the-field-education-impact-tool-and-its-effects-on-our-lending/
+  - 20 Sep 2021: Reinvestment Fund published an account of the collaborative and of the matrix's development. Evidence: https://www.reinvestment.com/insights/centering-equity-in-education/
+  - 2018: Discriminology, Village of Wisdom and we are worked with eight CDFIs to develop the Racial Equity Matrix. Evidence: https://cdn.ofn.org/uploads/2022/02/24093012/REM-Informational-v0.2.2.1.pdf Evidence: https://www.reinvestment.com/insights/centering-equity-in-education/
+- Humanizing Student Success Systems (Essay, Published): https://demarpitman.ai/w/humanizing-student-success-systems/
+  Student support systems viewed through context, equity and ecological systems thinking.
+  Subtitled "Key Takeaways from the GRAD Partnership Convening", the essay reflects on Multi-Tiered System of Supports and Student Success Systems: humanizing data, collaboration across teams, equity and cultural competency, community engagement, and an ecological systems perspective.
+  Domain: Education, Culture
+  Concept: Student support systems, Systems thinking, Ecological systems theory, Education data
+  Read: https://www.linkedin.com/pulse/humanizing-student-success-systems-key-takeaways-from-demar-pitman-jyouf
+  Read: https://demarpitman.substack.com/p/humanizing-student-success-systems
+  - 8 Nov 2023: Published on LinkedIn. Evidence: https://www.linkedin.com/pulse/humanizing-student-success-systems-key-takeaways-from-demar-pitman-jyouf
+- A System of Record for Education Decision Context (Essay, Published): https://demarpitman.ai/w/education-decision-context/
+  Preserving the reasoning and conditions behind institutional decisions.
+  The essay proposes that education communities keep a durable, cumulative record of how institutional decisions are made, including the conditions, discretion and participation behind them, as civic infrastructure rather than a technical tool.
+  Domain: Education, Civic systems
+  Concept: Decision context, Education governance
+  Read: https://www.linkedin.com/pulse/system-record-education-decision-context-d%CE%BEmar--t1ece
+  - 26 Dec 2025: Published on LinkedIn. Evidence: https://www.linkedin.com/pulse/system-record-education-decision-context-d%CE%BEmar--t1ece
+- 2017: Discriminology is founded, by the account of a 2019 Mic profile; Echoing Green lists its founder as a 2017 fellow. Evidence: https://fellows.echoinggreen.org/fellow/demar-pitman/ Evidence: https://www.mic.com/impact/discriminology-founder-demar-pitman-wants-to-educate-parents-about-school-discrimination-18732239
+- 27 Sep 2019: Mic publishes a profile of Discriminology, describing a site in beta for looking up school discipline rates by race and gender. Evidence: https://www.mic.com/impact/discriminology-founder-demar-pitman-wants-to-educate-parents-about-school-discrimination-18732239
+
+### AEIIEA
+
+Studying intelligence and developing infrastructure for preserving evidence and making records of inquiry independently verifiable.
+
+- A System of Record for Education Decision Context (Essay, Published): https://demarpitman.ai/w/education-decision-context/
+  Preserving the reasoning and conditions behind institutional decisions.
+  The essay proposes that education communities keep a durable, cumulative record of how institutional decisions are made, including the conditions, discretion and participation behind them, as civic infrastructure rather than a technical tool.
+  Domain: Education, Civic systems
+  Concept: Decision context, Education governance
+  Read: https://www.linkedin.com/pulse/system-record-education-decision-context-d%CE%BEmar--t1ece
+  - 26 Dec 2025: Published on LinkedIn. Evidence: https://www.linkedin.com/pulse/system-record-education-decision-context-d%CE%BEmar--t1ece
+- Record contract and checker (Tool, Live): https://demarpitman.ai/w/record-contract/
+  A local checker for evidence bundles and their cryptographic commitments.
+  aeiiea-verify is a checker that opens a record's evidence bundle in the visitor's own browser, compares the bundle's bytes with the fingerprints it carries and with the applicable schema and instrument checks, and reports which checks pass and which could not be completed. In sampled browser tests it made no upload after loading. Since 9 December 2026, the written contract, the checker's source, a package of 231 conformance test cases and the release manifest are public in AEIIEA's record-contract repository; the producer implementations and the complete research archive are not part of that release. Five further checkers, all written by AI models from the published package, agree with it on all 231 cases. Each case carries the answer a correct checker must give, and none of those five checkers is in the repository. Since 14 October 2026, an outside timestamp authority has timestamped lists of the archive's index files; such a timestamp shows that a list existed by that time.
+  Domain: Artificial intelligence, Data and information
+  Concept: Open specification, Offline checker, Verification, Sealed records, Trusted timestamps, Evidence infrastructure
+  Technology: JavaScript, Node.js, Go, WebAssembly, SHA-256
+  Platform: Web
+  Methodology: Conformance testing, Open source, Multiple implementations, Cross-model review, AI-assisted development
+  Read: https://github.com/AEIIEA/record-contract
+  Check: https://explorer.aeiiea.io/verify
+  See: https://explorer.aeiiea.io/verify/releases.json
+  - 9 Dec 2026: Public preview Release 1 of the AEIIEA record contract 0.3.0, offline checker 0.7.0 and 231 conformance cases. Evidence: https://github.com/AEIIEA/record-contract
+  - 23 Nov 2026: Checker 0.7.0, the version the site served when checked on 3 December 2026, carries this date in the project's public release list. Evidence: https://explorer.aeiiea.io/verify/aeiiea-verify.browser.js Evidence: https://explorer.aeiiea.io/verify/releases.json
+  - 16 Nov 2026: Checker 0.5.0, the earliest release that lists contract version 0.3.0, carries this date in the public release list. Evidence: https://explorer.aeiiea.io/verify/releases.json
+  - 2 Nov 2026: Checker 0.3.0 carries this date in the project's public release list, the earliest of six numbered releases. Evidence: https://explorer.aeiiea.io/verify/releases.json
+  - 14 Oct 2026: DigiCert, an outside timestamp authority, timestamps a list of the archive's daily index files. Evidence: https://explorer.aeiiea.io/api/witness/evidence
+  - 13 Oct 2026: The checker, then numbered 0.2.0, is dated from this day in the project's public release list. Evidence: https://explorer.aeiiea.io/verify/releases.json Evidence: https://explorer.aeiiea.io/api/readout/history
+  - 19 Feb 2026: Record format 1.0.0 carries this date in the project's public history. Evidence: https://explorer.aeiiea.io/api/readout/history
+- Symposium and the Explorer (Software, Live): https://demarpitman.ai/w/symposium/
+  Structured multi-model evaluation and verifiable research records.
+  Symposium is AEIIEA's private structured multi-model evaluation harness, designed to examine model responses and judgment through defined interaction protocols. Its structured multi-model evaluation sessions produce evaluation records; auditing and narration are available in sessions, not present in every record. The Explorer is the public, read-only site where anyone can read those evaluation records and check each against its recorded commitment. Such a check shows consistency with that commitment; it does not show that what a record says is true, or who published it.
+  Domain: Artificial intelligence
+  Concept: AI evaluation, Multi-model systems, Sealed records
+  Technology: JavaScript, Three.js
+  Platform: Web
+  Methodology: AI-assisted development, Cross-model review
+  Check: https://explorer.aeiiea.io/
+  Read: https://explorer.aeiiea.io/trust
+  - 24 Nov 2026: After a gap since 20 October, new evaluation records appear, in record format 1.4.0, which names the contract they were made under. Evidence: https://explorer.aeiiea.io/r/a792f974b9821b13 Evidence: https://explorer.aeiiea.io/api/counts
+  - 20 Mar 2026: The earliest record in the public archive carries this date. Evidence: https://explorer.aeiiea.io/r/9a04a26eb9be87a6
+  References Record contract and checker: https://demarpitman.ai/w/record-contract/
+- Atlas and Agora (Research, Research): https://demarpitman.ai/w/atlas-agora/
+  Research into the public record of how education decisions are made.
+  Atlas and Agora investigate how the public records of education governance can be collected, preserved and organized to make institutional decision-making more accessible. Agora develops methods and instruments for capturing documentary evidence, while Atlas organizes that evidence around places, institutions, authority and historical change. Research datasets and collection tools exist, with separate AI-assisted assessments of sampled records and methods. The proposed integration with AEIIEA's shared record infrastructure remains under development.
+  Domain: Education, Civic systems, Data and information, Artificial intelligence
+  Concept: Education governance, Decision context, Provenance, Education data, Evidence infrastructure, Digital preservation, Computational preservation
+  Methodology: Document analysis, Cross-model review, AI-assisted development, Evidence custody
+  Credits: Led by DeMar Pitman, with AI research agents under his direction and outside AI review. That review is not human peer review.
+  - 8 Dec 2026: All 690 district checklist slots were accounted for, through searches or documented access limitations.
+  - 20 Nov 2026: Documentary research on AI in North Carolina's 115 school districts began.
+  - 19 Nov 2026: A national base of 92,404 public-school records was assembled, excluding Texas.
+  - 14 Nov 2026: State report-card datasets were loaded for 30 jurisdictions; the limits encountered in the other 21 were documented.
+  - 24 Oct 2026: An experimental collection methodology for public education records, version 0.1, was documented.
+  - 20 Oct 2026: Atlas and Agora research began.
+- Epistemic Engine (Essay, Published): https://demarpitman.ai/w/epistemic-engine/
+  An essay on separating roles within a structured multi-model system.
+  The essay describes a structured multi-model system in which separate models argue, audit the exchange and narrate it, with no model able to see the whole. It argues that separating generation, evaluation, interpretation and governance keeps a multi-model conversation from converging too quickly on fluent but ungrounded claims.
+  Domain: Artificial intelligence
+  Concept: Multi-model systems, AI evaluation
+  Read: https://aeiiea.org/blog/epistemic-engine
+  - 28 Feb 2026: The essay's page on aeiiea.org was last changed on this day, by the page's own data. Evidence: https://aeiiea.org/blog/epistemic-engine
+- Structural Invariants (Essay, Published): https://demarpitman.ai/w/structural-invariants/
+  An essay on testing multi-model systems by what must always hold.
+  Describes testing the core of a multi-model dialogue system by its invariants: events in strict order, turn counts that match the transcript, costs that reconcile, and limits that stay bounded. It also describes stopping the system at awkward moments to confirm that nothing is left in an inconsistent state.
+  Domain: Artificial intelligence
+  Concept: Multi-model systems
+  Methodology: Invariant testing, Adversarial testing
+  Read: https://aeiiea.org/blog/structural-invariants
+  - 25 Feb 2026: The essay's page on aeiiea.org was last changed on this day, by the page's own data. Evidence: https://aeiiea.org/blog/structural-invariants
+- Chaos Engineering (Essay, Published): https://demarpitman.ai/w/chaos-engineering/
+  An essay on stress-testing judgment in autonomous AI systems.
+  Argues that systems which perceive, decide and act face attacks on interpretation rather than on code, such as prompt injection and poisoned context. It proposes applying that pressure deliberately, before the world does, and measuring a system by how wisely it declines to act.
+  Domain: Artificial intelligence
+  Concept: Agentic systems, AI evaluation
+  Read: https://aeiiea.org/blog/blog-post-title-three-y3peb-4lwnz-6wacb
+  - 28 Feb 2026: The essay's page on aeiiea.org was last changed on this day, by the page's own data. Evidence: https://aeiiea.org/blog/blog-post-title-three-y3peb-4lwnz-6wacb
+- 2025: AEIIEA begins, as a Discriminology research initiative.
+
+### CypherDAO
+
+Exploring computation as an artistic medium, with roots in supporting and preserving the work of Black and Brown creators.
+
+- The Chamber (Artwork, Published): https://demarpitman.ai/w/the-chamber/
+  A Commodore 64 artwork with block-derived room variation.
+  The Chamber is a collection of 64 tokens sharing one Commodore 64 program, with fixed token traits and room parameters derived from Ethereum block data. The tokens were minted after the contract was deployed, and the collection was then locked, closing the minting role. Token pages assemble the preserved emulator and program from chain state; two sampled pages were run offline.
+  Domain: Art, Computing
+  Concept: Commodore 64, Emulation, Generative art, On-chain art
+  Technology: Solidity, 6502 / 6510, Python
+  Platform: Ethereum, Web
+  Credits: The Tony demo is by Maciej Małecki, Rafał Dudek and Sami Juntunen. nopsta stored the emulator on Ethereum in 2022; The Chamber was created independently afterwards.
+  See: https://chamber64.com/
+  Play: https://chamber64.com/machine/
+  Read: https://chamber64.com/black-paper-00/
+  See: https://github.com/DeMEdPit/the-chamber
+  Check: https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/machine/verify.py
+  See: https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/machine/catalogue.json
+  Check: https://etherscan.io/address/0x75FD5A9c4440c38561A0099B216F825b7C6db924
+  Check: https://onchainchecker.xyz/collection/ethereum/0x75fd5a9c4440c38561a0099b216f825b7c6db924/20
+  - 8 Sep 2026: The Chamber contract was deployed to Ethereum on 8 September 2026 (UTC). Contract on ethereum: 0x75FD5A9c4440c38561A0099B216F825b7C6db924 (checked 2026-12-04: Research B read the creation transaction and receipt through two public nodes, checked the block time and code before and at creation, and compared code with the pinned-block reading.)
+  - 8 Sep 2026: After all 64 tokens existed, The Chamber's minting role was closed on 8 September 2026 (UTC). Contract on ethereum: 0x75FD5A9c4440c38561A0099B216F825b7C6db924 (checked 2026-12-04: Research B queried the Locked event and read locked() and totalSupply() immediately before and in the lock block through an archival public node.)
+  - 30 Aug 2026: READY 64 was deployed to Ethereum on 30 August 2026 (UTC). Contract on ethereum: 0x0444C08150D830b3056926119DBEaB791669fF53 (checked 2026-12-04: Research B read the creation transaction and receipt through two public nodes, checked the block time and code before and at creation, and compared code with the pinned-block reading.)
+  - 28 Aug 2026: The Tony: Born for Adventure demo token was deployed to Ethereum on 28 August 2026 (UTC). Contract on ethereum: 0xeBa8B68d17cAEaC99044aC9b8C9D44C0bBC8376C (checked 2026-12-04: Research B read the creation transaction and receipt through two public nodes, checked the block time and code before and at creation, and compared code with the pinned-block reading.)
+  References OpenROMs — Pressing 1: https://demarpitman.ai/w/openroms-pressing-1/
+- Perception Chamber Canary (Artwork, Published): https://demarpitman.ai/w/perception-chamber/
+  A small learner whose saved revisions are replay-checked on Ethereum.
+  Perception Chamber Canary is a single-token artwork in which a Commodore 64 program uses a perceptron with 80 inputs, 10 actions and 800 signed weights. The program runs in an emulator in the browser; an Ethereum contract replays submitted lessons and checks the derived state before accepting a new revision. When its lineage was read on 4 December 2026, it held 94 lessons across three saved revisions. That record does not show who produced the lessons, or that the Commodore 64 program computes exactly as the contract does.
+  Domain: Art, Artificial intelligence, Computing
+  Concept: Perceptron, Machine learning, Deterministic replay, Commodore 64, Emulation, On-chain art
+  Technology: Solidity, 6502 / 6510, Python
+  Platform: Ethereum, Web
+  Credits: nopsta stored the emulator on Ethereum in 2022; The Chamber was created independently afterwards.
+  Play: https://chamber64.com/machine/
+  Read: https://chamber64.com/black-paper-01/
+  See: https://listofaimodelsthatarefullyonchain.com/
+  Check: https://github.com/incarterseyes/listofaimodelsthatarefullyonchain/blob/bd0af8d3d7d3ef35e4d7e31a7a293673cac42107/models/perception-chamber-canary.json
+  Check: https://etherscan.io/address/0x6f54E1aAE0E9A679A52e5E733645cB11e0cE6127
+  Check: https://onchainchecker.xyz/collection/ethereum/0x6f54e1aae0e9a679a52e5e733645cb11e0ce6127/1
+  - 4 Dec 2026: Perception Chamber Canary was accepted into the external registry of neural networks stored on Ethereum. Evidence: https://github.com/incarterseyes/listofaimodelsthatarefullyonchain/pull/21 Evidence: https://github.com/incarterseyes/listofaimodelsthatarefullyonchain/actions/runs/47361026921/job/145138586779 Evidence: https://listofaimodelsthatarefullyonchain.com/
+  - 17 Sep 2026: Perception Chamber Canary was deployed to Ethereum on 17 September 2026 (UTC). Contract on ethereum: 0x6f54E1aAE0E9A679A52e5E733645cB11e0cE6127 (checked 2026-12-04: Research B read the creation transaction and receipt through two public nodes, checked the block time and code before and at creation, and compared code with the pinned-block reading.)
+  - 17 Sep 2026: The canary's on-chain lineage lists three saved revisions dated 17 September 2026 (UTC). Contract on ethereum: 0x6f54E1aAE0E9A679A52e5E733645cB11e0cE6127 (checked 2026-12-04: Research B read head(1), lineageJSON(1) and brain(1) at the pinned block, dated the recorded revision blocks, and compared the retrieved head brain's SHA-256 with the recorded canonical hash.)
+  Extends The Chamber: https://demarpitman.ai/w/the-chamber/
+- OpenROMs — Pressing 1 (Software, Published): https://demarpitman.ai/w/openroms-pressing-1/
+  C64 firmware built from the OpenROMs project, as a locked release on Ethereum.
+  A locked release on Ethereum of three ROM images for a Commodore 64 compatible machine: KERNAL, BASIC and the character generator, built from the OpenROMs project at a named git commit, as the release's own on-chain readme says. The release holds seven parts, among them the ROMs, the build closure, the licences and its evidence; its own integrity checks pass, and its compiled program has no function that can change it. It is a separate release from the emulator The Chamber's pages run.
+  Domain: Computing
+  Concept: Open firmware, Computational preservation, Verification, Commodore 64
+  Technology: Solidity, 6502 / 6510
+  Platform: Ethereum
+  Credits: The firmware is the OpenROMs project's work; this release stores a build of it, at the upstream commit its on-chain readme names (ad178dbe4d48cd6a317737a8e0e7e662f7e33d32). The release itself was made by CypherDAO.
+  See: https://github.com/DeMEdPit/openroms-ethereum-pressing-1
+  Check: https://etherscan.io/address/0xE0a71d57FB514C8f5793e26937559935350b3406
+  See: https://x.com/CypherDAO
+  - 3 Sep 2026: OpenROMs C64 firmware, pressing 1, was deployed to Ethereum on 3 September 2026 (UTC). Contract on ethereum: 0xE0a71d57FB514C8f5793e26937559935350b3406 (checked 2026-12-04: Research B read the creation transaction and receipt through two public nodes, checked the block time and code before and at creation, and compared code with the pinned-block reading.)
+- Black Paper 00: Genesis (Paper, Published): https://demarpitman.ai/w/black-paper-00-genesis/
+  A technical paper on The Chamber's program, room generation and authored behavior.
+  The paper describes the original Chamber's token traits, block-derived program parameters and authored character behavior. It discusses the shift from sound-chip-derived randomness to a seeded mechanism and distinguishes emulator testing from untested physical hardware. The deployed collection was minted after contract creation and then locked; the linked paper's constructor-minting statement is inaccurate.
+  Domain: Art, Computing
+  Concept: Commodore 64, Emulation, Generative art
+  Platform: Ethereum
+  Read: https://chamber64.com/black-paper-00/
+  Read: https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/black-paper-00/paper.md
+  - 2026: Published. Evidence: https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/black-paper-00/paper.md
+  Documents The Chamber: https://demarpitman.ai/w/the-chamber/
+- Black Paper 01: Perception (Paper, Published): https://demarpitman.ai/w/black-paper-01-perception/
+  A technical paper on portable learned state and replay-checked learning.
+  The paper describes an 80-input, 10-output perceptron and its serialized state. It discusses the proposed integrity boundary between the Commodore 64 runtime, reference implementation and Ethereum, as well as prior art and limits of the claims.
+  Domain: Art, Artificial intelligence
+  Concept: Perceptron, Machine learning, Deterministic replay, Provenance, Commodore 64
+  Platform: Ethereum
+  Read: https://chamber64.com/black-paper-01/
+  Read: https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/black-paper-01/paper.md
+  - 2026: Published. Evidence: https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/black-paper-01/paper.md
+  Documents Perception Chamber Canary: https://demarpitman.ai/w/perception-chamber/
+- Toward a Shared Language for On-Chain Art (Essay, Published): https://demarpitman.ai/w/taxonomy/
+  A non-hierarchical taxonomy of how art relates to Ethereum.
+  A working draft, version 0.1, proposing six descriptive, non-hierarchical axes for how a work of art relates to Ethereum, and class labels for common regions of that space. Written by DeMar Pitman and published through CypherDAO, it benefited from community critique, feedback and suggestions.
+  Domain: Art, Culture
+  Concept: On-chain art, Taxonomy, Cryptography
+  Platform: Ethereum
+  Read: https://x.com/CypherDAO/status/2086637952482865318
+  See: https://x.com/CypherDAO
+  - Aug 2026: The supplied working draft carries version 0.1 and an August 2026 date. Evidence: https://x.com/CypherDAO/status/2086637952482865318
+- Ethereum and the Cultural Escape Valve (Essay, Published): https://demarpitman.ai/w/ethereum-cultural-escape-valve/
+  Why culture is moving into computational systems, with Ethereum as medium and memory.
+  Published through CypherDAO. The essay argues that when established institutions cannot absorb new cultural forms, culture moves into new containers, and that Ethereum serves as both a new artistic medium and a new memory system, supporting new forms of patronage. Its comparison with Renaissance patronage is an interpretive argument.
+  Domain: Culture, Art
+  Platform: Ethereum
+  Read: https://x.com/CypherDAO/status/1994829591861760471
+  - 29 Nov 2025: Published on X, through CypherDAO. Evidence: https://x.com/CypherDAO/status/1994829591861760471
+- 2020: CypherDAO begins.
+
+### Independent
+
+- Agenticity (Software, Live): https://demarpitman.ai/w/agenticity/
+  An interactive simulation exploring attention, opportunity and agency.
+  Agenticity is a single-page simulation that runs in the browser. An explorer acts in a small world while three quantities change: attention, opportunity and pressure; the page's own equations define agency as attention multiplied by effective opportunity. Its author describes it as a cognitive playground, made as a way to think.
+  Domain: Artificial intelligence
+  Concept: Agent simulation, Agency, Cognitive load, Particle system
+  Technology: JavaScript, Three.js
+  Platform: Web
+  Credits: Uses three.js and KaTeX. Its noise function is based on simplex-noise by Jonas Wagner. Its pressure model draws on the Yerkes–Dodson law (1908).
+  Play: https://agenticity.io/
+  - 24 Jan 2026: The Agenticity page served at agenticity.io was last changed on this day, by the date its server gives. Evidence: https://agenticity.io Evidence: https://agenticity.io/
+- Accelerationism, Racial Equity, and the Need for Thoughtful Technological Progress (Essay, Published): https://demarpitman.ai/w/accelerationism-racial-equity/
+  An essay on technological progress, racial equity and accountability.
+  The author's 2024 argument that technological progress need not be halted but should center racial equity: inclusive AI, ethical oversight, and the involvement of marginalized communities in designing and governing decentralized systems. It is a perspective, not an empirical study.
+  Domain: Artificial intelligence, Civic systems
+  Concept: Racial equity, Algorithmic bias
+  Read: https://www.linkedin.com/pulse/accelerationism-racial-equity-need-thoughtful-progress-demar-pitman-o021f
+  - 2 Oct 2024: Published on LinkedIn. Evidence: https://www.linkedin.com/pulse/accelerationism-racial-equity-need-thoughtful-progress-demar-pitman-o021f
+- Build What You Believe Should Exist (Essay, Published): https://demarpitman.ai/w/build-what-you-believe-should-exist/
+  AI-assisted development, creative agency and the changing economics of imagination.
+  Subtitled "The Changing Economics of Imagination", the essay argues that AI-assisted development narrows the distance between imagining a system and building a first version of it, and encourages testing ideas against reality and with the people they serve, rather than waiting for funding to validate them first.
+  Domain: Artificial intelligence
+  Concept: Agency
+  Read: https://demarpitman.substack.com/p/build-what-you-believe-should-exist
+  - 26 Oct 2026: Published on Substack. Evidence: https://demarpitman.substack.com/p/build-what-you-believe-should-exist
+- Unseen Rhythms: Navigating the Hidden Systems of Life (Essay, Published): https://demarpitman.ai/w/unseen-rhythms/
+  Why the systems that shape daily life are hard to see, and why seeing them matters.
+  An essay on the natural and human-made systems that guide everyday actions, decisions and perceptions; on why people tend not to notice them; and on why recognizing them is needed to make informed decisions and exercise agency.
+  Concept: Systems thinking, Agency
+  Read: https://www.linkedin.com/pulse/unseen-rhythms-navigating-hidden-systems-life-demar-pitman-gurve/
+  - 28 Oct 2023: Published on LinkedIn. Evidence: https://www.linkedin.com/pulse/unseen-rhythms-navigating-hidden-systems-life-demar-pitman-gurve/
+- How I Use Foundation Models to Give Structure to a Nonlinear Mind (Essay, Published): https://demarpitman.ai/w/foundation-models-nonlinear-mind/
+  Using several foundation models side by side as scaffolding for nonlinear thought.
+  A first-person account, from November 2025, of using several foundation models side by side as cognitive scaffolding, moving one idea through them in what the essay calls a cognitive relay. Its descriptions of the models are the author's account at the time, not benchmarks.
+  Domain: Artificial intelligence
+  Concept: Multi-model systems
+  Read: https://www.linkedin.com/pulse/how-i-use-foundation-models-give-structure-nonlinear-mind-d%CE%BEmar--vb7me/
+  - 25 Nov 2025: Published on LinkedIn. Evidence: https://www.linkedin.com/pulse/how-i-use-foundation-models-give-structure-nonlinear-mind-d%CE%BEmar--vb7me/
+
+## How I build
+
+Building is an extension of how I think. It gives thought a form that can be examined, transformed, and brought into relation with other things.
+
+1. Building as inquiry: I approach building with a spirit of play and inquiry, exploring how systems behave, testing their boundaries, and discovering possibilities through construction.
+2. Collaborative intelligence: I work with people, foundation models, and agents in a cognitive relay. Different perspectives help structure, challenge, and extend ideas. I remain responsible for the direction, decisions, and work I publish.
+3. Composability: I favor systems and artifacts that can be connected, extended, and repurposed. What I build today may become a component of something I have not yet imagined.
+4. Participatory inquiry: I seek to build not only for communities, but with them, creating instruments through which knowledge can be examined, questioned, and collectively developed.
+5. Adversarial examination: For consequential work, I separate construction from review, challenge assumptions, test claims against evidence, and distinguish what is known from what is inferred.
+6. Preservation and iteration: I preserve artifacts, their provenance, significant decisions, and known limitations. I document corrections and treat completed work as material for further inquiry.
+
+Construction as a recursive process of inquiry.
+
+1. Thought & imagination: Questions · Intuition · Intent
+2. Cognitive relay: Human and artificial intelligence
+3. Construction: Instruments · Systems · Artifacts
+4. Examination: Evidence · Critique · Testing
+5. Preservation & participation: Adapt · Compose · Extend
+- From Examination back to Construction
+- From Preservation & participation back to Thought & imagination: reflection
+- From Preservation & participation back to Cognitive relay: new possibilities
+
+## About
+
+My background is in psychology. Before founding Discriminology, I worked in public schools in behavioral intervention and restorative justice. Those experiences deepened my interest in the reciprocal relationship between people and the systems they inhabit—how institutions, culture, and environments shape human experience, and how people, in turn, can influence those systems.
+
+Through Discriminology, I have worked alongside families, researchers, community-based organizations, designers, and engineers to develop instruments for examining these relationships. I am interested in what observable phenomena can reveal about less visible institutional structures, and how access to knowledge can expand individual and collective agency.
+
+Through CypherDAO and AEIIEA, I have extended these interests into computational art and the study of intelligence. My curiosity about cryptography, feedback loops, adaptation, and complex systems is also informed by a lifelong interest in games, play, and experimentation.
+
+I am increasingly drawn to creating environments in which communities can participate in inquiry, experimentation, and creation—using intelligence and evidence to better understand and shape the systems around them.
+
+### Fellowships
+
+Fast Forward, Roddenberry Foundation, Echoing Green and 4.0 Schools, 2017 to 2019
+
+- 2019 cohort: Fellow; Fast Forward.
+- 2019 cohort: Fellow; Roddenberry Foundation.
+- 2017 cohort: Black Male Achievement Fellow; Echoing Green.
+- 2017 cohort: Fellow; 4.0 Schools.
+
+### In schools
+
+Restorative justice and behavioral support in Florida schools, 2011 to 2017
+
+- Jan 2016 – Aug 2017: Restorative Justice Coordinator; Visible Men Academy, Bradenton. Coordinated staff development and progress monitoring in restorative practices, trauma-informed care, crisis response and de-escalation.
+- Jan 2014 – Oct 2015: Restorative Justice Coordinator; Sarasota County Schools. Restorative approaches to discipline, relationship-building and behavioral intervention.
+- May 2012 – Nov 2013: Behavioral Coach; Suncoast School for Innovative Studies, Sarasota. Behavioral support and individual strategies for success in the classroom.
+- Dec 2011 – Jan 2014: Camp Counselor; JFCS of the Suncoast.
+
+### Education
+
+B.A. in Psychology, University of South Florida, 2011
+
+- 2011: Bachelor of Arts in Psychology; University of South Florida. Pi Gamma Mu Honor Society.
+
+### Certificates
+
+Verified online courses, 2015 to 2018: data science, cloud infrastructure, business and education policy
+
+- Apr 2018: Data Science for Executives, a professional certificate program; Columbia Engineering, edX. (https://credentials.edx.org/credentials/000ceb180e1240658971cc4b470f2ca3/)
+- Apr 2018: Enabling Technologies for Data Science and Analytics: The Internet of Things; Columbia Engineering, edX. (https://courses.edx.org/certificates/79ad11fe7e174e828a9335db07e88f34)
+- 2017 or 2018: Machine Learning for Data Science and Analytics; Columbia Engineering, edX. (https://courses.edx.org/certificates/528c4e08e60f411a86ae2ed2041a70ed)
+- Jul 2017: Statistical Thinking for Data Science and Analytics; Columbia Engineering, edX. (https://courses.edx.org/certificates/9daf0c238aa448d09c37fd528084f274)
+- Apr 2018: Architecting with Google Cloud Platform, a specialization; Google, Coursera. (https://www.coursera.org/account/accomplishments/specialization/certificate/W6ACS3ZF3VQF)
+- Apr 2018: Reliable Cloud Infrastructure: Design and Process; Google, Coursera. (https://www.coursera.org/account/accomplishments/certificate/ETDLRGBR55VB)
+- Apr 2018: Elastic Cloud Infrastructure: Containers and Services; Google, Coursera.
+- Mar 2018: Elastic Cloud Infrastructure: Scaling and Automation; Google, Coursera. (https://www.coursera.org/account/accomplishments/certificate/VLY8ZHNUGZRJ)
+- Mar 2018: Essential Cloud Infrastructure: Core Services; Google, Coursera. (https://www.coursera.org/account/accomplishments/certificate/FJBX23PAK5VN)
+- Mar 2018: Essential Cloud Infrastructure: Foundation; Google, Coursera. (https://www.coursera.org/account/accomplishments/certificate/ENM4WHDM67BM)
+- Feb 2018: Google Cloud Platform Fundamentals: Core Infrastructure; Google, Coursera. (https://www.coursera.org/account/accomplishments/certificate/4LPXYBNK9QH7)
+- Apr 2018: Entrepreneurship 1: Developing the Opportunity; University of Pennsylvania, Coursera. (https://www.coursera.org/account/accomplishments/certificate/VTL9WWPC8758)
+- Jul 2017: Saving Schools: History, Politics, and Policy in U.S. Education; Harvard University, edX. (https://courses.edx.org/certificates/2c2cb80509984599856c3312d39331bc)
+- Aug 2015: Model Thinking; University of Michigan, Coursera.
+- Jul 2015: Intro to Operations Management; The Wharton School, Coursera.
+- Jun 2015: Intro to Marketing; The Wharton School, Coursera.
+- Apr 2015: Networks, Crowds, and Markets; Cornell University, edX. (https://s3.amazonaws.com/verify.edx.org/downloads/e50bde2796ab4331bd5a679a36f15ba8/Certificate.pdf)
+
+### Service
+
+U.S. Army Reserve, 2002 to 2007
+
+- 2002 – 2007: Petroleum Supply Specialist (92F); United States Army Reserve. Quartermaster School Honor Graduate.
+
+Contact: dpitman@discriminology.com · LinkedIn: https://www.linkedin.com/in/demarpitman/ · GitHub: https://github.com/DeMEdPit

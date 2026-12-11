@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>DeMar Pitman</title>
+<subtitle>Over the past decade, my work has ranged from supporting students in K–12 public schools to building measurement systems, computational artworks, and instruments for studying intelligence. Across these fields, I build to give form to thought, bring disparate ideas into relation, and help expand the possibility space of our collective imagination.</subtitle>
+<id>https://demarpitman.ai/</id>
+<link rel="alternate" href="https://demarpitman.ai/"/>
+<link rel="self" href="https://demarpitman.ai/feed.xml"/>
+<updated>2026-12-11T00:00:00Z</updated>
+<author><name>DeMar Pitman</name></author>
+<entry>
+<title>Record contract and checker: Public preview Release 1 of the AEIIEA record contract 0.3.0, offline checker 0.7.0 and 231 conformance cases.</title>
+<id>https://demarpitman.ai/#e-record-contract-public-release-1</id>
+<link rel="alternate" href="https://demarpitman.ai/w/record-contract/"/>
+<updated>2026-12-09T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">Public preview Release 1 of the AEIIEA record contract 0.3.0, offline checker 0.7.0 and 231 conformance cases. (9 Dec 2026)</content>
+</entry>
+<entry>
+<title>Atlas and Agora: All 690 district checklist slots were accounted for, through searches or documented access limitations.</title>
+<id>https://demarpitman.ai/#e-atlas-agora-nc-slots-accounted</id>
+<link rel="alternate" href="https://demarpitman.ai/w/atlas-agora/"/>
+<updated>2026-12-08T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">All 690 district checklist slots were accounted for, through searches or documented access limitations. (8 Dec 2026)</content>
+</entry>
+<entry>
+<title>Perception Chamber Canary was accepted into the external registry of neural networks stored on Ethereum.</title>
+<id>https://demarpitman.ai/#e-pc-registry-listed</id>
+<link rel="alternate" href="https://demarpitman.ai/w/perception-chamber/"/>
+<updated>2026-12-04T00:00:00Z</updated>
+<category term="CypherDAO"/>
+<content type="text">Perception Chamber Canary was accepted into the external registry of neural networks stored on Ethereum. (4 Dec 2026)</content>
+</entry>
+<entry>
+<title>Symposium and the Explorer: After a gap since 20 October, new evaluation records appear, in record format 1.4.0, which names the contract they were made under.</title>
+<id>https://demarpitman.ai/#e-symposium-format-1-4-0</id>
+<link rel="alternate" href="https://demarpitman.ai/w/symposium/"/>
+<updated>2026-11-24T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">After a gap since 20 October, new evaluation records appear, in record format 1.4.0, which names the contract they were made under. (24 Nov 2026)</content>
+</entry>
+<entry>
+<title>Record contract and checker: Checker 0.7.0, the version the site served when checked on 3 December 2026, carries this date in the project&#39;s public release list.</title>
+<id>https://demarpitman.ai/#e-record-contract-final</id>
+<link rel="alternate" href="https://demarpitman.ai/w/record-contract/"/>
+<updated>2026-11-23T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">Checker 0.7.0, the version the site served when checked on 3 December 2026, carries this date in the project&#39;s public release list. (23 Nov 2026)</content>
+</entry>
+<entry>
+<title>Atlas and Agora: Documentary research on AI in North Carolina&#39;s 115 school districts began.</title>
+<id>https://demarpitman.ai/#e-atlas-agora-nc-research-begins</id>
+<link rel="alternate" href="https://demarpitman.ai/w/atlas-agora/"/>
+<updated>2026-11-20T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">Documentary research on AI in North Carolina&#39;s 115 school districts began. (20 Nov 2026)</content>
+</entry>
+<entry>
+<title>Atlas and Agora: A national base of 92,404 public-school records was assembled, excluding Texas.</title>
+<id>https://demarpitman.ai/#e-atlas-agora-national-base</id>
+<link rel="alternate" href="https://demarpitman.ai/w/atlas-agora/"/>
+<updated>2026-11-19T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">A national base of 92,404 public-school records was assembled, excluding Texas. (19 Nov 2026)</content>
+</entry>
+<entry>
+<title>Record contract and checker: Checker 0.5.0, the earliest release that lists contract version 0.3.0, carries this date in the public release list.</title>
+<id>https://demarpitman.ai/#e-checker-0-5-0</id>
+<link rel="alternate" href="https://demarpitman.ai/w/record-contract/"/>
+<updated>2026-11-16T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">Checker 0.5.0, the earliest release that lists contract version 0.3.0, carries this date in the public release list. (16 Nov 2026)</content>
+</entry>
+<entry>
+<title>Atlas and Agora: State report-card datasets were loaded for 30 jurisdictions; the limits encountered in the other 21 were documented.</title>
+<id>https://demarpitman.ai/#e-atlas-agora-state-report-cards</id>
+<link rel="alternate" href="https://demarpitman.ai/w/atlas-agora/"/>
+<updated>2026-11-14T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">State report-card datasets were loaded for 30 jurisdictions; the limits encountered in the other 21 were documented. (14 Nov 2026)</content>
+</entry>
+<entry>
+<title>Record contract and checker: Checker 0.3.0 carries this date in the project&#39;s public release list, the earliest of six numbered releases.</title>
+<id>https://demarpitman.ai/#e-checker-0-3-0</id>
+<link rel="alternate" href="https://demarpitman.ai/w/record-contract/"/>
+<updated>2026-11-02T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">Checker 0.3.0 carries this date in the project&#39;s public release list, the earliest of six numbered releases. (2 Nov 2026)</content>
+</entry>
+<entry>
+<title>Build What You Believe Should Exist: Published on Substack.</title>
+<id>https://demarpitman.ai/#e-build-what-you-believe-should-exist-published</id>
+<link rel="alternate" href="https://demarpitman.ai/w/build-what-you-believe-should-exist/"/>
+<updated>2026-10-26T00:00:00Z</updated>
+<content type="text">Published on Substack. (26 Oct 2026)</content>
+</entry>
+<entry>
+<title>Atlas and Agora: An experimental collection methodology for public education records, version 0.1, was documented.</title>
+<id>https://demarpitman.ai/#e-atlas-agora-methodology-0-1</id>
+<link rel="alternate" href="https://demarpitman.ai/w/atlas-agora/"/>
+<updated>2026-10-24T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">An experimental collection methodology for public education records, version 0.1, was documented. (24 Oct 2026)</content>
+</entry>
+<entry>
+<title>Atlas and Agora research began.</title>
+<id>https://demarpitman.ai/#e-atlas-research-begins</id>
+<link rel="alternate" href="https://demarpitman.ai/w/atlas-agora/"/>
+<updated>2026-10-20T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">Atlas and Agora research began. (20 Oct 2026)</content>
+</entry>
+<entry>
+<title>Record contract and checker: DigiCert, an outside timestamp authority, timestamps a list of the archive&#39;s daily index files.</title>
+<id>https://demarpitman.ai/#e-witness-earliest-timestamp</id>
+<link rel="alternate" href="https://demarpitman.ai/w/record-contract/"/>
+<updated>2026-10-14T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">DigiCert, an outside timestamp authority, timestamps a list of the archive&#39;s daily index files. (14 Oct 2026)</content>
+</entry>
+<entry>
+<title>Record contract and checker: The checker, then numbered 0.2.0, is dated from this day in the project&#39;s public release list.</title>
+<id>https://demarpitman.ai/#e-checker-dated-from</id>
+<link rel="alternate" href="https://demarpitman.ai/w/record-contract/"/>
+<updated>2026-10-13T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">The checker, then numbered 0.2.0, is dated from this day in the project&#39;s public release list. (13 Oct 2026)</content>
+</entry>
+<entry>
+<title>Perception Chamber Canary was deployed to Ethereum on 17 September 2026 (UTC).</title>
+<id>https://demarpitman.ai/#e-pc-canary-deployed</id>
+<link rel="alternate" href="https://demarpitman.ai/w/perception-chamber/"/>
+<updated>2026-09-17T00:00:00Z</updated>
+<category term="CypherDAO"/>
+<content type="text">Perception Chamber Canary was deployed to Ethereum on 17 September 2026 (UTC). (17 Sep 2026)</content>
+</entry>
+<entry>
+<title>Perception Chamber Canary: The canary&#39;s on-chain lineage lists three saved revisions dated 17 September 2026 (UTC).</title>
+<id>https://demarpitman.ai/#e-pc-revisions-recorded</id>
+<link rel="alternate" href="https://demarpitman.ai/w/perception-chamber/"/>
+<updated>2026-09-17T00:00:00Z</updated>
+<category term="CypherDAO"/>
+<content type="text">The canary&#39;s on-chain lineage lists three saved revisions dated 17 September 2026 (UTC). (17 Sep 2026)</content>
+</entry>
+<entry>
+<title>The Chamber contract was deployed to Ethereum on 8 September 2026 (UTC).</title>
+<id>https://demarpitman.ai/#e-chamber-deployed</id>
+<link rel="alternate" href="https://demarpitman.ai/w/the-chamber/"/>
+<updated>2026-09-08T00:00:00Z</updated>
+<category term="CypherDAO"/>
+<content type="text">The Chamber contract was deployed to Ethereum on 8 September 2026 (UTC). (8 Sep 2026)</content>
+</entry>
+<entry>
+<title>The Chamber: After all 64 tokens existed, The Chamber&#39;s minting role was closed on 8 September 2026 (UTC).</title>
+<id>https://demarpitman.ai/#e-chamber-tokens-locked</id>
+<link rel="alternate" href="https://demarpitman.ai/w/the-chamber/"/>
+<updated>2026-09-08T00:00:00Z</updated>
+<category term="CypherDAO"/>
+<content type="text">After all 64 tokens existed, The Chamber&#39;s minting role was closed on 8 September 2026 (UTC). (8 Sep 2026)</content>
+</entry>
+<entry>
+<title>OpenROMs — Pressing 1: OpenROMs C64 firmware, pressing 1, was deployed to Ethereum on 3 September 2026 (UTC).</title>
+<id>https://demarpitman.ai/#e-chamber-openroms-1</id>
+<link rel="alternate" href="https://demarpitman.ai/w/openroms-pressing-1/"/>
+<updated>2026-09-03T00:00:00Z</updated>
+<category term="CypherDAO"/>
+<content type="text">OpenROMs C64 firmware, pressing 1, was deployed to Ethereum on 3 September 2026 (UTC). (3 Sep 2026)</content>
+</entry>
+<entry>
+<title>The Chamber: READY 64 was deployed to Ethereum on 30 August 2026 (UTC).</title>
+<id>https://demarpitman.ai/#e-chamber-ready-64</id>
+<link rel="alternate" href="https://demarpitman.ai/w/the-chamber/"/>
+<updated>2026-08-30T00:00:00Z</updated>
+<category term="CypherDAO"/>
+<content type="text">READY 64 was deployed to Ethereum on 30 August 2026 (UTC). (30 Aug 2026)</content>
+</entry>
+<entry>
+<title>The Chamber: The Tony: Born for Adventure demo token was deployed to Ethereum on 28 August 2026 (UTC).</title>
+<id>https://demarpitman.ai/#e-chamber-tony</id>
+<link rel="alternate" href="https://demarpitman.ai/w/the-chamber/"/>
+<updated>2026-08-28T00:00:00Z</updated>
+<category term="CypherDAO"/>
+<content type="text">The Tony: Born for Adventure demo token was deployed to Ethereum on 28 August 2026 (UTC). (28 Aug 2026)</content>
+</entry>
+<entry>
+<title>Toward a Shared Language for On-Chain Art: The supplied working draft carries version 0.1 and an August 2026 date.</title>
+<id>https://demarpitman.ai/#e-taxonomy-v0-1</id>
+<link rel="alternate" href="https://demarpitman.ai/w/taxonomy/"/>
+<updated>2026-08-01T00:00:00Z</updated>
+<category term="CypherDAO"/>
+<content type="text">The supplied working draft carries version 0.1 and an August 2026 date. (Aug 2026)</content>
+</entry>
+<entry>
+<title>Symposium and the Explorer: The earliest record in the public archive carries this date.</title>
+<id>https://demarpitman.ai/#e-symposium-first-sealed</id>
+<link rel="alternate" href="https://demarpitman.ai/w/symposium/"/>
+<updated>2026-03-20T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">The earliest record in the public archive carries this date. (20 Mar 2026)</content>
+</entry>
+<entry>
+<title>Epistemic Engine: The essay&#39;s page on aeiiea.org was last changed on this day, by the page&#39;s own data.</title>
+<id>https://demarpitman.ai/#e-epistemic-engine-page-dated</id>
+<link rel="alternate" href="https://demarpitman.ai/w/epistemic-engine/"/>
+<updated>2026-02-28T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">The essay&#39;s page on aeiiea.org was last changed on this day, by the page&#39;s own data. (28 Feb 2026)</content>
+</entry>
+<entry>
+<title>Chaos Engineering: The essay&#39;s page on aeiiea.org was last changed on this day, by the page&#39;s own data.</title>
+<id>https://demarpitman.ai/#e-chaos-engineering-page-dated</id>
+<link rel="alternate" href="https://demarpitman.ai/w/chaos-engineering/"/>
+<updated>2026-02-28T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">The essay&#39;s page on aeiiea.org was last changed on this day, by the page&#39;s own data. (28 Feb 2026)</content>
+</entry>
+<entry>
+<title>Structural Invariants: The essay&#39;s page on aeiiea.org was last changed on this day, by the page&#39;s own data.</title>
+<id>https://demarpitman.ai/#e-structural-invariants-page-dated</id>
+<link rel="alternate" href="https://demarpitman.ai/w/structural-invariants/"/>
+<updated>2026-02-25T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">The essay&#39;s page on aeiiea.org was last changed on this day, by the page&#39;s own data. (25 Feb 2026)</content>
+</entry>
+<entry>
+<title>Record contract and checker: Record format 1.0.0 carries this date in the project&#39;s public history.</title>
+<id>https://demarpitman.ai/#e-record-format-1-0-0</id>
+<link rel="alternate" href="https://demarpitman.ai/w/record-contract/"/>
+<updated>2026-02-19T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">Record format 1.0.0 carries this date in the project&#39;s public history. (19 Feb 2026)</content>
+</entry>
+<entry>
+<title>Agenticity: The Agenticity page served at agenticity.io was last changed on this day, by the date its server gives.</title>
+<id>https://demarpitman.ai/#e-agenticity-released</id>
+<link rel="alternate" href="https://demarpitman.ai/w/agenticity/"/>
+<updated>2026-01-24T00:00:00Z</updated>
+<content type="text">The Agenticity page served at agenticity.io was last changed on this day, by the date its server gives. (24 Jan 2026)</content>
+</entry>
+<entry>
+<title>Black Paper 00: Genesis: Published.</title>
+<id>https://demarpitman.ai/#e-black-paper-00-genesis-published</id>
+<link rel="alternate" href="https://demarpitman.ai/w/black-paper-00-genesis/"/>
+<updated>2026-01-01T00:00:00Z</updated>
+<category term="CypherDAO"/>
+<content type="text">Published. (2026)</content>
+</entry>
+<entry>
+<title>Black Paper 01: Perception: Published.</title>
+<id>https://demarpitman.ai/#e-black-paper-01-perception-published</id>
+<link rel="alternate" href="https://demarpitman.ai/w/black-paper-01-perception/"/>
+<updated>2026-01-01T00:00:00Z</updated>
+<category term="CypherDAO"/>
+<content type="text">Published. (2026)</content>
+</entry>
+<entry>
+<title>A System of Record for Education Decision Context: Published on LinkedIn.</title>
+<id>https://demarpitman.ai/#e-education-decision-context-published</id>
+<link rel="alternate" href="https://demarpitman.ai/w/education-decision-context/"/>
+<updated>2025-12-26T00:00:00Z</updated>
+<category term="Discriminology"/>
+<category term="AEIIEA"/>
+<content type="text">Published on LinkedIn. (26 Dec 2025)</content>
+</entry>
+<entry>
+<title>Ethereum and the Cultural Escape Valve: Published on X, through CypherDAO.</title>
+<id>https://demarpitman.ai/#e-ethereum-cultural-escape-valve-published</id>
+<link rel="alternate" href="https://demarpitman.ai/w/ethereum-cultural-escape-valve/"/>
+<updated>2025-11-29T00:00:00Z</updated>
+<category term="CypherDAO"/>
+<content type="text">Published on X, through CypherDAO. (29 Nov 2025)</content>
+</entry>
+<entry>
+<title>How I Use Foundation Models to Give Structure to a Nonlinear Mind: Published on LinkedIn.</title>
+<id>https://demarpitman.ai/#e-foundation-models-nonlinear-mind-published</id>
+<link rel="alternate" href="https://demarpitman.ai/w/foundation-models-nonlinear-mind/"/>
+<updated>2025-11-25T00:00:00Z</updated>
+<content type="text">Published on LinkedIn. (25 Nov 2025)</content>
+</entry>
+<entry>
+<title>AEIIEA begins, as a Discriminology research initiative.</title>
+<id>https://demarpitman.ai/#e-aeiiea-begins</id>
+<link rel="alternate" href="https://demarpitman.ai/#e-aeiiea-begins"/>
+<updated>2025-01-01T00:00:00Z</updated>
+<category term="AEIIEA"/>
+<content type="text">AEIIEA begins, as a Discriminology research initiative. (2025)</content>
+</entry>
+<entry>
+<title>Accelerationism, Racial Equity, and the Need for Thoughtful Technological Progress: Published on LinkedIn.</title>
+<id>https://demarpitman.ai/#e-accelerationism-racial-equity-published</id>
+<link rel="alternate" href="https://demarpitman.ai/w/accelerationism-racial-equity/"/>
+<updated>2024-10-02T00:00:00Z</updated>
+<content type="text">Published on LinkedIn. (2 Oct 2024)</content>
+</entry>
+<entry>
+<title>Humanizing Student Success Systems: Published on LinkedIn.</title>
+<id>https://demarpitman.ai/#e-humanizing-student-success-systems-published</id>
+<link rel="alternate" href="https://demarpitman.ai/w/humanizing-student-success-systems/"/>
+<updated>2023-11-08T00:00:00Z</updated>
+<category term="Discriminology"/>
+<content type="text">Published on LinkedIn. (8 Nov 2023)</content>
+</entry>
+<entry>
+<title>Unseen Rhythms: Navigating the Hidden Systems of Life: Published on LinkedIn.</title>
+<id>https://demarpitman.ai/#e-unseen-rhythms-published</id>
+<link rel="alternate" href="https://demarpitman.ai/w/unseen-rhythms/"/>
+<updated>2023-10-28T00:00:00Z</updated>
+<content type="text">Published on LinkedIn. (28 Oct 2023)</content>
+</entry>
+<entry>
+<title>Educational Equity Data Commons: The latest change in the public repository carries this date.</title>
+<id>https://demarpitman.ai/#e-eedc-latest-change</id>
+<link rel="alternate" href="https://demarpitman.ai/w/educational-equity-data-commons/"/>
+<updated>2022-07-18T00:00:00Z</updated>
+<category term="Discriminology"/>
+<content type="text">The latest change in the public repository carries this date. (18 Jul 2022)</content>
+</entry>
+<entry>
+<title>Racial Equity Matrix: The Low Income Investment Fund described piloting the matrix with school borrowers and building elements of it into its Education Impact Tool.</title>
+<id>https://demarpitman.ai/#e-rem-liif-account</id>
+<link rel="alternate" href="https://demarpitman.ai/w/racial-equity-matrix/"/>
+<updated>2022-01-12T00:00:00Z</updated>
+<category term="Discriminology"/>
+<content type="text">The Low Income Investment Fund described piloting the matrix with school borrowers and building elements of it into its Education Impact Tool. (12 Jan 2022)</content>
+</entry>
+<entry>
+<title>Racial Equity Matrix: Reinvestment Fund published an account of the collaborative and of the matrix&#39;s development.</title>
+<id>https://demarpitman.ai/#e-rem-reinvestment-account</id>
+<link rel="alternate" href="https://demarpitman.ai/w/racial-equity-matrix/"/>
+<updated>2021-09-20T00:00:00Z</updated>
+<category term="Discriminology"/>
+<content type="text">Reinvestment Fund published an account of the collaborative and of the matrix&#39;s development. (20 Sep 2021)</content>
+</entry>
+<entry>
+<title>Educational Equity Data Commons: The repository&#39;s history shows the GNU Affero General Public License, version 3, added on this day.</title>
+<id>https://demarpitman.ai/#e-eedc-licensed</id>
+<link rel="alternate" href="https://demarpitman.ai/w/educational-equity-data-commons/"/>
+<updated>2020-09-25T00:00:00Z</updated>
+<category term="Discriminology"/>
+<content type="text">The repository&#39;s history shows the GNU Affero General Public License, version 3, added on this day. (25 Sep 2020)</content>
+</entry>
+<entry>
+<title>Educational Equity Data Commons: The public repository&#39;s earliest commit carries this date.</title>
+<id>https://demarpitman.ai/#e-eedc-earliest-commit</id>
+<link rel="alternate" href="https://demarpitman.ai/w/educational-equity-data-commons/"/>
+<updated>2020-07-04T00:00:00Z</updated>
+<category term="Discriminology"/>
+<content type="text">The public repository&#39;s earliest commit carries this date. (4 Jul 2020)</content>
+</entry>
+<entry>
+<title>CypherDAO begins.</title>
+<id>https://demarpitman.ai/#e-cypherdao-founded</id>
+<link rel="alternate" href="https://demarpitman.ai/#e-cypherdao-founded"/>
+<updated>2020-01-01T00:00:00Z</updated>
+<category term="CypherDAO"/>
+<content type="text">CypherDAO begins. (2020)</content>
+</entry>
+<entry>
+<title>Mic publishes a profile of Discriminology, describing a site in beta for looking up school discipline rates by race and gender.</title>
+<id>https://demarpitman.ai/#e-discriminology-mic-profile</id>
+<link rel="alternate" href="https://demarpitman.ai/#e-discriminology-mic-profile"/>
+<updated>2019-09-27T00:00:00Z</updated>
+<category term="Discriminology"/>
+<content type="text">Mic publishes a profile of Discriminology, describing a site in beta for looking up school discipline rates by race and gender. (27 Sep 2019)</content>
+</entry>
+<entry>
+<title>Racial Equity Matrix: Discriminology, Village of Wisdom and we are worked with eight CDFIs to develop the Racial Equity Matrix.</title>
+<id>https://demarpitman.ai/#e-rem-developed</id>
+<link rel="alternate" href="https://demarpitman.ai/w/racial-equity-matrix/"/>
+<updated>2018-01-01T00:00:00Z</updated>
+<category term="Discriminology"/>
+<content type="text">Discriminology, Village of Wisdom and we are worked with eight CDFIs to develop the Racial Equity Matrix. (2018)</content>
+</entry>
+<entry>
+<title>Discriminology is founded, by the account of a 2019 Mic profile; Echoing Green lists its founder as a 2017 fellow.</title>
+<id>https://demarpitman.ai/#e-discriminology-founded</id>
+<link rel="alternate" href="https://demarpitman.ai/#e-discriminology-founded"/>
+<updated>2017-01-01T00:00:00Z</updated>
+<category term="Discriminology"/>
+<content type="text">Discriminology is founded, by the account of a 2019 Mic profile; Echoing Green lists its founder as a 2017 fellow. (2017)</content>
+</entry>
+</feed>

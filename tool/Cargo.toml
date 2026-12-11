@@ -1,0 +1,11 @@
+[package]
+name = "site"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Builds demarpitman.ai from data/site.json. Standard library only."
+
+[dependencies]
+
+[profile.release]
+debug = false

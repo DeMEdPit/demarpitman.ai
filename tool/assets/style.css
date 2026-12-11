@@ -1,0 +1,493 @@
+/* demarpitman.ai. Archival minimalism: institutional restraint, computational
+   personality. Every font is served from this site; nothing loads from elsewhere.
+   Design values first (colour, type, space), then components. */
+
+@font-face{font-family:"EB Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"EB Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ---- Design values ---------------------------------------------------- */
+:root{
+  /* colour roles: the current palette, names a step stronger than reading text */
+  --bg:#F3F4F2;--strong:#111312;--text:#2F322F;--muted:#50544F;--rule:#CFD2CD;--link:#1A1AD6;--off:#868A84;
+  --panel:color-mix(in srgb,var(--strong) 5%,var(--bg));
+  --chipfill:color-mix(in srgb,var(--strong) 10%,var(--bg));
+  --chipquiet:color-mix(in srgb,var(--strong) 6%,var(--bg));
+  --chiphover:color-mix(in srgb,var(--strong) 18%,var(--bg));
+  /* type roles */
+  --serif:"EB Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --t-name:42px;--t-intro:17px;--t-page:30px;--t-page-wide:34px;--t-coll:19px;--t-work:16px;--t-work-compact:15px;--t-summary:13.5px;--t-body:15px;--t-small:14px;--t-meta:12px;
+  /* space */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:40px;
+  --foot-gap:88px; /* the space above the page's closing mark, after the last section: 2.75 times the 32 px between sections, so the footer reads as the page's end (0058; 88 px since 0108) */
+  --colophon-gap:40px; /* between the footer's labels and their values (0063; 40 px since 0108); 20 px below 375 px wide, so no value wraps that fits today; the files row below is not touched */
+  --signs-lift:12px; /* how far the sun and the moon sit up from the top of the page's content, so the space under them, before the name or the breadcrumb, is wider (0063) */
+  --entry-gap:2px; /* between a dated entry's date and its description (0043) */
+  --gutter:30px;--ic:22px;--guide-lead:9px; /* how far an open folder's line reaches up toward its icon, so it starts just under it, as a work's does under its − (0047) */
+  --mark:12px; /* a work's [+] and [−] (0054) */ --mark-lh:calc(var(--t-work-compact) * 1.3); /* the marker's line: the title's first line, so they sit level */
+  --mark-line-top:calc(var(--s3) + var(--mark-lh) - 2px); /* where an open work's line starts, just under its [−] */
+  --mark-col:28px; /* a work's marker column: its [+] or [−], and its line; the text starts after it */
+  --line-x:calc(var(--mark) * .9 - .5px); /* where a work's line sits in that column: under the + or − between the brackets (each character of the monospace face is .6 of its size wide, so the middle one is centred at .9) (0050, 0054) */
+  --branch-y:calc(var(--s3) + var(--mark-lh) / 2); /* where a folder's branch meets a work: the middle of its marker (0054) */
+  --dot-top:6px;--dot:5px; /* a dated entry's square marker on a timeline */
+  --name-closed:var(--text); /* the name of anything closed (a folder, a work, a row such as Index): one shade softer than when open, which is --strong (0055) */--radius:4px;--radius-chip:3px;--t-tag:10.5px;
+  /* lifecycle stage colours: in the dot, border and tint only, never the words */
+  --st-live:#1F7A47;--st-research:#1B6F87;--st-dev:#93580A;--st-published:#7246AA;--st-neutral:#7A7F78;
+  /* the owner's private preview only: lines that would not appear on the site */
+  --draft:#9A3412;
+  /* motion: the shimmer (decision 0036). site.js reads these each time it runs,
+     so a change here changes it everywhere. Times in ms. Occasions name kinds
+     of text, as the components mark them (label, tag, title, address), "all"
+     for every piece of text, or "none". width-match: how much a stand-in's
+     width may differ from the character's own (0039). symbols: the ones mixed
+     in with letters and digits, in quotes, spaces between them (0043); base64's
+     + / = (0065), so every character shown is one base64 uses; a
+     backslash is written twice. site.js checks every value and uses its own
+     copy of these defaults for anything it cannot read (0044). */
+  --shimmer-enabled:on;
+  --shimmer-settle-from:60ms;
+  --shimmer-settle-by:420ms;
+  --shimmer-rate:32ms;
+  --shimmer-order:reading;
+  --shimmer-glyphs:mixed;
+  --shimmer-symbols:"+ / =";
+  --shimmer-max-characters:4000;
+  --shimmer-slice:6ms;
+  --shimmer-size-full:24px;
+  --shimmer-small-slower:80%;
+  --shimmer-width-match:15%;
+  --shimmer-on-arrival:all;
+  --shimmer-on-first-view:label tag title address;
+  --shimmer-on-theme:label tag title address;
+  --shimmer-on-fold:label tag title address;
+  --shimmer-on-tap:label tag title address;
+  color-scheme:light;
+}
+/* Dark unless the visitor picks daylight (0062): the device's own setting is not consulted. */
+:root:not([data-theme=light]){--draft:#F0A36B;--st-live:#5CC489;--st-research:#5DBACF;--st-dev:#E3A648;--st-published:#B99AE8;--st-neutral:#858C83;--bg:#0D0F0D;--strong:#E8EBE5;--text:#C9CDC6;--muted:#8D958B;--rule:#2B302B;--link:#86A6E8;--off:#6F776E;color-scheme:dark}
+
+/* ---- Base ------------------------------------------------------------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+/* No grey flash over a tapped row in Safari (0048): the row's own change (+ to −, the line) shows the tap. Keyboard focus outlines are unaffected. */
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--t-body)/1.45 var(--sans);position:relative;min-height:100vh;overflow-wrap:break-word}
+/* Contextual alternates are off everywhere (0043): Inter draws an x between
+   two digits as a multiplication sign, so an identifier in running text (a
+   content identifier with ...7x6..., say) would read ...7×6...; it raises a
+   bracket before a capital; and the shimmer, painting letter by letter, cannot
+   reproduce shapes that depend on neighbours. (Inter leaves the 0x of an
+   address alone.) Marked important because every rule using the font
+   shorthand would otherwise reset it. The name keeps its face's features. */
+*,*::before,*::after{font-feature-settings:"calt" 0 !important}
+.wrap{max-width:720px;margin:0 auto;box-sizing:border-box;padding:56px max(20px,env(safe-area-inset-right,0px)) 72px max(20px,env(safe-area-inset-left,0px))}
+/* A sticky footer (0066): the page's frame is at least as tall as the screen (its small height on a
+   phone, with the browser's bars showing), and the main part grows into what is left, so on a short
+   page the footer waits at the bottom of the screen. On a longer page nothing changes. */
+.wrap{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.wrap>main{flex:1 0 auto}
+/* Anything marked hidden stays hidden, whatever display a component gives it. */
+[hidden]{display:none!important}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+/* Every :hover rule sits inside (hover:hover) (0108): a pointer that can hover gets it; on a touch
+   screen a finger scrolling past a link must not leave it underlined. A browser check keeps it so. */
+@media (hover:hover){a:hover{text-decoration-thickness:2px}}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:2px}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.muted{color:var(--muted)}
+.mono,.glabel,.rmeta,.chip,.d,.ws,.kicker,.flabel,.mlabel,.lbl,.pn,.foot,.crumb,.ev,.evl{font-family:var(--mono);font-weight:400}
+
+/* ---- Masthead and latest ---------------------------------------------- */
+.mast .name{font:italic 400 var(--t-name)/1.05 var(--serif);color:var(--strong);letter-spacing:-.01em;font-feature-settings:normal !important}
+/* The introduction (0089): paragraphs wrapped by the page, at most about 60 characters wide, a clear space between them */
+.mast .intro{font:400 var(--t-intro)/1.55 var(--sans);color:var(--text);margin-top:var(--s3);max-width:60ch}
+.nw{white-space:nowrap}
+.lbl{font-size:var(--t-meta);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* ---- Groups and rows (folders and documents) --------------------------- */
+.group{margin-top:var(--s7)}
+.glabel{font-size:var(--t-meta);line-height:1;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-bottom:var(--s2);border-bottom:1.5px solid var(--strong)}
+/* The Collections heading with Latest beside it (0089): one line, above the same rule; left out on phones; a title past about 40 characters shortened on screen */
+.ghead{display:flex;align-items:baseline;justify-content:space-between;column-gap:var(--s4);border-bottom:1.5px solid var(--strong);padding-bottom:var(--s2)}
+.ghead .glabel{flex:none;border-bottom:0;padding-bottom:0}
+.glatest{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--t-small);line-height:1.3;color:var(--muted)}
+.glatest .lbl{margin-right:6px}
+.gl-w{display:inline-block;max-width:21.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;color:var(--text)}
+a.gl-w{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+@media (hover:hover){a.gl-w:hover{text-decoration-color:currentColor}}
+@media (max-width:719.98px){.ghead .glatest{display:none}}
+.row{border-bottom:1px solid var(--rule)}
+/* The page's last row has no line under it: the closing mark ends the page (0059). The last row of an earlier section keeps its line, which closes that list before the next heading. */
+main>.group:last-child>.row:last-child{border-bottom:0}
+.row>summary{display:grid;grid-template-columns:var(--gutter) minmax(0,1fr) auto;align-items:center;min-height:52px;padding:var(--s2) 0;box-sizing:border-box}
+.ico{display:flex;align-items:center}
+.ic{width:var(--ic);height:var(--ic);fill:var(--muted)}
+.doc{--ic:20px}
+/* Where an open row's line sits: under the middle of its icon, whatever the icon's size. Set on the row, so a document row's smaller icon moves it. */
+.row{--fold-x:calc(var(--ic) / 2 - .5px)}
+.coll .ic.open{display:none}
+.coll[open] .ic.open{display:block}
+.coll[open] .ic.closed{display:none}
+/* One rule for every row's icon (0048, 0056): grey when closed, darker when
+   open, for a folder and for a row such as Index or About alike. */
+.row[open]>summary .ic{fill:var(--strong)}
+.rname{font:600 var(--t-coll)/1.25 var(--sans);color:var(--strong)}
+.doc .rname{font-size:var(--t-work)}
+@media (hover:hover){.row>summary:hover .rname{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
+.rmeta{font-size:var(--t-meta);color:var(--muted);white-space:nowrap;padding-left:var(--s3)}
+.rbody{padding:0 0 var(--s5) var(--gutter);display:flex;flex-direction:column;gap:var(--s3)}
+/* Containment (0043): an open row that holds items (a folder, or About,
+   0058: its body is marked "tree") draws a quiet line down from under its
+   icon, as tall as what it holds, in the divider colour of either theme. It
+   is drawn, not laid out, so nothing moves and there is nothing to tap. */
+.row>.rbody.tree{position:relative}
+.row[open]>.rbody.tree::before{content:'';position:absolute;left:var(--fold-x);top:calc(-1 * var(--guide-lead));bottom:var(--s5);border-left:1px solid var(--rule);pointer-events:none}
+/* Branches (0054): the line sends a short branch to each thing the row
+   holds, its items and its own entries, and ends in an L at the last one. An
+   open item's line does the same for what opened (below). Like the line, they
+   are drawn, not laid out. The L is made by covering the line below the last
+   branch in the page's own colour, so it holds however tall that item is (and
+   a little past its end, so no part of a pixel is left by rounding). */
+.row[open]>.rbody.tree>.items>li{position:relative}
+.row[open]>.rbody.tree>.items>li::before{content:'';position:absolute;left:calc(var(--fold-x) - var(--gutter));top:var(--branch-y);width:calc(var(--gutter) - var(--fold-x) - 3px);border-top:1px solid var(--rule);pointer-events:none}
+.row[open]>.rbody.tree>.rail.mini>.rec::after{content:'';position:absolute;left:calc(var(--fold-x) - var(--gutter) - var(--mark-col));top:calc(var(--dot-top) + var(--dot) / 2 - .5px);width:calc(var(--gutter) + var(--line-x) - var(--fold-x) - 5px);border-top:1px solid var(--rule);pointer-events:none}
+.row[open]>.rbody.tree>.items:last-child>li:last-child::after{content:'';position:absolute;left:calc(var(--fold-x) - var(--gutter) - 1px);top:calc(var(--branch-y) + 1px);bottom:-2px;width:3px;background:var(--bg);pointer-events:none}
+.row[open]>.rbody.tree>.rail.mini:last-child>.rec:last-child>.d::after{content:'';position:absolute;left:calc(var(--fold-x) - var(--gutter) - var(--mark-col) - 1px);top:calc(var(--dot-top) + var(--dot) / 2 + .5px);bottom:-2px;width:3px;background:var(--bg);pointer-events:none}
+.cline{color:var(--muted);font-size:var(--t-body);line-height:1.45;max-width:62ch}
+
+/* ---- Chips -------------------------------------------------------------- */
+/* Every tag on the site is the same small size. Rows of tags that are links
+   keep 8px between rows, so each stays easy to tap. */
+.chips{display:flex;flex-wrap:wrap;gap:8px 4px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-tag);line-height:1.2;color:var(--text);background:var(--chipfill);border:1px solid transparent;border-radius:var(--radius-chip);padding:1px 5px;text-decoration:none;white-space:nowrap}
+@media (hover:hover){a.chip:hover{background:var(--chiphover);color:var(--strong)}}
+.chip .n{color:var(--muted)}
+/* Exact vertical centring: where the browser supports it, a tag's box is measured
+   from the top of the capitals to the baseline, so equal padding above and below
+   puts the letters in the middle. Same height as before (16.6px). Other browsers
+   keep the line above. */
+@supports (text-box:trim-both cap alphabetic){
+  .chip{display:inline-block;text-box:trim-both cap alphabetic;padding-block:3.6px}
+}
+/* A collection's featured tags, under its name on the closed folder row: quieter shading and grey words. */
+.row>summary .rtags{grid-column:2/4;grid-row:2;display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.rtags .chip{color:var(--muted);background:var(--chipquiet)}
+
+/* ---- Work previews (open independently) -------------------------------- */
+.items{border-top:1px solid var(--rule)}
+.items>li+li{border-top:1px solid var(--rule)}
+.prev>summary{display:grid;grid-template-columns:var(--mark-col) minmax(0,1fr);row-gap:5px;padding:var(--s3) 0;min-height:44px;box-sizing:border-box}
+/* The [+] and [−] marks (0054) are decoration: the empty text after / keeps screen readers from reading them. */
+.prev>summary::before{content:'[+]' / '';font:400 var(--mark)/var(--mark-lh) var(--mono);color:var(--muted);grid-row:1;white-space:pre}
+.prev[open]>summary::before{content:'[\2212]' / '';color:var(--strong)}
+/* The marker follows the folders' rule (0048): grey when closed, darker when open, as a folder's icon. */
+/* An open work draws a quiet line down from just under its "−" to the end of
+   what opened, in the divider colour, as an open folder does from its icon
+   (0047). Painted as the work's own background: it moves nothing, cannot be
+   tapped, and follows the height of whatever opened. */
+.prev[open]{background:linear-gradient(var(--rule),var(--rule)) no-repeat;background-size:1px calc(100% - var(--mark-line-top) - var(--s4));background-position:var(--line-x) var(--mark-line-top)}
+/* Its branches (0054, 0058): one to each dated entry and to "Open work", at
+   the middle of its first line (--branch-at: the line is 1.45 high, an
+   entry's first line is its date), and an L at whichever comes last. */
+.pbody>.entry{--branch-at:calc(var(--t-meta) * .725)}
+.pbody>.open{--branch-at:calc(var(--t-small) * .725)}
+.prev[open]>.pbody>:is(.entry,.open){position:relative}
+.prev[open]>.pbody>:is(.entry,.open)::before{content:'';position:absolute;left:calc(var(--line-x) - var(--mark-col) + 1px);top:calc(var(--branch-at) - .5px);width:calc(var(--mark-col) - var(--line-x) - 5px);border-top:1px solid var(--rule);pointer-events:none}
+.prev[open]>.pbody>:is(.entry,.open):last-child::after{content:'';position:absolute;left:calc(var(--line-x) - var(--mark-col) - 1px);top:calc(var(--branch-at) + .5px);bottom:-2px;width:3px;background:var(--bg);pointer-events:none}
+.ptitle{font:600 var(--t-work-compact)/1.3 var(--sans);color:var(--strong)}
+/* A closed name is a shade softer than an open one (0055), so the words too
+   say what is open. Shade only: size and weight stay, so nothing moves. */
+.row:not([open])>summary .rname,.prev:not([open])>summary .ptitle{color:var(--name-closed)}
+/* The one-line summary under a work's title: smaller, regular weight, a step softer. */
+.psum{grid-column:2;font:400 var(--t-summary)/1.4 var(--sans);color:var(--text);max-width:62ch}
+@media (hover:hover){.prev>summary:hover .ptitle{text-decoration:underline;text-underline-offset:3px}}
+.prow{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:1px}
+/* With a stage, the tags are a group of their own beside it (0109): a second line of tags starts
+   under the first tag, never under the stage, which stays level with the first line. Where even
+   a short tag group would not fit beside the stage, the group starts on the line below. */
+.prow>.stage-group{align-self:flex-start}
+.ptags{flex:1 1 9rem;min-width:0;display:flex;flex-wrap:wrap;gap:4px}
+/* Lifecycle stage: a rounded chip with a small coloured dot, distinct from the
+   square-ish grey classification tags. Colour sits in the dot, border and tint;
+   the words stay neutral. A stage without its own colour is neutral. */
+.stage-group{display:inline-flex;align-items:center;white-space:nowrap}
+.stage{--st:var(--st-neutral);display:inline-flex;align-items:center;gap:5px;font:400 var(--t-tag)/1.2 var(--mono);color:var(--text);background:var(--chipquiet);border:1px solid var(--rule);border-radius:999px;padding:1px 8px 1px 6px;white-space:nowrap}
+.stage[data-stage=live]{--st:var(--st-live)}
+.stage[data-stage=research]{--st:var(--st-research)}
+.stage[data-stage=in-development]{--st:var(--st-dev)}
+.stage[data-stage=published]{--st:var(--st-published)}
+.stage:is([data-stage=live],[data-stage=research],[data-stage=in-development],[data-stage=published]){background:color-mix(in srgb,var(--st) 12%,var(--bg));border-color:color-mix(in srgb,var(--st) 34%,var(--bg))}
+.stage-dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--st)}
+.stage[data-stage=planned] .stage-dot{background:transparent;box-shadow:inset 0 0 0 1.5px var(--st)}
+.stage-sep{flex:none;width:1px;height:12px;background:var(--rule);margin:0 3px 0 7px}
+@supports (text-box:trim-both cap alphabetic){
+  .stage-label{display:inline-block;text-box:trim-both cap alphabetic}
+  .stage{padding-block:3.6px}
+}
+/* Read by screen readers, not shown. */
+/* The owner's own statement, as opposed to an independently checkable event. */
+.att{display:inline-block;font:400 var(--t-tag)/1.2 var(--mono);color:var(--muted);border:1px dashed var(--rule);border-radius:var(--radius-chip);padding:1px 5px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+/* A verification receipt under a piece of evidence: when, and by which method. */
+.rcpt{display:block;font:400 var(--t-tag)/1.4 var(--mono);color:var(--muted);margin-top:2px}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* The stage word beside a preview's tags matches their size. */
+.pbody{padding:0 0 var(--s4) var(--mark-col);display:flex;flex-direction:column;gap:var(--s2);max-width:62ch}
+.pdesc{font-size:var(--t-body);line-height:1.45}
+.pbody>.entry{font-size:var(--t-small);line-height:1.45}
+.list .d{font-size:var(--t-meta);color:var(--muted);margin-right:6px}
+.open{font-size:var(--t-small)}
+.entry>.open{margin-top:var(--s1)}
+/* An About entry, stacked (0061): under the date, who gave it (and on what platform) in the quiet shade; its title in the strong shade; a sentence more in the text shade. */
+.dt>.eorg{font:400 var(--t-summary)/1.4 var(--sans);color:var(--muted);margin-bottom:1px}
+.dt>.ettl{color:var(--strong)}
+.open a{font-weight:600;text-decoration:none}
+@media (hover:hover){.open a:hover{text-decoration:underline}}
+
+/* ---- Records: history and log ------------------------------------------ */
+.rail{padding-left:14px;border-left:1px solid var(--muted);display:flex;flex-direction:column;gap:var(--s4)}
+.rail.mini{margin-top:var(--s2)}
+/* A folder's own entries (0050): their timeline sits in the works' marker
+   column, on the same line as an open work's, and their text starts where the
+   works' titles do, so the folder reads as one column. */
+.rail.mini{margin-left:var(--line-x);padding-left:calc(var(--mark-col) - var(--line-x) - 1px)}
+.rail.mini .rec::before{left:calc(var(--line-x) - var(--mark-col) - 2px)}
+.rec{position:relative;font-size:var(--t-body);line-height:1.45}
+.rec::before{content:'';position:absolute;left:-17px;top:var(--dot-top);width:var(--dot);height:var(--dot);background:var(--muted)}
+/* A dated entry (0043): the date on its own line in the metadata type, what
+   happened just below, one small gap. Previews, History, the Log, collections. */
+.entry>.d{font-size:var(--t-meta);color:var(--muted);margin:0 0 var(--entry-gap)}
+.entry>.d a{color:var(--muted)}
+.rail.plan{border-left:1px dotted var(--muted)}
+.rail.plan .rec::before{background:var(--bg);box-shadow:inset 0 0 0 1px var(--muted)}
+.months{display:flex;flex-direction:column;gap:var(--s5)}
+.mlabel,.flabel{font-size:var(--t-meta);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:var(--s3)}
+.flabel{margin:var(--s2) 0 0}
+
+/* A folded panel inside a row (the Log's earlier months) */
+.pn{font-size:var(--t-meta);color:var(--muted)}
+
+/* ---- Lists and text ----------------------------------------------------- */
+.list{display:flex;flex-direction:column;gap:var(--s3)}
+.list li{display:grid;grid-template-columns:5ch minmax(0,1fr);column-gap:var(--s3);font-size:var(--t-body);line-height:1.45}
+.list .d{line-height:1.9}
+/* A piece with no date: its stage follows the title, in the type of the years, never split (0081). */
+.list .ws{display:inline-block;max-width:100%;overflow-wrap:anywhere;font-size:var(--t-meta);color:var(--muted);margin-left:var(--s1)} /* moves to the next line as one piece; breaks inside only where even a whole line is too narrow, as with text enlarged on a phone (0098) */
+/* A slightly taller tap area for list links (at least 24px), with no change to the layout. */
+.list li>a,.list .wt>a{padding-block:2px;margin-block:-2px}
+.pbody .open a{display:inline-block;padding-block:3px;margin-block:-3px}
+.para{font-size:var(--t-body);line-height:1.5;max-width:62ch}
+.contact{font-size:var(--t-body)}
+.contact .d{font-size:var(--t-meta);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:6px}
+/* The page's end (0057): a closing mark of six lines thinning out from the
+   strong shade into the page, evenly, in either theme; then the colophon,
+   labelled rows for people; and last the files for programs. */
+.foot{margin-top:var(--foot-gap);font-size:var(--t-meta);line-height:1.7;color:var(--muted);overflow-wrap:anywhere}
+.foot::before{content:'';display:block;height:27px;margin:0 0 var(--s5);background:
+  linear-gradient(var(--strong),var(--strong)) 0 0/100% 1.5px no-repeat,
+  linear-gradient(color-mix(in srgb,var(--strong) 72%,var(--bg)),color-mix(in srgb,var(--strong) 72%,var(--bg))) 0 5px/100% 1px no-repeat,
+  linear-gradient(color-mix(in srgb,var(--strong) 50%,var(--bg)),color-mix(in srgb,var(--strong) 50%,var(--bg))) 0 10px/100% 1px no-repeat,
+  linear-gradient(color-mix(in srgb,var(--strong) 33%,var(--bg)),color-mix(in srgb,var(--strong) 33%,var(--bg))) 0 15px/100% 1px no-repeat,
+  linear-gradient(color-mix(in srgb,var(--strong) 20%,var(--bg)),color-mix(in srgb,var(--strong) 20%,var(--bg))) 0 20px/100% 1px no-repeat,
+  linear-gradient(color-mix(in srgb,var(--strong) 10%,var(--bg)),color-mix(in srgb,var(--strong) 10%,var(--bg))) 0 25px/100% 1px no-repeat}
+/* Labels as wide as the widest, so every value starts on one edge. */
+.colophon{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px var(--colophon-gap);align-items:baseline}
+.colophon>div{display:contents}
+.colophon dt{font:400 var(--t-tag)/1.7 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.colophon dd{margin:0;color:var(--text)}
+.foot .files{margin:var(--s3) 0 0}
+.foot .files a{white-space:nowrap}
+/* On a computer (0109, then 0110): every footer has two parts, the colophon on the left and the
+   files for machines as a short list on the right, under their own label (the colon a sentence
+   needs is hidden), their lines starting together. On a work page the list starts where the
+   sidebar above it starts; on the homepage and tag pages it stands at the column's right edge. */
+@media (min-width:1000px){
+  .foot{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:56px;align-items:start}
+  .wrap.wide .foot{grid-template-columns:minmax(0,1fr) 280px}
+  .foot::before{grid-column:1/-1}
+  .foot .colophon{grid-column:1;grid-row:2}
+  .foot .files{grid-column:2;grid-row:2;margin:0;display:flex;flex-direction:column;gap:6px;line-height:1.7}
+  .foot .files .sep,.foot .fm-c{display:none}
+  .foot .fm{position:static;width:auto;height:auto;margin:0;padding:0;overflow:visible;clip-path:none;white-space:normal;border:0;font:400 var(--t-tag)/1.7 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+}
+
+/* ---- Work and tag pages ------------------------------------------------- */
+/* A work page is a set of sections, each with a quiet heading. On a phone
+   they stack in the order written: the facts as one line under the
+   description, then classification, resources, history, credits, related
+   works and the record's provenance. From 1000px wide, the facts,
+   classification and provenance move to a sidebar on the right. */
+.crumb{font-size:var(--t-meta);color:var(--muted);margin-bottom:var(--s5)}
+.crumb a{color:var(--muted);text-decoration:none}
+@media (hover:hover){.crumb a:hover{color:var(--strong);text-decoration:underline}}
+.kicker{font-size:var(--t-meta);line-height:1.2;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:var(--s2)}
+.wtitle{font:600 var(--t-page)/1.15 var(--sans);color:var(--strong);letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:var(--t-intro);line-height:1.5;max-width:60ch;margin-top:var(--s3)}
+.wp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s6);margin-top:var(--s4)}
+.wp-main{display:flex;flex-direction:column;gap:var(--s6);min-width:0}
+.wp-h{font:400 var(--t-meta)/1.2 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-bottom:var(--s2);border-bottom:1px solid var(--rule);margin-bottom:var(--s3);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px var(--s3)}
+.wp-h .n{letter-spacing:0;text-transform:none}
+/* Facts: a list in the sidebar; one line under the description on a phone */
+.wp-facts{display:flex;flex-direction:column;gap:var(--s2);font-size:var(--t-small)}
+.wp-facts .f{display:grid;grid-template-columns:9ch minmax(0,1fr);gap:var(--s3);align-items:baseline}
+.wp-facts dt{font:400 var(--t-tag)/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.wp-facts a{color:var(--text)}
+/* Classification: each facet's name above its tags */
+.wp-classes{display:flex;flex-direction:column;gap:var(--s3)}
+.wp-classes dt{font:400 var(--t-tag)/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+/* Resources: what to do, the link, and where it goes */
+/* The list's rows share its columns (0108): every title starts where the widest
+   label (today "Check") leaves it, not where its own label does. A browser
+   without subgrid keeps each row's own columns, as before. */
+.res-list{display:grid;grid-template-columns:max-content minmax(0,1fr)}
+.res{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-columns:subgrid;gap:2px 12px;align-items:baseline;padding:var(--s2) 0;border-bottom:1px solid var(--rule)}
+.res:last-child{border-bottom:0}
+.res .v{font:400 var(--t-tag)/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);min-width:5ch}
+.res a{font:600 var(--t-body)/1.35 var(--sans);text-decoration:none;padding-block:2px;margin-block:-2px}
+@media (hover:hover){.res a:hover{text-decoration:underline}}
+/* A link that leaves the site ends in ↗ (decoration; screen readers skip it): a resource, or an "Open credential" (0060). */
+:is(.res,.open) a[href^="http"]::after{content:"\00a0\2197" / ""}
+/* The address under a link (0108): each part, with its "/", is one piece
+   (.p), so the address breaks only after a "/", never inside a word or at a
+   hyphen, in lines of at most 46 characters, enough for a contract address
+   and its "/". A part longer than the whole line still breaks where it must. */
+.res .u{grid-column:2;font:400 var(--t-tag)/1.3 var(--mono);color:var(--muted);max-width:46ch;overflow-wrap:anywhere}
+.res .u .p,.ev .addr .p{display:inline-block;max-width:100%}
+.res.wh{display:block}
+.wp-hist .rail.plan{margin-top:var(--s4)}
+/* A work as a row that leads to its page (related works, tag pages). Only the
+   title is a link; it stretches over the whole row, so the row is the tap area. */
+.wl{position:relative;display:grid;gap:5px;padding:var(--s3) 0;border-bottom:1px solid var(--rule)}
+.wl:last-child{border-bottom:0}
+.wl-list.terms{border-top:1px solid var(--rule);margin-top:var(--s5)}
+.wl .rt{font:400 var(--t-tag)/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.wl .ptitle{text-decoration:none}
+.wl .ptitle::after{content:"";position:absolute;inset:0}
+@media (hover:hover){.wl:hover .ptitle{text-decoration:underline;text-underline-offset:3px}}
+.wl .psum,.wl .prow{grid-column:auto}
+.wl .rnote{font-size:var(--t-small);color:var(--muted)}
+/* The record's provenance: release, date, fingerprint, and the record itself */
+.wp-prov p{font:400 var(--t-tag)/1.6 var(--mono);color:var(--muted)}
+.wp-prov .fp{margin-top:var(--s2)}
+.wp-prov .fl{display:block;text-transform:uppercase;letter-spacing:.06em}
+/* Two rows of 32 characters; four of 16 where the column is narrower (breaks only at the <wbr> between groups) */
+.wp-prov code{display:block;max-width:33ch;font:inherit;color:var(--text);overflow-wrap:anywhere}
+.wp-prov .files{margin-top:var(--s2)}
+.wp-prov a{color:var(--muted)}
+.wp-prov p.wh{color:var(--draft)}
+/* Evidence (0109): the label on its own line, then the link, then its check, the same in every
+   entry, whatever the label's length; an address breaks only after a "/" (0108's rule). */
+.ev{font-size:var(--t-meta);margin-top:var(--s2);overflow-wrap:anywhere}
+.evl{display:block;color:var(--muted);margin:0 0 1px}
+@media (max-width:999.98px){
+  .wp-about>.wp-h,.wp-facts dt{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+  .wp-facts{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 16px;font:400 var(--t-meta)/1.3 var(--mono);color:var(--muted)}
+  .wp-facts .f{display:flex;align-items:center}
+  .wp-facts a{text-decoration:none;border-bottom:1px solid var(--rule)}
+}
+@media (min-width:1000px){
+  .wrap.wide{max-width:1040px}
+  .wp .wtitle{font-size:var(--t-page-wide)}
+  .wp-grid{grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:auto auto auto 1fr;column-gap:56px;row-gap:var(--s6);margin-top:var(--s6)}
+  .wp-grid>.wp-sec{grid-column:2}
+  .wp-main{grid-column:1;grid-row:1 / span 4}
+  .wp-grid.solo{grid-template-columns:minmax(0,1fr)}
+  .wp-grid.solo>.wp-sec{grid-column:auto}
+}
+
+/* ---- The theme (0062): the alchemical signs for the Sun (☉) and the Moon (☽), above
+   the name on its left edge. Two buttons, both shown: the current one in full ink, the
+   other faint. Each drawing fills its box from the left, so the sun's edge is the name's.
+   Shown only where scripts run (theme.js marks the page before it draws). */
+.signs{display:none;gap:14px;margin:calc(-1 * var(--signs-lift)) 0 calc(var(--s3) + var(--signs-lift))}
+.js .signs{display:flex}
+.sign{display:block;padding:8px;margin:-8px;border:0;background:none;color:var(--off);cursor:pointer;transition:color 200ms ease}
+.sign[aria-pressed=true]{color:var(--strong)}
+@media (hover:hover){.sign:hover{color:var(--text)}}
+@media (hover:hover){.sign[aria-pressed=true]:hover{color:var(--strong)}}
+.sign svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:4;stroke-linejoin:round}
+.sign svg .f{fill:currentColor;stroke:none}
+@media (prefers-reduced-motion:reduce){.sign{transition:none}}
+:root[data-motion=off] .sign{transition:none}
+
+/* ---- Shimmer: painted over the words; the real text never changes -------
+   While a piece of text shimmers, its ink is hidden and each character is
+   painted at the place the browser measured for it, in a layer hidden from
+   screen readers. What the stylesheet draws itself (the arrow after a link,
+   the + and − on rows) keeps its ink. Settings: --shimmer-* above. */
+.scr-on,.scr-on *{-webkit-text-fill-color:transparent}
+.scr-on::before,.scr-on::after,.scr-on *::before,.scr-on *::after{-webkit-text-fill-color:currentColor}
+/* The layer covers the page and clips at its edges, so a wide character near the edge never makes the page scroll sideways; it is drawn on its own, apart from the page. */
+.scr-layer{position:absolute;inset:0;overflow:hidden;contain:strict;pointer-events:none;z-index:5}
+/* Each painted character's box has room around it (moved back by the same amount, so the
+   character stays exactly in place): a browser repaints a box, not a glyph, and a deep tail
+   or swash outside a tight box would be left behind as the character changes (seen on iPhone). */
+.scr-layer span{position:absolute;display:block;white-space:pre;padding:.5em .4em;margin:-.5em 0 0 -.4em;-webkit-user-select:none;user-select:none}
+.scr-layer .ctx{position:static;display:inline;padding:0;margin:0;color:transparent}
+
+/* ---- Markers shown only in the owner's private preview ------------------ */
+/* The notice sits below the page's frame (0066), so even a short page's first screen ends with the footer as on the site; its own frame keeps it clear of the Tune shimmer button. */
+.wrap.tail{min-height:0;padding-top:0}
+.draft{border:1px dashed var(--muted);border-radius:var(--radius);padding:10px 14px;margin:0;font:400 13px/1.5 var(--mono)}
+.wh{color:var(--draft);font:400 var(--t-meta)/1.4 var(--mono)}
+/* The shimmer tuning panel (tune.js, the private preview only) */
+.tune{position:fixed;left:8px;bottom:8px;z-index:10;max-width:calc(100vw - 16px);box-sizing:border-box;font:400 var(--t-meta)/1.35 var(--mono);color:var(--text)}
+.tune>button,.tune-body button{font:inherit;color:var(--strong);background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;min-height:32px;cursor:pointer}
+.tune-body{margin-bottom:6px;padding:12px;width:300px;max-width:100%;max-height:70vh;overflow:auto;box-sizing:border-box;background:var(--bg);border:1px solid var(--rule);border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.tune-body label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.tune-body input,.tune-body select,.tune-body textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--rule);border-radius:4px;min-height:28px;box-sizing:border-box;width:100%;min-width:0}
+.tune-body input[type=range]{min-height:24px;accent-color:var(--strong)}
+.tune-body textarea{width:100%;min-height:150px;padding:6px}
+.tune-row{display:flex;flex-wrap:wrap;gap:6px}
+
+/* ---- Phone ---------------------------------------------------------------- */
+@media (max-width:520px){
+  :root{--t-name:36px;--t-coll:18px;--gutter:28px}
+  .wrap{padding-top:48px}
+  .rmeta{font-size:11.5px}
+}
+/* Very narrow, as with text enlarged on a phone: a row's count and date move
+   under its name instead of pushing past the edge. */
+@media (max-width:300px){
+  :root{--t-page:24px}
+  .row>summary{grid-template-columns:var(--gutter) minmax(0,1fr)}
+  .rmeta{grid-column:2;grid-row:2;padding-left:0;white-space:normal}
+  .row>summary .rtags{grid-column:2;grid-row:3}
+  .chip,.stage,.att{white-space:normal;max-width:100%}
+  .stage-sep{margin:0 2px 0 4px}
+  .rname,.ptitle,.wtitle{hyphens:auto}
+  .res-list,.res{grid-template-columns:minmax(0,1fr)}
+  .res .u{grid-column:auto}
+}
+/* Narrower than most phones (0108): the footer's labels keep 20 px from their
+   values, so a value that fits on one line today still does. */
+@media (max-width:374.98px){:root{--colophon-gap:20px}}
+/* How I build (0097 to 0099): each principle's title on its own line, one step stronger; lines no longer than a paragraph's */
+.how .pt{display:block;font-weight:500;color:var(--strong)}
+.how li>span:last-child{max-width:62ch}
+/* How I build's diagram (0098, 0099): centred; positions are fractions of its width, so the boxes widen while the lettering keeps its size */
+.howfig{margin:var(--s3) auto;width:100%;max-width:420px}
+.hd{display:block;width:100%;overflow:visible}
+.hd-box{fill:var(--chipfill);stroke:var(--rule);stroke-width:1}
+.hd-t{fill:var(--strong);font:500 13px/1 var(--sans)}
+.hd-d{fill:var(--muted);font:400 11.5px/1 var(--sans)}
+.hd-a{stroke:var(--muted);stroke-width:1.25;fill:none}
+.hd-h{fill:var(--muted)}
+.hd-r{stroke:var(--muted);stroke-width:1.1;stroke-dasharray:3 3;fill:none}
+.hd-lb{fill:var(--bg)}
+.hd-l{fill:var(--muted);font:400 9.5px/1 var(--mono);letter-spacing:.08em}
+.hd-c{font-size:var(--t-meta);color:var(--muted);margin-top:var(--s2);text-align:center}
+.hd-alt{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* Below a 320-pixel screen (or text enlarged on a phone) the steps no longer fit their boxes: the lists take the drawing's place */
+@media (max-width:319.98px){.howfig .hd{display:none}.howfig .hd-alt{position:static;width:auto;height:auto;margin:var(--s2) 0 0;overflow:visible;clip-path:none;white-space:normal;padding-left:1.4em;font-size:var(--t-body);line-height:1.45}.howfig ol.hd-alt{list-style:decimal}.howfig ul.hd-alt{list-style:disc}.howfig .hd-c{text-align:left}}
+/* The Log's entries (0100): the work's name, a quiet link */
+.rail .eorg a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+@media (hover:hover){.rail .eorg a:hover{text-decoration-color:currentColor}}

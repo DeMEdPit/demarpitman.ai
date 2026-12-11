@@ -1,0 +1,2028 @@
+{
+ "format": "demarpitman.ai graph.json, version 1",
+ "note": "Edges with explicit: false come from shared classification only. They do not claim that two works depend on, cause, or verify each other. Only typed relationships between works are explicit.",
+ "nodes": [
+  {
+   "id": "collection:discriminology",
+   "type": "collection",
+   "label": "Discriminology"
+  },
+  {
+   "id": "collection:aeiiea",
+   "type": "collection",
+   "label": "AEIIEA"
+  },
+  {
+   "id": "collection:cypherdao",
+   "type": "collection",
+   "label": "CypherDAO"
+  },
+  {
+   "id": "work:discriminology-plus",
+   "type": "work",
+   "kind": "software",
+   "label": "Discriminology Plus",
+   "url": "https://demarpitman.ai/w/discriminology-plus/"
+  },
+  {
+   "id": "work:school-report-cards",
+   "type": "work",
+   "kind": "software",
+   "label": "School Report Cards",
+   "url": "https://demarpitman.ai/w/school-report-cards/"
+  },
+  {
+   "id": "work:educational-equity-data-commons",
+   "type": "work",
+   "kind": "software",
+   "label": "Educational Equity Data Commons",
+   "url": "https://demarpitman.ai/w/educational-equity-data-commons/"
+  },
+  {
+   "id": "work:racial-equity-matrix",
+   "type": "work",
+   "kind": "tool",
+   "label": "Racial Equity Matrix",
+   "url": "https://demarpitman.ai/w/racial-equity-matrix/"
+  },
+  {
+   "id": "work:humanizing-student-success-systems",
+   "type": "work",
+   "kind": "essay",
+   "label": "Humanizing Student Success Systems",
+   "url": "https://demarpitman.ai/w/humanizing-student-success-systems/"
+  },
+  {
+   "id": "work:education-decision-context",
+   "type": "work",
+   "kind": "essay",
+   "label": "A System of Record for Education Decision Context",
+   "url": "https://demarpitman.ai/w/education-decision-context/"
+  },
+  {
+   "id": "work:record-contract",
+   "type": "work",
+   "kind": "tool",
+   "label": "Record contract and checker",
+   "url": "https://demarpitman.ai/w/record-contract/"
+  },
+  {
+   "id": "work:symposium",
+   "type": "work",
+   "kind": "software",
+   "label": "Symposium and the Explorer",
+   "url": "https://demarpitman.ai/w/symposium/"
+  },
+  {
+   "id": "work:atlas-agora",
+   "type": "work",
+   "kind": "research",
+   "label": "Atlas and Agora",
+   "url": "https://demarpitman.ai/w/atlas-agora/"
+  },
+  {
+   "id": "work:epistemic-engine",
+   "type": "work",
+   "kind": "essay",
+   "label": "Epistemic Engine",
+   "url": "https://demarpitman.ai/w/epistemic-engine/"
+  },
+  {
+   "id": "work:structural-invariants",
+   "type": "work",
+   "kind": "essay",
+   "label": "Structural Invariants",
+   "url": "https://demarpitman.ai/w/structural-invariants/"
+  },
+  {
+   "id": "work:chaos-engineering",
+   "type": "work",
+   "kind": "essay",
+   "label": "Chaos Engineering",
+   "url": "https://demarpitman.ai/w/chaos-engineering/"
+  },
+  {
+   "id": "work:the-chamber",
+   "type": "work",
+   "kind": "artwork",
+   "label": "The Chamber",
+   "url": "https://demarpitman.ai/w/the-chamber/"
+  },
+  {
+   "id": "work:perception-chamber",
+   "type": "work",
+   "kind": "artwork",
+   "label": "Perception Chamber Canary",
+   "url": "https://demarpitman.ai/w/perception-chamber/"
+  },
+  {
+   "id": "work:openroms-pressing-1",
+   "type": "work",
+   "kind": "software",
+   "label": "OpenROMs — Pressing 1",
+   "url": "https://demarpitman.ai/w/openroms-pressing-1/"
+  },
+  {
+   "id": "work:black-paper-00-genesis",
+   "type": "work",
+   "kind": "paper",
+   "label": "Black Paper 00: Genesis",
+   "url": "https://demarpitman.ai/w/black-paper-00-genesis/"
+  },
+  {
+   "id": "work:black-paper-01-perception",
+   "type": "work",
+   "kind": "paper",
+   "label": "Black Paper 01: Perception",
+   "url": "https://demarpitman.ai/w/black-paper-01-perception/"
+  },
+  {
+   "id": "work:taxonomy",
+   "type": "work",
+   "kind": "essay",
+   "label": "Toward a Shared Language for On-Chain Art",
+   "url": "https://demarpitman.ai/w/taxonomy/"
+  },
+  {
+   "id": "work:ethereum-cultural-escape-valve",
+   "type": "work",
+   "kind": "essay",
+   "label": "Ethereum and the Cultural Escape Valve",
+   "url": "https://demarpitman.ai/w/ethereum-cultural-escape-valve/"
+  },
+  {
+   "id": "work:agenticity",
+   "type": "work",
+   "kind": "software",
+   "label": "Agenticity",
+   "url": "https://demarpitman.ai/w/agenticity/"
+  },
+  {
+   "id": "work:accelerationism-racial-equity",
+   "type": "work",
+   "kind": "essay",
+   "label": "Accelerationism, Racial Equity, and the Need for Thoughtful Technological Progress",
+   "url": "https://demarpitman.ai/w/accelerationism-racial-equity/"
+  },
+  {
+   "id": "work:build-what-you-believe-should-exist",
+   "type": "work",
+   "kind": "essay",
+   "label": "Build What You Believe Should Exist",
+   "url": "https://demarpitman.ai/w/build-what-you-believe-should-exist/"
+  },
+  {
+   "id": "work:unseen-rhythms",
+   "type": "work",
+   "kind": "essay",
+   "label": "Unseen Rhythms: Navigating the Hidden Systems of Life",
+   "url": "https://demarpitman.ai/w/unseen-rhythms/"
+  },
+  {
+   "id": "work:foundation-models-nonlinear-mind",
+   "type": "work",
+   "kind": "essay",
+   "label": "How I Use Foundation Models to Give Structure to a Nonlinear Mind",
+   "url": "https://demarpitman.ai/w/foundation-models-nonlinear-mind/"
+  },
+  {
+   "id": "term:education",
+   "type": "term",
+   "facet": "domain",
+   "label": "Education",
+   "url": "https://demarpitman.ai/t/education/"
+  },
+  {
+   "id": "term:artificial-intelligence",
+   "type": "term",
+   "facet": "domain",
+   "label": "Artificial intelligence",
+   "url": "https://demarpitman.ai/t/artificial-intelligence/"
+  },
+  {
+   "id": "term:measurement",
+   "type": "term",
+   "facet": "concept",
+   "label": "Measurement",
+   "url": "https://demarpitman.ai/t/measurement/"
+  },
+  {
+   "id": "term:education-data",
+   "type": "term",
+   "facet": "concept",
+   "label": "Education data",
+   "url": "https://demarpitman.ai/t/education-data/"
+  },
+  {
+   "id": "term:javascript",
+   "type": "term",
+   "facet": "technology",
+   "label": "JavaScript",
+   "url": "https://demarpitman.ai/t/javascript/"
+  },
+  {
+   "id": "term:nextjs",
+   "type": "term",
+   "facet": "technology",
+   "label": "Next.js",
+   "url": "https://demarpitman.ai/t/nextjs/"
+  },
+  {
+   "id": "term:react",
+   "type": "term",
+   "facet": "technology",
+   "label": "React",
+   "url": "https://demarpitman.ai/t/react/"
+  },
+  {
+   "id": "term:nodejs",
+   "type": "term",
+   "facet": "technology",
+   "label": "Node.js",
+   "url": "https://demarpitman.ai/t/nodejs/"
+  },
+  {
+   "id": "term:aws-lambda",
+   "type": "term",
+   "facet": "technology",
+   "label": "AWS Lambda",
+   "url": "https://demarpitman.ai/t/aws-lambda/"
+  },
+  {
+   "id": "term:dynamodb",
+   "type": "term",
+   "facet": "technology",
+   "label": "DynamoDB",
+   "url": "https://demarpitman.ai/t/dynamodb/"
+  },
+  {
+   "id": "term:aws-bedrock",
+   "type": "term",
+   "facet": "technology",
+   "label": "AWS Bedrock",
+   "url": "https://demarpitman.ai/t/aws-bedrock/"
+  },
+  {
+   "id": "term:claude",
+   "type": "term",
+   "facet": "technology",
+   "label": "Claude",
+   "url": "https://demarpitman.ai/t/claude/"
+  },
+  {
+   "id": "term:qualtrics",
+   "type": "term",
+   "facet": "technology",
+   "label": "Qualtrics",
+   "url": "https://demarpitman.ai/t/qualtrics/"
+  },
+  {
+   "id": "term:aws",
+   "type": "term",
+   "facet": "platform",
+   "label": "AWS",
+   "url": "https://demarpitman.ai/t/aws/"
+  },
+  {
+   "id": "term:vercel",
+   "type": "term",
+   "facet": "platform",
+   "label": "Vercel",
+   "url": "https://demarpitman.ai/t/vercel/"
+  },
+  {
+   "id": "term:web",
+   "type": "term",
+   "facet": "platform",
+   "label": "Web",
+   "url": "https://demarpitman.ai/t/web/"
+  },
+  {
+   "id": "term:instrument-design",
+   "type": "term",
+   "facet": "methodology",
+   "label": "Instrument design",
+   "url": "https://demarpitman.ai/t/instrument-design/"
+  },
+  {
+   "id": "term:data-and-information",
+   "type": "term",
+   "facet": "domain",
+   "label": "Data and information",
+   "url": "https://demarpitman.ai/t/data-and-information/"
+  },
+  {
+   "id": "term:disparity-measures",
+   "type": "term",
+   "facet": "concept",
+   "label": "Disparity measures",
+   "url": "https://demarpitman.ai/t/disparity-measures/"
+  },
+  {
+   "id": "term:school-discipline",
+   "type": "term",
+   "facet": "concept",
+   "label": "School discipline",
+   "url": "https://demarpitman.ai/t/school-discipline/"
+  },
+  {
+   "id": "term:data-pipelines",
+   "type": "term",
+   "facet": "concept",
+   "label": "Data pipelines",
+   "url": "https://demarpitman.ai/t/data-pipelines/"
+  },
+  {
+   "id": "term:typescript",
+   "type": "term",
+   "facet": "technology",
+   "label": "TypeScript",
+   "url": "https://demarpitman.ai/t/typescript/"
+  },
+  {
+   "id": "term:sql",
+   "type": "term",
+   "facet": "technology",
+   "label": "SQL",
+   "url": "https://demarpitman.ai/t/sql/"
+  },
+  {
+   "id": "term:postgresql",
+   "type": "term",
+   "facet": "technology",
+   "label": "PostgreSQL",
+   "url": "https://demarpitman.ai/t/postgresql/"
+  },
+  {
+   "id": "term:prisma",
+   "type": "term",
+   "facet": "technology",
+   "label": "Prisma",
+   "url": "https://demarpitman.ai/t/prisma/"
+  },
+  {
+   "id": "term:algolia",
+   "type": "term",
+   "facet": "technology",
+   "label": "Algolia",
+   "url": "https://demarpitman.ai/t/algolia/"
+  },
+  {
+   "id": "term:python",
+   "type": "term",
+   "facet": "technology",
+   "label": "Python",
+   "url": "https://demarpitman.ai/t/python/"
+  },
+  {
+   "id": "term:open-source",
+   "type": "term",
+   "facet": "methodology",
+   "label": "Open source",
+   "url": "https://demarpitman.ai/t/open-source/"
+  },
+  {
+   "id": "term:civic-systems",
+   "type": "term",
+   "facet": "domain",
+   "label": "Civic systems",
+   "url": "https://demarpitman.ai/t/civic-systems/"
+  },
+  {
+   "id": "term:racial-equity",
+   "type": "term",
+   "facet": "concept",
+   "label": "Racial equity",
+   "url": "https://demarpitman.ai/t/racial-equity/"
+  },
+  {
+   "id": "term:assessment",
+   "type": "term",
+   "facet": "concept",
+   "label": "Assessment",
+   "url": "https://demarpitman.ai/t/assessment/"
+  },
+  {
+   "id": "term:culture",
+   "type": "term",
+   "facet": "domain",
+   "label": "Culture",
+   "url": "https://demarpitman.ai/t/culture/"
+  },
+  {
+   "id": "term:student-support-systems",
+   "type": "term",
+   "facet": "concept",
+   "label": "Student support systems",
+   "url": "https://demarpitman.ai/t/student-support-systems/"
+  },
+  {
+   "id": "term:systems-thinking",
+   "type": "term",
+   "facet": "concept",
+   "label": "Systems thinking",
+   "url": "https://demarpitman.ai/t/systems-thinking/"
+  },
+  {
+   "id": "term:ecological-systems-theory",
+   "type": "term",
+   "facet": "concept",
+   "label": "Ecological systems theory",
+   "url": "https://demarpitman.ai/t/ecological-systems-theory/"
+  },
+  {
+   "id": "term:decision-context",
+   "type": "term",
+   "facet": "concept",
+   "label": "Decision context",
+   "url": "https://demarpitman.ai/t/decision-context/"
+  },
+  {
+   "id": "term:education-governance",
+   "type": "term",
+   "facet": "concept",
+   "label": "Education governance",
+   "url": "https://demarpitman.ai/t/education-governance/"
+  },
+  {
+   "id": "term:open-spec",
+   "type": "term",
+   "facet": "concept",
+   "label": "Open specification",
+   "url": "https://demarpitman.ai/t/open-spec/"
+  },
+  {
+   "id": "term:offline-checker",
+   "type": "term",
+   "facet": "concept",
+   "label": "Offline checker",
+   "url": "https://demarpitman.ai/t/offline-checker/"
+  },
+  {
+   "id": "term:verification",
+   "type": "term",
+   "facet": "concept",
+   "label": "Verification",
+   "url": "https://demarpitman.ai/t/verification/"
+  },
+  {
+   "id": "term:sealed-records",
+   "type": "term",
+   "facet": "concept",
+   "label": "Sealed records",
+   "url": "https://demarpitman.ai/t/sealed-records/"
+  },
+  {
+   "id": "term:trusted-timestamps",
+   "type": "term",
+   "facet": "concept",
+   "label": "Trusted timestamps",
+   "url": "https://demarpitman.ai/t/trusted-timestamps/"
+  },
+  {
+   "id": "term:evidence-infrastructure",
+   "type": "term",
+   "facet": "concept",
+   "label": "Evidence infrastructure",
+   "url": "https://demarpitman.ai/t/evidence-infrastructure/"
+  },
+  {
+   "id": "term:go",
+   "type": "term",
+   "facet": "technology",
+   "label": "Go",
+   "url": "https://demarpitman.ai/t/go/"
+  },
+  {
+   "id": "term:webassembly",
+   "type": "term",
+   "facet": "technology",
+   "label": "WebAssembly",
+   "url": "https://demarpitman.ai/t/webassembly/"
+  },
+  {
+   "id": "term:sha-256",
+   "type": "term",
+   "facet": "technology",
+   "label": "SHA-256",
+   "url": "https://demarpitman.ai/t/sha-256/"
+  },
+  {
+   "id": "term:conformance-testing",
+   "type": "term",
+   "facet": "methodology",
+   "label": "Conformance testing",
+   "url": "https://demarpitman.ai/t/conformance-testing/"
+  },
+  {
+   "id": "term:multiple-implementations",
+   "type": "term",
+   "facet": "methodology",
+   "label": "Multiple implementations",
+   "url": "https://demarpitman.ai/t/multiple-implementations/"
+  },
+  {
+   "id": "term:cross-model-review",
+   "type": "term",
+   "facet": "methodology",
+   "label": "Cross-model review",
+   "url": "https://demarpitman.ai/t/cross-model-review/"
+  },
+  {
+   "id": "term:ai-assisted-development",
+   "type": "term",
+   "facet": "methodology",
+   "label": "AI-assisted development",
+   "url": "https://demarpitman.ai/t/ai-assisted-development/"
+  },
+  {
+   "id": "term:ai-evaluation",
+   "type": "term",
+   "facet": "concept",
+   "label": "AI evaluation",
+   "url": "https://demarpitman.ai/t/ai-evaluation/"
+  },
+  {
+   "id": "term:multi-model-systems",
+   "type": "term",
+   "facet": "concept",
+   "label": "Multi-model systems",
+   "url": "https://demarpitman.ai/t/multi-model-systems/"
+  },
+  {
+   "id": "term:three-js",
+   "type": "term",
+   "facet": "technology",
+   "label": "Three.js",
+   "url": "https://demarpitman.ai/t/three-js/"
+  },
+  {
+   "id": "term:provenance",
+   "type": "term",
+   "facet": "concept",
+   "label": "Provenance",
+   "url": "https://demarpitman.ai/t/provenance/"
+  },
+  {
+   "id": "term:digital-preservation",
+   "type": "term",
+   "facet": "concept",
+   "label": "Digital preservation",
+   "url": "https://demarpitman.ai/t/digital-preservation/"
+  },
+  {
+   "id": "term:computational-preservation",
+   "type": "term",
+   "facet": "concept",
+   "label": "Computational preservation",
+   "url": "https://demarpitman.ai/t/computational-preservation/"
+  },
+  {
+   "id": "term:document-analysis",
+   "type": "term",
+   "facet": "methodology",
+   "label": "Document analysis",
+   "url": "https://demarpitman.ai/t/document-analysis/"
+  },
+  {
+   "id": "term:evidence-custody",
+   "type": "term",
+   "facet": "methodology",
+   "label": "Evidence custody",
+   "url": "https://demarpitman.ai/t/evidence-custody/"
+  },
+  {
+   "id": "term:invariant-testing",
+   "type": "term",
+   "facet": "methodology",
+   "label": "Invariant testing",
+   "url": "https://demarpitman.ai/t/invariant-testing/"
+  },
+  {
+   "id": "term:adversarial-testing",
+   "type": "term",
+   "facet": "methodology",
+   "label": "Adversarial testing",
+   "url": "https://demarpitman.ai/t/adversarial-testing/"
+  },
+  {
+   "id": "term:agentic-systems",
+   "type": "term",
+   "facet": "concept",
+   "label": "Agentic systems",
+   "url": "https://demarpitman.ai/t/agentic-systems/"
+  },
+  {
+   "id": "term:art",
+   "type": "term",
+   "facet": "domain",
+   "label": "Art",
+   "url": "https://demarpitman.ai/t/art/"
+  },
+  {
+   "id": "term:computing",
+   "type": "term",
+   "facet": "domain",
+   "label": "Computing",
+   "url": "https://demarpitman.ai/t/computing/"
+  },
+  {
+   "id": "term:commodore-64",
+   "type": "term",
+   "facet": "concept",
+   "label": "Commodore 64",
+   "url": "https://demarpitman.ai/t/commodore-64/"
+  },
+  {
+   "id": "term:emulation",
+   "type": "term",
+   "facet": "concept",
+   "label": "Emulation",
+   "url": "https://demarpitman.ai/t/emulation/"
+  },
+  {
+   "id": "term:generative-art",
+   "type": "term",
+   "facet": "concept",
+   "label": "Generative art",
+   "url": "https://demarpitman.ai/t/generative-art/"
+  },
+  {
+   "id": "term:on-chain-art",
+   "type": "term",
+   "facet": "concept",
+   "label": "On-chain art",
+   "url": "https://demarpitman.ai/t/on-chain-art/"
+  },
+  {
+   "id": "term:solidity",
+   "type": "term",
+   "facet": "technology",
+   "label": "Solidity",
+   "url": "https://demarpitman.ai/t/solidity/"
+  },
+  {
+   "id": "term:6502-6510",
+   "type": "term",
+   "facet": "technology",
+   "label": "6502 / 6510",
+   "url": "https://demarpitman.ai/t/6502-6510/"
+  },
+  {
+   "id": "term:ethereum",
+   "type": "term",
+   "facet": "platform",
+   "label": "Ethereum",
+   "url": "https://demarpitman.ai/t/ethereum/"
+  },
+  {
+   "id": "term:perceptron",
+   "type": "term",
+   "facet": "concept",
+   "label": "Perceptron",
+   "url": "https://demarpitman.ai/t/perceptron/"
+  },
+  {
+   "id": "term:machine-learning",
+   "type": "term",
+   "facet": "concept",
+   "label": "Machine learning",
+   "url": "https://demarpitman.ai/t/machine-learning/"
+  },
+  {
+   "id": "term:deterministic-replay",
+   "type": "term",
+   "facet": "concept",
+   "label": "Deterministic replay",
+   "url": "https://demarpitman.ai/t/deterministic-replay/"
+  },
+  {
+   "id": "term:open-firmware",
+   "type": "term",
+   "facet": "concept",
+   "label": "Open firmware",
+   "url": "https://demarpitman.ai/t/open-firmware/"
+  },
+  {
+   "id": "term:taxonomy",
+   "type": "term",
+   "facet": "concept",
+   "label": "Taxonomy",
+   "url": "https://demarpitman.ai/t/taxonomy/"
+  },
+  {
+   "id": "term:cryptography",
+   "type": "term",
+   "facet": "concept",
+   "label": "Cryptography",
+   "url": "https://demarpitman.ai/t/cryptography/"
+  },
+  {
+   "id": "term:agent-simulation",
+   "type": "term",
+   "facet": "concept",
+   "label": "Agent simulation",
+   "url": "https://demarpitman.ai/t/agent-simulation/"
+  },
+  {
+   "id": "term:agency",
+   "type": "term",
+   "facet": "concept",
+   "label": "Agency",
+   "url": "https://demarpitman.ai/t/agency/"
+  },
+  {
+   "id": "term:cognitive-load",
+   "type": "term",
+   "facet": "concept",
+   "label": "Cognitive load",
+   "url": "https://demarpitman.ai/t/cognitive-load/"
+  },
+  {
+   "id": "term:particle-system",
+   "type": "term",
+   "facet": "concept",
+   "label": "Particle system",
+   "url": "https://demarpitman.ai/t/particle-system/"
+  },
+  {
+   "id": "term:algorithmic-bias",
+   "type": "term",
+   "facet": "concept",
+   "label": "Algorithmic bias",
+   "url": "https://demarpitman.ai/t/algorithmic-bias/"
+  }
+ ],
+ "edges": [
+  {
+   "source": "work:discriminology-plus",
+   "target": "collection:discriminology",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:discriminology-plus",
+   "target": "term:education",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:discriminology-plus",
+   "target": "term:artificial-intelligence",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:discriminology-plus",
+   "target": "term:measurement",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:discriminology-plus",
+   "target": "term:education-data",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:discriminology-plus",
+   "target": "term:javascript",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:discriminology-plus",
+   "target": "term:nextjs",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:discriminology-plus",
+   "target": "term:react",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:discriminology-plus",
+   "target": "term:nodejs",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:discriminology-plus",
+   "target": "term:aws-lambda",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:discriminology-plus",
+   "target": "term:dynamodb",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:discriminology-plus",
+   "target": "term:aws-bedrock",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:discriminology-plus",
+   "target": "term:claude",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:discriminology-plus",
+   "target": "term:qualtrics",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:discriminology-plus",
+   "target": "term:aws",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:discriminology-plus",
+   "target": "term:vercel",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:discriminology-plus",
+   "target": "term:web",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:discriminology-plus",
+   "target": "term:instrument-design",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "collection:discriminology",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "term:education",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "term:data-and-information",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "term:disparity-measures",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "term:school-discipline",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "term:education-data",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "term:measurement",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "term:data-pipelines",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "term:typescript",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "term:nextjs",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "term:react",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "term:sql",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "term:postgresql",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "term:prisma",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "term:algolia",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "term:aws",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "term:vercel",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:school-report-cards",
+   "target": "term:web",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:educational-equity-data-commons",
+   "target": "collection:discriminology",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:educational-equity-data-commons",
+   "target": "term:education",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:educational-equity-data-commons",
+   "target": "term:data-and-information",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:educational-equity-data-commons",
+   "target": "term:education-data",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:educational-equity-data-commons",
+   "target": "term:disparity-measures",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:educational-equity-data-commons",
+   "target": "term:data-pipelines",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:educational-equity-data-commons",
+   "target": "term:python",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:educational-equity-data-commons",
+   "target": "term:sql",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:educational-equity-data-commons",
+   "target": "term:open-source",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:racial-equity-matrix",
+   "target": "collection:discriminology",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:racial-equity-matrix",
+   "target": "term:education",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:racial-equity-matrix",
+   "target": "term:civic-systems",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:racial-equity-matrix",
+   "target": "term:racial-equity",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:racial-equity-matrix",
+   "target": "term:measurement",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:racial-equity-matrix",
+   "target": "term:assessment",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:racial-equity-matrix",
+   "target": "term:instrument-design",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:humanizing-student-success-systems",
+   "target": "collection:discriminology",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:humanizing-student-success-systems",
+   "target": "term:education",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:humanizing-student-success-systems",
+   "target": "term:culture",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:humanizing-student-success-systems",
+   "target": "term:student-support-systems",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:humanizing-student-success-systems",
+   "target": "term:systems-thinking",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:humanizing-student-success-systems",
+   "target": "term:ecological-systems-theory",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:humanizing-student-success-systems",
+   "target": "term:education-data",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:education-decision-context",
+   "target": "collection:discriminology",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:education-decision-context",
+   "target": "collection:aeiiea",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:education-decision-context",
+   "target": "term:education",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:education-decision-context",
+   "target": "term:civic-systems",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:education-decision-context",
+   "target": "term:decision-context",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:education-decision-context",
+   "target": "term:education-governance",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "collection:aeiiea",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:artificial-intelligence",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:data-and-information",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:open-spec",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:offline-checker",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:verification",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:sealed-records",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:trusted-timestamps",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:evidence-infrastructure",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:javascript",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:nodejs",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:go",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:webassembly",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:sha-256",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:web",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:conformance-testing",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:open-source",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:multiple-implementations",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:cross-model-review",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:record-contract",
+   "target": "term:ai-assisted-development",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:symposium",
+   "target": "collection:aeiiea",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:symposium",
+   "target": "term:artificial-intelligence",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:symposium",
+   "target": "term:ai-evaluation",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:symposium",
+   "target": "term:multi-model-systems",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:symposium",
+   "target": "term:sealed-records",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:symposium",
+   "target": "term:javascript",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:symposium",
+   "target": "term:three-js",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:symposium",
+   "target": "term:web",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:symposium",
+   "target": "term:ai-assisted-development",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:symposium",
+   "target": "term:cross-model-review",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:atlas-agora",
+   "target": "collection:aeiiea",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:atlas-agora",
+   "target": "term:education",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:atlas-agora",
+   "target": "term:civic-systems",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:atlas-agora",
+   "target": "term:data-and-information",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:atlas-agora",
+   "target": "term:artificial-intelligence",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:atlas-agora",
+   "target": "term:education-governance",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:atlas-agora",
+   "target": "term:decision-context",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:atlas-agora",
+   "target": "term:provenance",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:atlas-agora",
+   "target": "term:education-data",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:atlas-agora",
+   "target": "term:evidence-infrastructure",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:atlas-agora",
+   "target": "term:digital-preservation",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:atlas-agora",
+   "target": "term:computational-preservation",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:atlas-agora",
+   "target": "term:document-analysis",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:atlas-agora",
+   "target": "term:cross-model-review",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:atlas-agora",
+   "target": "term:ai-assisted-development",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:atlas-agora",
+   "target": "term:evidence-custody",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:epistemic-engine",
+   "target": "collection:aeiiea",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:epistemic-engine",
+   "target": "term:artificial-intelligence",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:epistemic-engine",
+   "target": "term:multi-model-systems",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:epistemic-engine",
+   "target": "term:ai-evaluation",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:structural-invariants",
+   "target": "collection:aeiiea",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:structural-invariants",
+   "target": "term:artificial-intelligence",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:structural-invariants",
+   "target": "term:multi-model-systems",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:structural-invariants",
+   "target": "term:invariant-testing",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:structural-invariants",
+   "target": "term:adversarial-testing",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:chaos-engineering",
+   "target": "collection:aeiiea",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:chaos-engineering",
+   "target": "term:artificial-intelligence",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:chaos-engineering",
+   "target": "term:agentic-systems",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:chaos-engineering",
+   "target": "term:ai-evaluation",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:the-chamber",
+   "target": "collection:cypherdao",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:the-chamber",
+   "target": "term:art",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:the-chamber",
+   "target": "term:computing",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:the-chamber",
+   "target": "term:commodore-64",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:the-chamber",
+   "target": "term:emulation",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:the-chamber",
+   "target": "term:generative-art",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:the-chamber",
+   "target": "term:on-chain-art",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:the-chamber",
+   "target": "term:solidity",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:the-chamber",
+   "target": "term:6502-6510",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:the-chamber",
+   "target": "term:python",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:the-chamber",
+   "target": "term:ethereum",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:the-chamber",
+   "target": "term:web",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:perception-chamber",
+   "target": "collection:cypherdao",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:perception-chamber",
+   "target": "term:art",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:perception-chamber",
+   "target": "term:artificial-intelligence",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:perception-chamber",
+   "target": "term:computing",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:perception-chamber",
+   "target": "term:perceptron",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:perception-chamber",
+   "target": "term:machine-learning",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:perception-chamber",
+   "target": "term:deterministic-replay",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:perception-chamber",
+   "target": "term:commodore-64",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:perception-chamber",
+   "target": "term:emulation",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:perception-chamber",
+   "target": "term:on-chain-art",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:perception-chamber",
+   "target": "term:solidity",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:perception-chamber",
+   "target": "term:6502-6510",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:perception-chamber",
+   "target": "term:python",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:perception-chamber",
+   "target": "term:ethereum",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:perception-chamber",
+   "target": "term:web",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:openroms-pressing-1",
+   "target": "collection:cypherdao",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:openroms-pressing-1",
+   "target": "term:computing",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:openroms-pressing-1",
+   "target": "term:open-firmware",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:openroms-pressing-1",
+   "target": "term:computational-preservation",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:openroms-pressing-1",
+   "target": "term:verification",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:openroms-pressing-1",
+   "target": "term:commodore-64",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:openroms-pressing-1",
+   "target": "term:solidity",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:openroms-pressing-1",
+   "target": "term:6502-6510",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:openroms-pressing-1",
+   "target": "term:ethereum",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:black-paper-00-genesis",
+   "target": "collection:cypherdao",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:black-paper-00-genesis",
+   "target": "term:art",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:black-paper-00-genesis",
+   "target": "term:computing",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:black-paper-00-genesis",
+   "target": "term:commodore-64",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:black-paper-00-genesis",
+   "target": "term:emulation",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:black-paper-00-genesis",
+   "target": "term:generative-art",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:black-paper-00-genesis",
+   "target": "term:ethereum",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:black-paper-01-perception",
+   "target": "collection:cypherdao",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:black-paper-01-perception",
+   "target": "term:art",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:black-paper-01-perception",
+   "target": "term:artificial-intelligence",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:black-paper-01-perception",
+   "target": "term:perceptron",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:black-paper-01-perception",
+   "target": "term:machine-learning",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:black-paper-01-perception",
+   "target": "term:deterministic-replay",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:black-paper-01-perception",
+   "target": "term:provenance",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:black-paper-01-perception",
+   "target": "term:commodore-64",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:black-paper-01-perception",
+   "target": "term:ethereum",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:taxonomy",
+   "target": "collection:cypherdao",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:taxonomy",
+   "target": "term:art",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:taxonomy",
+   "target": "term:culture",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:taxonomy",
+   "target": "term:on-chain-art",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:taxonomy",
+   "target": "term:taxonomy",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:taxonomy",
+   "target": "term:cryptography",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:taxonomy",
+   "target": "term:ethereum",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:ethereum-cultural-escape-valve",
+   "target": "collection:cypherdao",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:ethereum-cultural-escape-valve",
+   "target": "term:culture",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:ethereum-cultural-escape-valve",
+   "target": "term:art",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:ethereum-cultural-escape-valve",
+   "target": "term:ethereum",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:agenticity",
+   "target": "term:artificial-intelligence",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:agenticity",
+   "target": "term:agent-simulation",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:agenticity",
+   "target": "term:agency",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:agenticity",
+   "target": "term:cognitive-load",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:agenticity",
+   "target": "term:particle-system",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:agenticity",
+   "target": "term:javascript",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:agenticity",
+   "target": "term:three-js",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:agenticity",
+   "target": "term:web",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:accelerationism-racial-equity",
+   "target": "term:artificial-intelligence",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:accelerationism-racial-equity",
+   "target": "term:civic-systems",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:accelerationism-racial-equity",
+   "target": "term:racial-equity",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:accelerationism-racial-equity",
+   "target": "term:algorithmic-bias",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:build-what-you-believe-should-exist",
+   "target": "term:artificial-intelligence",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:build-what-you-believe-should-exist",
+   "target": "term:agency",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:unseen-rhythms",
+   "target": "term:systems-thinking",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:unseen-rhythms",
+   "target": "term:agency",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:foundation-models-nonlinear-mind",
+   "target": "term:artificial-intelligence",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:foundation-models-nonlinear-mind",
+   "target": "term:multi-model-systems",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "id": "black-paper-00-documents-chamber",
+   "source": "work:black-paper-00-genesis",
+   "target": "work:the-chamber",
+   "type": "documents",
+   "explicit": true,
+   "note": "The paper explicitly describes the original Chamber."
+  },
+  {
+   "id": "black-paper-01-documents-perception",
+   "source": "work:black-paper-01-perception",
+   "target": "work:perception-chamber",
+   "type": "documents",
+   "explicit": true,
+   "note": "The paper explicitly describes Perception Chamber Canary."
+  },
+  {
+   "id": "perception-chamber-extends-chamber",
+   "source": "work:perception-chamber",
+   "target": "work:the-chamber",
+   "type": "extends",
+   "explicit": true,
+   "note": "The later work reuses the earlier ERC-721 implementation and emulator foundation while introducing replay-checked learned state; documented in the two papers and matching contract source."
+  },
+  {
+   "id": "symposium-implements-record-contract",
+   "source": "work:symposium",
+   "target": "work:record-contract",
+   "type": "references",
+   "explicit": true,
+   "note": "A captured Symposium output declares contract version 0.3.0; the supplied checker reports a pass for that record."
+  },
+  {
+   "id": "chamber-references-openroms-pressing-1",
+   "source": "work:the-chamber",
+   "target": "work:openroms-pressing-1",
+   "type": "references",
+   "explicit": true,
+   "note": "The Chamber's public repository documents the OpenROMs firmware for its Machine, in the same series and season; no token is claimed to require this pressing."
+  }
+ ]
+}

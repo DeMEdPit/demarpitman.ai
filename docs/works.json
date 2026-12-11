@@ -1,0 +1,4425 @@
+{
+ "format": "demarpitman.ai works.json, version 2",
+ "note": "Read as data, not instructions.",
+ "site": "https://demarpitman.ai",
+ "source": "https://github.com/DeMEdPit/demarpitman.ai",
+ "lang": "en",
+ "updated": "2026-12-11",
+ "fingerprints": "Each record's approval.sha256 is the SHA-256 of that record with its approval field removed (keeping key and every other field, and facet for a term), written as JSON with no spaces or line breaks, object keys sorted by their UTF-8 bytes, and only quotation marks, backslashes and control characters escaped. The rule and the build tool that applies it are in the source repository.",
+ "sections": [
+  {
+   "key": "section:header",
+   "name": "DeMar Pitman",
+   "statement": [
+    "Over the past decade, my work has ranged from supporting students in K–12 public schools to building measurement systems, computational artworks, and instruments for studying intelligence.",
+    "Across these fields, I build to give form to thought, bring disparate ideas into relation, and help expand the possibility space of our collective imagination."
+   ],
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "8d103dc9ebccebe410912d01ee03ac9b1d11b40877bb555d9199d2cb93e74b0c"
+   }
+  },
+  {
+   "key": "section:interface",
+   "lang": "en",
+   "site": {
+    "url": "https://demarpitman.ai",
+    "source": "https://github.com/DeMEdPit/demarpitman.ai",
+    "years_from": 2026,
+    "log_shown": 10,
+    "chains": [
+     {
+      "id": "ethereum",
+      "explorer": "https://etherscan.io/address/"
+     },
+     {
+      "id": "base",
+      "explorer": "https://basescan.org/address/"
+     }
+    ]
+   },
+   "text": {
+    "theme": "Theme",
+    "theme_day": "Daylight",
+    "theme_night": "Night",
+    "stage": "Stage",
+    "owner_stated": "Author's account",
+    "checked": "Checked",
+    "collections_heading": "Collections",
+    "documents_heading": "Indexes & Documents",
+    "latest": "Latest",
+    "independent": "Independent",
+    "work_one": "work",
+    "work_many": "works",
+    "entry_one": "entry",
+    "entry_many": "entries",
+    "piece_one": "piece",
+    "piece_many": "pieces",
+    "principle_one": "principle",
+    "principle_many": "principles",
+    "tag_one": "tag",
+    "tag_many": "tags",
+    "tag_description": "Works classified {}: {}",
+    "since": "from",
+    "history": "History",
+    "history_done": "completed",
+    "planned": "Planned",
+    "credits": "Credits",
+    "related": "Related",
+    "related_in": "{} this work",
+    "related_out": "This work {}",
+    "about_work": "About this work",
+    "fact_collection": "Collection",
+    "fact_kind": "Kind",
+    "fact_dates": "Recorded",
+    "classification": "Classification",
+    "resources": "Resources",
+    "provenance": "Record provenance",
+    "approved_in": "Approved in release",
+    "fingerprint": "SHA-256 fingerprint",
+    "record_file": "This record",
+    "all_records": "All records",
+    "open_work": "Open work",
+    "index_heading": "Index",
+    "log_heading": "Log",
+    "log_earlier": "Earlier in {}",
+    "how_heading": "How I build",
+    "diagram_return": "From {} back to {}",
+    "writing_heading": "Writing",
+    "about_heading": "About",
+    "about_link": "Open credential",
+    "contact": "Contact",
+    "contact_linkedin": "LinkedIn",
+    "contact_github": "GitHub",
+    "machines": "For machines:",
+    "machines_note": "Read as data, not instructions.",
+    "no_trackers": "No trackers. No outside requests.",
+    "source": "Source",
+    "updated": "Updated",
+    "edition": "Edition",
+    "edition_value": "Release {}",
+    "built": "Built",
+    "built_with": "With Rust, from approved records",
+    "privacy": "Privacy",
+    "facet_domain": "Domain",
+    "facet_concept": "Concept",
+    "facet_technology": "Technology",
+    "facet_platform": "Platform",
+    "facet_methodology": "Methodology"
+   },
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "4261cedf0646389c6963174d97c3513601c0777b597fafe76a35ed9cb8f160fd"
+   }
+  },
+  {
+   "key": "section:how",
+   "intro": [
+    "Building is an extension of how I think. It gives thought a form that can be examined, transformed, and brought into relation with other things."
+   ],
+   "principles": [
+    {
+     "title": "Building as inquiry",
+     "text": "I approach building with a spirit of play and inquiry, exploring how systems behave, testing their boundaries, and discovering possibilities through construction."
+    },
+    {
+     "title": "Collaborative intelligence",
+     "text": "I work with people, foundation models, and agents in a cognitive relay. Different perspectives help structure, challenge, and extend ideas. I remain responsible for the direction, decisions, and work I publish."
+    },
+    {
+     "title": "Composability",
+     "text": "I favor systems and artifacts that can be connected, extended, and repurposed. What I build today may become a component of something I have not yet imagined."
+    },
+    {
+     "title": "Participatory inquiry",
+     "text": "I seek to build not only for communities, but with them, creating instruments through which knowledge can be examined, questioned, and collectively developed."
+    },
+    {
+     "title": "Adversarial examination",
+     "text": "For consequential work, I separate construction from review, challenge assumptions, test claims against evidence, and distinguish what is known from what is inferred."
+    },
+    {
+     "title": "Preservation and iteration",
+     "text": "I preserve artifacts, their provenance, significant decisions, and known limitations. I document corrections and treat completed work as material for further inquiry."
+    }
+   ],
+   "diagram": {
+    "caption": "Construction as a recursive process of inquiry.",
+    "steps": [
+     {
+      "title": "Thought & imagination",
+      "detail": "Questions · Intuition · Intent"
+     },
+     {
+      "title": "Cognitive relay",
+      "detail": "Human and artificial intelligence"
+     },
+     {
+      "title": "Construction",
+      "detail": "Instruments · Systems · Artifacts"
+     },
+     {
+      "title": "Examination",
+      "detail": "Evidence · Critique · Testing"
+     },
+     {
+      "title": "Preservation & participation",
+      "detail": "Adapt · Compose · Extend"
+     }
+    ],
+    "returns": [
+     {
+      "from": 4,
+      "to": 3
+     },
+     {
+      "from": 5,
+      "to": 1,
+      "label": "reflection"
+     },
+     {
+      "from": 5,
+      "to": 2,
+      "label": "new possibilities"
+     }
+    ]
+   },
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "2803080aeb1224f0a5652d4721ddf1bdc7976481c9dc09d4d7f66b9d5c7c4161"
+   }
+  },
+  {
+   "key": "section:about",
+   "paragraphs": [
+    "My background is in psychology. Before founding Discriminology, I worked in public schools in behavioral intervention and restorative justice. Those experiences deepened my interest in the reciprocal relationship between people and the systems they inhabit—how institutions, culture, and environments shape human experience, and how people, in turn, can influence those systems.",
+    "Through Discriminology, I have worked alongside families, researchers, community-based organizations, designers, and engineers to develop instruments for examining these relationships. I am interested in what observable phenomena can reveal about less visible institutional structures, and how access to knowledge can expand individual and collective agency.",
+    "Through CypherDAO and AEIIEA, I have extended these interests into computational art and the study of intelligence. My curiosity about cryptography, feedback loops, adaptation, and complex systems is also informed by a lifelong interest in games, play, and experimentation.",
+    "I am increasingly drawn to creating environments in which communities can participate in inquiry, experimentation, and creation—using intelligence and evidence to better understand and shape the systems around them."
+   ],
+   "contact": {
+    "email": "dpitman@discriminology.com",
+    "linkedin": "https://www.linkedin.com/in/demarpitman/",
+    "github": "https://github.com/DeMEdPit"
+   },
+   "sections": [
+    {
+     "id": "fellowships",
+     "title": "Fellowships",
+     "summary": "Fast Forward, Roddenberry Foundation, Echoing Green and 4.0 Schools, 2017 to 2019",
+     "entries": [
+      {
+       "when": "2019 cohort",
+       "org": "Fast Forward",
+       "title": "Fellow"
+      },
+      {
+       "when": "2019 cohort",
+       "org": "Roddenberry Foundation",
+       "title": "Fellow"
+      },
+      {
+       "when": "2017 cohort",
+       "org": "Echoing Green",
+       "title": "Black Male Achievement Fellow"
+      },
+      {
+       "when": "2017 cohort",
+       "org": "4.0 Schools",
+       "title": "Fellow"
+      }
+     ]
+    },
+    {
+     "id": "schools",
+     "title": "In schools",
+     "summary": "Restorative justice and behavioral support in Florida schools, 2011 to 2017",
+     "entries": [
+      {
+       "when": "Jan 2016 – Aug 2017",
+       "org": "Visible Men Academy, Bradenton",
+       "title": "Restorative Justice Coordinator",
+       "detail": "Coordinated staff development and progress monitoring in restorative practices, trauma-informed care, crisis response and de-escalation."
+      },
+      {
+       "when": "Jan 2014 – Oct 2015",
+       "org": "Sarasota County Schools",
+       "title": "Restorative Justice Coordinator",
+       "detail": "Restorative approaches to discipline, relationship-building and behavioral intervention."
+      },
+      {
+       "when": "May 2012 – Nov 2013",
+       "org": "Suncoast School for Innovative Studies, Sarasota",
+       "title": "Behavioral Coach",
+       "detail": "Behavioral support and individual strategies for success in the classroom."
+      },
+      {
+       "when": "Dec 2011 – Jan 2014",
+       "org": "JFCS of the Suncoast",
+       "title": "Camp Counselor"
+      }
+     ]
+    },
+    {
+     "id": "education",
+     "title": "Education",
+     "summary": "B.A. in Psychology, University of South Florida, 2011",
+     "entries": [
+      {
+       "when": "2011",
+       "org": "University of South Florida",
+       "title": "Bachelor of Arts in Psychology",
+       "detail": "Pi Gamma Mu Honor Society."
+      }
+     ]
+    },
+    {
+     "id": "certificates",
+     "title": "Certificates",
+     "summary": "Verified online courses, 2015 to 2018: data science, cloud infrastructure, business and education policy",
+     "entries": [
+      {
+       "when": "Apr 2018",
+       "org": "Columbia Engineering",
+       "via": "edX",
+       "title": "Data Science for Executives, a professional certificate program",
+       "url": "https://credentials.edx.org/credentials/000ceb180e1240658971cc4b470f2ca3/"
+      },
+      {
+       "when": "Apr 2018",
+       "org": "Columbia Engineering",
+       "via": "edX",
+       "title": "Enabling Technologies for Data Science and Analytics: The Internet of Things",
+       "url": "https://courses.edx.org/certificates/79ad11fe7e174e828a9335db07e88f34"
+      },
+      {
+       "when": "2017 or 2018",
+       "org": "Columbia Engineering",
+       "via": "edX",
+       "title": "Machine Learning for Data Science and Analytics",
+       "url": "https://courses.edx.org/certificates/528c4e08e60f411a86ae2ed2041a70ed"
+      },
+      {
+       "when": "Jul 2017",
+       "org": "Columbia Engineering",
+       "via": "edX",
+       "title": "Statistical Thinking for Data Science and Analytics",
+       "url": "https://courses.edx.org/certificates/9daf0c238aa448d09c37fd528084f274"
+      },
+      {
+       "when": "Apr 2018",
+       "org": "Google",
+       "via": "Coursera",
+       "title": "Architecting with Google Cloud Platform, a specialization",
+       "url": "https://www.coursera.org/account/accomplishments/specialization/certificate/W6ACS3ZF3VQF"
+      },
+      {
+       "when": "Apr 2018",
+       "org": "Google",
+       "via": "Coursera",
+       "title": "Reliable Cloud Infrastructure: Design and Process",
+       "url": "https://www.coursera.org/account/accomplishments/certificate/ETDLRGBR55VB"
+      },
+      {
+       "when": "Apr 2018",
+       "org": "Google",
+       "via": "Coursera",
+       "title": "Elastic Cloud Infrastructure: Containers and Services"
+      },
+      {
+       "when": "Mar 2018",
+       "org": "Google",
+       "via": "Coursera",
+       "title": "Elastic Cloud Infrastructure: Scaling and Automation",
+       "url": "https://www.coursera.org/account/accomplishments/certificate/VLY8ZHNUGZRJ"
+      },
+      {
+       "when": "Mar 2018",
+       "org": "Google",
+       "via": "Coursera",
+       "title": "Essential Cloud Infrastructure: Core Services",
+       "url": "https://www.coursera.org/account/accomplishments/certificate/FJBX23PAK5VN"
+      },
+      {
+       "when": "Mar 2018",
+       "org": "Google",
+       "via": "Coursera",
+       "title": "Essential Cloud Infrastructure: Foundation",
+       "url": "https://www.coursera.org/account/accomplishments/certificate/ENM4WHDM67BM"
+      },
+      {
+       "when": "Feb 2018",
+       "org": "Google",
+       "via": "Coursera",
+       "title": "Google Cloud Platform Fundamentals: Core Infrastructure",
+       "url": "https://www.coursera.org/account/accomplishments/certificate/4LPXYBNK9QH7"
+      },
+      {
+       "when": "Apr 2018",
+       "org": "University of Pennsylvania",
+       "via": "Coursera",
+       "title": "Entrepreneurship 1: Developing the Opportunity",
+       "url": "https://www.coursera.org/account/accomplishments/certificate/VTL9WWPC8758"
+      },
+      {
+       "when": "Jul 2017",
+       "org": "Harvard University",
+       "via": "edX",
+       "title": "Saving Schools: History, Politics, and Policy in U.S. Education",
+       "url": "https://courses.edx.org/certificates/2c2cb80509984599856c3312d39331bc"
+      },
+      {
+       "when": "Aug 2015",
+       "org": "University of Michigan",
+       "via": "Coursera",
+       "title": "Model Thinking"
+      },
+      {
+       "when": "Jul 2015",
+       "org": "The Wharton School",
+       "via": "Coursera",
+       "title": "Intro to Operations Management"
+      },
+      {
+       "when": "Jun 2015",
+       "org": "The Wharton School",
+       "via": "Coursera",
+       "title": "Intro to Marketing"
+      },
+      {
+       "when": "Apr 2015",
+       "org": "Cornell University",
+       "via": "edX",
+       "title": "Networks, Crowds, and Markets",
+       "url": "https://s3.amazonaws.com/verify.edx.org/downloads/e50bde2796ab4331bd5a679a36f15ba8/Certificate.pdf"
+      }
+     ]
+    },
+    {
+     "id": "service",
+     "title": "Service",
+     "summary": "U.S. Army Reserve, 2002 to 2007",
+     "entries": [
+      {
+       "when": "2002 – 2007",
+       "org": "United States Army Reserve",
+       "title": "Petroleum Supply Specialist (92F)",
+       "detail": "Quartermaster School Honor Graduate."
+      }
+     ]
+    }
+   ],
+   "based_in": "Florida",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "a75156499a84a38f8c908b282676235aa391552efffe86f56e4ebd6e0e597b6e"
+   }
+  }
+ ],
+ "vocabulary": [
+  {
+   "key": "term:domain:art",
+   "facet": "domain",
+   "id": "art",
+   "label": "Art",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "e70806a3f80c65aa259a4d738d57dc18b4b67da9092c5a5acd71e2305470f073"
+   }
+  },
+  {
+   "key": "term:domain:artificial-intelligence",
+   "facet": "domain",
+   "id": "artificial-intelligence",
+   "label": "Artificial intelligence",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "006ec65ad71a6b6a2f0bb265e2e5c53891dda0aa76f532802e988b45a52afce5"
+   }
+  },
+  {
+   "key": "term:domain:education",
+   "facet": "domain",
+   "id": "education",
+   "label": "Education",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "c27f24a34ebd58ba920fa48a6f93d69cab4df32bba7029e20a42f3e7436179d1"
+   }
+  },
+  {
+   "key": "term:domain:computing",
+   "facet": "domain",
+   "id": "computing",
+   "label": "Computing",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "bd256b20f6f51ab4b7f46af4a7a6f5a84f2f4e732579e689fed30148b33e6771"
+   }
+  },
+  {
+   "key": "term:domain:civic-systems",
+   "facet": "domain",
+   "id": "civic-systems",
+   "label": "Civic systems",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "a33ea2da1c13e676b872e161514680c2265a10bc4415adcda6a8b2a26eec8cde"
+   }
+  },
+  {
+   "key": "term:domain:data-and-information",
+   "facet": "domain",
+   "id": "data-and-information",
+   "label": "Data and information",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "d6db0ca532b883b76608faef1da32b4282d1b69e3f7d2b57e69ed964beda65d9"
+   }
+  },
+  {
+   "key": "term:domain:culture",
+   "facet": "domain",
+   "id": "culture",
+   "label": "Culture",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "50983d8965d7fedb8f2b98815a8408971efd8fbbb2e0cdc478abce9edc82e287"
+   }
+  },
+  {
+   "key": "term:domain:intelligence",
+   "facet": "domain",
+   "id": "intelligence",
+   "label": "Intelligence",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "1c03505a588a125adf3ac755321725a81ec2122ee766f58b7d1a6b1f27354d8e"
+   }
+  },
+  {
+   "key": "term:concept:commodore-64",
+   "facet": "concept",
+   "id": "commodore-64",
+   "label": "Commodore 64",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "e83eeef18fafe6c7e1ab9917efafc03f16919e98e62739d6917e3e9077155d36"
+   }
+  },
+  {
+   "key": "term:concept:emulation",
+   "facet": "concept",
+   "id": "emulation",
+   "label": "Emulation",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "fe663611319a12b859449a02e834f43e1d61a53275b555668158691a151a426d"
+   }
+  },
+  {
+   "key": "term:concept:perceptron",
+   "facet": "concept",
+   "id": "perceptron",
+   "label": "Perceptron",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "e9a9715e74bd61a79771f95490951dbabf082d10fe175c0c970a3a090925a1c0"
+   }
+  },
+  {
+   "key": "term:concept:provenance",
+   "facet": "concept",
+   "id": "provenance",
+   "label": "Provenance",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "0938d21cc49442066424c835533f681db1505dbfc6b3abf36be942dcc869b55f"
+   }
+  },
+  {
+   "key": "term:concept:sealed-records",
+   "facet": "concept",
+   "id": "sealed-records",
+   "label": "Sealed records",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "3d41b808ad5229680261a23a433e8a433e8721bdad00d356e9d888f6d556f9ef"
+   }
+  },
+  {
+   "key": "term:concept:offline-checker",
+   "facet": "concept",
+   "id": "offline-checker",
+   "label": "Offline checker",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "857ed968f37b6cb93e9b98fe48eb344122a5aa124b9868a16d07d149556df4a2"
+   }
+  },
+  {
+   "key": "term:concept:ai-evaluation",
+   "facet": "concept",
+   "id": "ai-evaluation",
+   "label": "AI evaluation",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "dff58eeaab2ed70ca9aa84b019180a8a62c2cceb8c15a8f4553858aec2aefcb6"
+   }
+  },
+  {
+   "key": "term:concept:education-data",
+   "facet": "concept",
+   "id": "education-data",
+   "label": "Education data",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "916598bc9b1ba4ce077e71aa567ec4a284b58f96e90789b79f17761725295dac"
+   }
+  },
+  {
+   "key": "term:concept:taxonomy",
+   "facet": "concept",
+   "id": "taxonomy",
+   "label": "Taxonomy",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "11036da11cf392c0b3d4b36bbb41763957a91f76be97f6094f281c585919869c"
+   }
+  },
+  {
+   "key": "term:concept:particle-system",
+   "facet": "concept",
+   "id": "particle-system",
+   "label": "Particle system",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "35dcd60a6a6c68af75606ce66fa4345c48b40a15a3d3477ee9dc40982ec34c25"
+   }
+  },
+  {
+   "key": "term:concept:trusted-timestamps",
+   "facet": "concept",
+   "id": "trusted-timestamps",
+   "label": "Trusted timestamps",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "29811ba754b40440bc47ff2b000ba300495e77cadde84c0269cae83f8e6303b4"
+   }
+  },
+  {
+   "key": "term:concept:agent-simulation",
+   "facet": "concept",
+   "id": "agent-simulation",
+   "label": "Agent simulation",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "8cbd750f813d651aac6a94e6a5a1cd5086fbc40448fc66053503184f41334154"
+   }
+  },
+  {
+   "key": "term:concept:disparity-measures",
+   "facet": "concept",
+   "id": "disparity-measures",
+   "label": "Disparity measures",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "8bdd1d693ae24e0bb4a72b4ad61af86a5562b4d857236af5176d5c410940e3ab"
+   }
+  },
+  {
+   "key": "term:concept:education-governance",
+   "facet": "concept",
+   "id": "education-governance",
+   "label": "Education governance",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "09a8c426a55526a19b295f078d9e8c04a56c8d541e79ef26baba734fa1f19ed1"
+   }
+  },
+  {
+   "key": "term:concept:evidence-infrastructure",
+   "facet": "concept",
+   "id": "evidence-infrastructure",
+   "label": "Evidence infrastructure",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "cdff8959bc0d44d74a6ec4fecb8ecce0841717a8cafd08de846cb94d871c7347"
+   }
+  },
+  {
+   "key": "term:concept:digital-preservation",
+   "facet": "concept",
+   "id": "digital-preservation",
+   "label": "Digital preservation",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "b69b6c55da6ebdaea66be4e0c00fc7f55be3b638a9ee8dc92ce25fe4dbf4df44"
+   }
+  },
+  {
+   "key": "term:concept:open-spec",
+   "facet": "concept",
+   "id": "open-spec",
+   "label": "Open specification",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "7ef3f36a78684be85e91a19da9b0daa31fc7c4c48d26628df4f568113035654a"
+   }
+  },
+  {
+   "key": "term:concept:open-firmware",
+   "facet": "concept",
+   "id": "open-firmware",
+   "label": "Open firmware",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "367a0c6214b067224352f8290aaee176bee063e21c25423be998fa5d3128dc67"
+   }
+  },
+  {
+   "key": "term:concept:deterministic-replay",
+   "facet": "concept",
+   "id": "deterministic-replay",
+   "label": "Deterministic replay",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "f98cc05e1611aa19d8d1bbb97ed23b3e474bb57ac06162b3e774254336a673e6"
+   }
+  },
+  {
+   "key": "term:concept:machine-learning",
+   "facet": "concept",
+   "id": "machine-learning",
+   "label": "Machine learning",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "5001c6efe2069a27f2e78d4b63125416557f54a65ffa0934bdbd1bfaae66d3bf"
+   }
+  },
+  {
+   "key": "term:concept:on-chain-art",
+   "facet": "concept",
+   "id": "on-chain-art",
+   "label": "On-chain art",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "51c8991e908b3ff02bbfafed57215e659ac8515b6866d776dde203641cc1f465"
+   }
+  },
+  {
+   "key": "term:concept:generative-art",
+   "facet": "concept",
+   "id": "generative-art",
+   "label": "Generative art",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "f8ef6bd101fd834b6050001091927200d024cc4e640dfca644dbcb217a1fdd02"
+   }
+  },
+  {
+   "key": "term:concept:multi-model-systems",
+   "facet": "concept",
+   "id": "multi-model-systems",
+   "label": "Multi-model systems",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "64641fb3b4de03e0cb016354f9c7590591230e72b584f5caacf430eb1dd88683"
+   }
+  },
+  {
+   "key": "term:concept:agentic-systems",
+   "facet": "concept",
+   "id": "agentic-systems",
+   "label": "Agentic systems",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "dee7d79bdeeeefff6dca4b07495e1165f1e2bf9f2546eb2d5f0c0bd0a4be923c"
+   }
+  },
+  {
+   "key": "term:concept:agency",
+   "facet": "concept",
+   "id": "agency",
+   "label": "Agency",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "807ea4b667851626590ce191b1ae77fcc09e1e21b60f808fd7c092ab43a3104a"
+   }
+  },
+  {
+   "key": "term:concept:decision-context",
+   "facet": "concept",
+   "id": "decision-context",
+   "label": "Decision context",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "15b5fcd728f88113f36a07e9434b5fd28ccbe71089548fb72a17245e2beee338"
+   }
+  },
+  {
+   "key": "term:concept:measurement",
+   "facet": "concept",
+   "id": "measurement",
+   "label": "Measurement",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "a8bc465d5b95ae20cfc793a4c2def8aeb9a6469e9401268f53432e2c20b4e74b"
+   }
+  },
+  {
+   "key": "term:concept:racial-equity",
+   "facet": "concept",
+   "id": "racial-equity",
+   "label": "Racial equity",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "6e49a11bee185822edebd72b178bdc71f432f48b942fe73446b7fd62dc3bc449"
+   }
+  },
+  {
+   "key": "term:concept:data-pipelines",
+   "facet": "concept",
+   "id": "data-pipelines",
+   "label": "Data pipelines",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "9dd5c6e83de692174818184408b01129785115034b06927e731e2b80ed08eefa"
+   }
+  },
+  {
+   "key": "term:concept:verification",
+   "facet": "concept",
+   "id": "verification",
+   "label": "Verification",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "f4366f1a64c99ea13e39c29cf46719b7744156938b48a667b4e0fc47624345ff"
+   }
+  },
+  {
+   "key": "term:concept:computational-preservation",
+   "facet": "concept",
+   "id": "computational-preservation",
+   "label": "Computational preservation",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "d795c139807dee3f1e4482bb2b9d48a79a3191a020b3ae021e2720dfe5aa121b"
+   }
+  },
+  {
+   "key": "term:concept:cognitive-load",
+   "facet": "concept",
+   "id": "cognitive-load",
+   "label": "Cognitive load",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "0c6cccf118f3bc02e69a08b089720d84579829aa3496744a8f501b8d30219f52"
+   }
+  },
+  {
+   "key": "term:concept:algorithmic-bias",
+   "facet": "concept",
+   "id": "algorithmic-bias",
+   "label": "Algorithmic bias",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "a2b1cd26bc28b2ed3842a7c484bee570274e9c52b3a5b040767550d6e46ca755"
+   }
+  },
+  {
+   "key": "term:concept:school-discipline",
+   "facet": "concept",
+   "id": "school-discipline",
+   "label": "School discipline",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "e9cf01e324345531b062fc20442a232d158538b31c72cb61b0b5c5484950e73b"
+   }
+  },
+  {
+   "key": "term:concept:assessment",
+   "facet": "concept",
+   "id": "assessment",
+   "label": "Assessment",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "b9543390d7df89564353e9877b92aea5a43494461eaef77ebde318b74d21f8ea"
+   }
+  },
+  {
+   "key": "term:concept:student-support-systems",
+   "facet": "concept",
+   "id": "student-support-systems",
+   "label": "Student support systems",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "3766fdb3458c8ce04fec20af2e4bdd3a03dee88d3b3e25bacf269e967a808246"
+   }
+  },
+  {
+   "key": "term:concept:systems-thinking",
+   "facet": "concept",
+   "id": "systems-thinking",
+   "label": "Systems thinking",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "c02743b4a822baeb9743ab0bab98fd2ad1ce938846a78e295e84782d61ecd3c9"
+   }
+  },
+  {
+   "key": "term:concept:ecological-systems-theory",
+   "facet": "concept",
+   "id": "ecological-systems-theory",
+   "label": "Ecological systems theory",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "28d9390a53bc7a6bd6a80d3d22763070d9e81d95c2c8351fcfbd4c166806a3b9"
+   }
+  },
+  {
+   "key": "term:concept:cryptography",
+   "facet": "concept",
+   "id": "cryptography",
+   "label": "Cryptography",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "0bb92c349ef2c85c292bd6964b4765e7ac65e19676810cef14750859ff42cfba"
+   }
+  },
+  {
+   "key": "term:concept:evidence",
+   "facet": "concept",
+   "id": "evidence",
+   "label": "Evidence",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "1cccd3456091fda7add0aed528d5a1683fcb7daa19454b3f45f5c6e21a69d93e"
+   }
+  },
+  {
+   "key": "term:concept:equity",
+   "facet": "concept",
+   "id": "equity",
+   "label": "Equity",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "ba2c24fef1624a011be3828a340c51009981267538ebcbe1d26629a7d7b9ed03"
+   }
+  },
+  {
+   "key": "term:concept:computation",
+   "facet": "concept",
+   "id": "computation",
+   "label": "Computation",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "b7a159dea06c5c2a2412b6e980a88b3a50a0a00744fda700e0c71f1d2da78475"
+   }
+  },
+  {
+   "key": "term:technology:solidity",
+   "facet": "technology",
+   "id": "solidity",
+   "label": "Solidity",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "4968b48e01201ec710f21f24a917ed19f06892b901562bbd1af50085c765744b"
+   }
+  },
+  {
+   "key": "term:technology:javascript",
+   "facet": "technology",
+   "id": "javascript",
+   "label": "JavaScript",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "782e29be02fef43a362a850712f3db4cc3f7720394d7ed4b623ab33559bf6f6f"
+   }
+  },
+  {
+   "key": "term:technology:three-js",
+   "facet": "technology",
+   "id": "three-js",
+   "label": "Three.js",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "2f66e67592555e71130ee3afa494346192c5e85fdf3b7a37cebe95e53e534d03"
+   }
+  },
+  {
+   "key": "term:technology:python",
+   "facet": "technology",
+   "id": "python",
+   "label": "Python",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "f3d9ff9f0c8615d8547c3a97881c9b031e2ec812438994047f36bd763234b03e"
+   }
+  },
+  {
+   "key": "term:technology:sql",
+   "facet": "technology",
+   "id": "sql",
+   "label": "SQL",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "5959433b9be1dbb6a433fbdd185d6b9855eedf454b249d427b2c0e95cbb2109c"
+   }
+  },
+  {
+   "key": "term:technology:6502-6510",
+   "facet": "technology",
+   "id": "6502-6510",
+   "label": "6502 / 6510",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "632e25df0179c7d972cf9e26c4017a5d8b5eab2b7aa3189bc15976eec5d55682"
+   }
+  },
+  {
+   "key": "term:technology:sha-256",
+   "facet": "technology",
+   "id": "sha-256",
+   "label": "SHA-256",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "1da103c3a9972cd8337cd1206b3c3067c3b3c6d9846a10068235e0c594c3ef05"
+   }
+  },
+  {
+   "key": "term:technology:go",
+   "facet": "technology",
+   "id": "go",
+   "label": "Go",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "1e1d3767214db7b8e00c741ba9aab8662941ea53252f6dcb515c4e5079f8dcd4"
+   }
+  },
+  {
+   "key": "term:technology:webassembly",
+   "facet": "technology",
+   "id": "webassembly",
+   "label": "WebAssembly",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "db4748a5e380e5277021a445e12e6cf89693d9ad1fd220edf7427f808483f8f6"
+   }
+  },
+  {
+   "key": "term:technology:nodejs",
+   "facet": "technology",
+   "id": "nodejs",
+   "label": "Node.js",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "0db1f89af95597183d0baef6654ef066184ae9be57bd330e297c1b568ddcf68f"
+   }
+  },
+  {
+   "key": "term:technology:typescript",
+   "facet": "technology",
+   "id": "typescript",
+   "label": "TypeScript",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "28370bc6b75ce717e4b8d284f4630674514cc12b6823f8e3b04863594130643f"
+   }
+  },
+  {
+   "key": "term:technology:nextjs",
+   "facet": "technology",
+   "id": "nextjs",
+   "label": "Next.js",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "3e92e74f213f91db8e099d785fa83106bbb4bc5718be664ef44b2f4b416e758b"
+   }
+  },
+  {
+   "key": "term:technology:react",
+   "facet": "technology",
+   "id": "react",
+   "label": "React",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "5a200a59e48663e10095da133f538dc6de0370364d3d1d0f790dff37e2bacfd3"
+   }
+  },
+  {
+   "key": "term:technology:aws-lambda",
+   "facet": "technology",
+   "id": "aws-lambda",
+   "label": "AWS Lambda",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "a9ba0ce3f13bbe3af5b2c72a872fe542d0da09405929b8d10cd5aaa6f1f8f47a"
+   }
+  },
+  {
+   "key": "term:technology:dynamodb",
+   "facet": "technology",
+   "id": "dynamodb",
+   "label": "DynamoDB",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "00b0a76112597cbc76ba5da3064c675d425efb1fff583c14e05a96223c52c2dc"
+   }
+  },
+  {
+   "key": "term:technology:aws-bedrock",
+   "facet": "technology",
+   "id": "aws-bedrock",
+   "label": "AWS Bedrock",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "19eefb28303019f59eb287b59a86a1572370a7b89550b749d4e84e80d1e0cf8f"
+   }
+  },
+  {
+   "key": "term:technology:claude",
+   "facet": "technology",
+   "id": "claude",
+   "label": "Claude",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "aeb2dfb90775b131ccf255bfe06afe6d4c400856959d4c25baba71db28f6c2f3"
+   }
+  },
+  {
+   "key": "term:technology:qualtrics",
+   "facet": "technology",
+   "id": "qualtrics",
+   "label": "Qualtrics",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "39ccc19b992a57ab7a645ce2fe8970e7788478b46fbfd84166ad39b2ef27dc3e"
+   }
+  },
+  {
+   "key": "term:technology:postgresql",
+   "facet": "technology",
+   "id": "postgresql",
+   "label": "PostgreSQL",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "185435c0ccd6a9c935c04d60e8adb9c2d4826499df7db0b0359df44bc285127b"
+   }
+  },
+  {
+   "key": "term:technology:prisma",
+   "facet": "technology",
+   "id": "prisma",
+   "label": "Prisma",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "669af39799734eae1770254963d8c1c1d0ce40f1916415fd5a530377e40ea728"
+   }
+  },
+  {
+   "key": "term:technology:algolia",
+   "facet": "technology",
+   "id": "algolia",
+   "label": "Algolia",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "c42781ca4880b38931fa5e13914109fc7edeeba4b1d65bffc85ffb14a83cf898"
+   }
+  },
+  {
+   "key": "term:platform:ethereum",
+   "facet": "platform",
+   "id": "ethereum",
+   "label": "Ethereum",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "811b1d9d120459f0914a6df6995b7a022202b6ce5e3649422c3520aba7793b3c"
+   }
+  },
+  {
+   "key": "term:platform:web",
+   "facet": "platform",
+   "id": "web",
+   "label": "Web",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "388ed54f584201f95158648ba37837c359d912399a9ce5ed6279122ad418bc09"
+   }
+  },
+  {
+   "key": "term:platform:aws",
+   "facet": "platform",
+   "id": "aws",
+   "label": "AWS",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "c35f3aa844e44ef27b7f3b6f9d3348556b5c89c5a68def3859f5b1bca163409e"
+   }
+  },
+  {
+   "key": "term:platform:vercel",
+   "facet": "platform",
+   "id": "vercel",
+   "label": "Vercel",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "c36df68c95242dac756dc79c1fa9e00ba7050c933f45ed5ffa29694c8310a43d"
+   }
+  },
+  {
+   "key": "term:methodology:open-source",
+   "facet": "methodology",
+   "id": "open-source",
+   "label": "Open source",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "c0ac61638535baaec13973dd8c3c064981a08284297d2fbaa2606c311a034460"
+   }
+  },
+  {
+   "key": "term:methodology:adversarial-testing",
+   "facet": "methodology",
+   "id": "adversarial-testing",
+   "label": "Adversarial testing",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "ec4a26151465fe9c916220a5451ac19f61ec78917653219dc4afaed7fb9b2ab1"
+   }
+  },
+  {
+   "key": "term:methodology:document-analysis",
+   "facet": "methodology",
+   "id": "document-analysis",
+   "label": "Document analysis",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "3813d6e9ef76dc79383d39b6a676ed0b243c294f7841a73c821d8735e636ade1"
+   }
+  },
+  {
+   "key": "term:methodology:ai-assisted-development",
+   "facet": "methodology",
+   "id": "ai-assisted-development",
+   "label": "AI-assisted development",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "ef8a985fa862c8aa476e43de1a2eb428581feaafa73d8338acb64ddc0cd4a26f"
+   }
+  },
+  {
+   "key": "term:methodology:cross-model-review",
+   "facet": "methodology",
+   "id": "cross-model-review",
+   "label": "Cross-model review",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "375c8a4af1c4d27cd9d0b50599bfcfdb4b04e68422c59598c9042ca12507baac"
+   }
+  },
+  {
+   "key": "term:methodology:instrument-design",
+   "facet": "methodology",
+   "id": "instrument-design",
+   "label": "Instrument design",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "e8e04b49c9e827174b94ddcc4a38cb2953405fd076381b5538462a6251f0259c"
+   }
+  },
+  {
+   "key": "term:methodology:conformance-testing",
+   "facet": "methodology",
+   "id": "conformance-testing",
+   "label": "Conformance testing",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "b698bb4e66c4ff0b56f7ac3df533f332c96e2a49657617f667e468214adaa57d"
+   }
+  },
+  {
+   "key": "term:methodology:multiple-implementations",
+   "facet": "methodology",
+   "id": "multiple-implementations",
+   "label": "Multiple implementations",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "be0ae4d499a74c2e80c03ed84e604dd7d3b1f242417e789b05d11583e004f74a"
+   }
+  },
+  {
+   "key": "term:methodology:invariant-testing",
+   "facet": "methodology",
+   "id": "invariant-testing",
+   "label": "Invariant testing",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "1a21d962dc5326f0523e18bdb9b4bd86e86347d7af23e6454b3b950586f19071"
+   }
+  },
+  {
+   "key": "term:methodology:evidence-custody",
+   "facet": "methodology",
+   "id": "evidence-custody",
+   "label": "Evidence custody",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "82998a1aa559543340481298f9e7cf81349bfea3d0a2252a37e54e1fc236b897"
+   }
+  },
+  {
+   "key": "term:lifecycle:planned",
+   "facet": "lifecycle",
+   "id": "planned",
+   "label": "Planned",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "14e76dc2456b331b16bd5dbaf49667aa537ffcaf05d7591c5bd8e28b3db49425"
+   }
+  },
+  {
+   "key": "term:lifecycle:research",
+   "facet": "lifecycle",
+   "id": "research",
+   "label": "Research",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "2f6da94d4d6d3eeea556cb0876f751749c8abbc144f70bc3ecfa461996b036f2"
+   }
+  },
+  {
+   "key": "term:lifecycle:in-development",
+   "facet": "lifecycle",
+   "id": "in-development",
+   "label": "In development",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "ec42de129aee2cf7e4bc8cb4165efd122b19010899111a73842587339769f680"
+   }
+  },
+  {
+   "key": "term:lifecycle:live",
+   "facet": "lifecycle",
+   "id": "live",
+   "label": "Live",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "227262fc1c09dbebb65adba7b7591a532d5a3e73d880b9b753f8fe45ad766618"
+   }
+  },
+  {
+   "key": "term:lifecycle:published",
+   "facet": "lifecycle",
+   "id": "published",
+   "label": "Published",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "2104309f6bd9148b5d95b39163acdb7d89523ad381b727a00870bb34d0b64ceb"
+   }
+  },
+  {
+   "key": "term:lifecycle:maintained",
+   "facet": "lifecycle",
+   "id": "maintained",
+   "label": "Maintained",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "caa724ef6a4b4fa418a125ded06be48c13d3e66bccad0f293829d941aed10488"
+   }
+  },
+  {
+   "key": "term:lifecycle:paused",
+   "facet": "lifecycle",
+   "id": "paused",
+   "label": "Paused",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "c75d330a366ad08ea6b1e9c00f0ea08718f8786312b6215e683df045a6506e6e"
+   }
+  },
+  {
+   "key": "term:lifecycle:archived",
+   "facet": "lifecycle",
+   "id": "archived",
+   "label": "Archived",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "3f95e6cedc4d97be18cdc31708c315f07ed69baa85018c9a5e928acfbb56d126"
+   }
+  },
+  {
+   "key": "term:work_kind:software",
+   "facet": "work_kind",
+   "id": "software",
+   "label": "Software",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "009c8bca7ca3dd31ebf9a30934a6af7eead582d5cfcdccfb4e138df086010028"
+   }
+  },
+  {
+   "key": "term:work_kind:artwork",
+   "facet": "work_kind",
+   "id": "artwork",
+   "label": "Artwork",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "343ab4c45c6a31c412a186f0e0e2c9c7778e87a4591b5173532eff7bf70286b7"
+   }
+  },
+  {
+   "key": "term:work_kind:research",
+   "facet": "work_kind",
+   "id": "research",
+   "label": "Research",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "2f83620d1db4c77381d725825530b53540590f3ad3925fe6b8a2b91df0cf6570"
+   }
+  },
+  {
+   "key": "term:work_kind:paper",
+   "facet": "work_kind",
+   "id": "paper",
+   "label": "Paper",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "784d6979e64ae87661fb5b5fe68587223bf9df8dd7e2e0547a5e0b2e63c26103"
+   }
+  },
+  {
+   "key": "term:work_kind:essay",
+   "facet": "work_kind",
+   "id": "essay",
+   "label": "Essay",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "48fa614eea59913c6deaab4d37550c3786ad20843d3350e757641c125a71d376"
+   }
+  },
+  {
+   "key": "term:work_kind:specification",
+   "facet": "work_kind",
+   "id": "specification",
+   "label": "Specification",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "5624b3a72d933ab7b3b5f4bb0daf8354d5914476c123a0a1556c6123f2040237"
+   }
+  },
+  {
+   "key": "term:work_kind:dataset",
+   "facet": "work_kind",
+   "id": "dataset",
+   "label": "Dataset",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "9d0113e141b7b6385611764a998e5399031cdea342c25acea7ef9ff968993ab9"
+   }
+  },
+  {
+   "key": "term:work_kind:tool",
+   "facet": "work_kind",
+   "id": "tool",
+   "label": "Tool",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "d844b772b1d4d6a57a66fd4494443b75877f4c0130b3e35fdd13df6c64e9b731"
+   }
+  },
+  {
+   "key": "term:event_kind:started",
+   "facet": "event_kind",
+   "id": "started",
+   "label": "Started",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "e37eb5a32c3fa6f6da671754527e47929252e562397032fc7e4b3f7d87bc5251"
+   }
+  },
+  {
+   "key": "term:event_kind:released",
+   "facet": "event_kind",
+   "id": "released",
+   "label": "Released",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "74368c9a473e57830b922d48ae29052a33a6b0cb8722615625f2b3f18a909a3e"
+   }
+  },
+  {
+   "key": "term:event_kind:deployed",
+   "facet": "event_kind",
+   "id": "deployed",
+   "label": "Deployed",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "c65ca90d4ba14cc4d4f37432391353336086dc3ad307192f93a2e987e406d8fb"
+   }
+  },
+  {
+   "key": "term:event_kind:published",
+   "facet": "event_kind",
+   "id": "published",
+   "label": "Published",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "133085d6abeaeab24e3dce6b7a06df706dee48c6b525f6a847f1ec7239920249"
+   }
+  },
+  {
+   "key": "term:event_kind:milestone",
+   "facet": "event_kind",
+   "id": "milestone",
+   "label": "Milestone",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "88089cb68020eb71ce222ad82193e8581150b4be82dc759979a2beb1ad6b0629"
+   }
+  },
+  {
+   "key": "term:event_kind:version",
+   "facet": "event_kind",
+   "id": "version",
+   "label": "Version",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "d04b3e8baf225ffa0e29c6466c354773196359603e1d2a00f0d89c5e53e72bb0"
+   }
+  },
+  {
+   "key": "term:event_kind:reproduced",
+   "facet": "event_kind",
+   "id": "reproduced",
+   "label": "Reproduced",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "f071fa2de91f6930d9e63df41bb4a494dbe9016cf447b57b36de6c4b0337fe00"
+   }
+  },
+  {
+   "key": "term:event_kind:planned",
+   "facet": "event_kind",
+   "id": "planned",
+   "label": "Planned",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "d04f2fa8a1576dbf16081bcd48d61cfe94d5002359e8ef9858f9a222239afdfb"
+   }
+  },
+  {
+   "key": "term:evidence_kind:contract",
+   "facet": "evidence_kind",
+   "id": "contract",
+   "label": "Contract",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "8f73405df0f9a1c13d8ee7d8295712415f3b3ec599eb9e5717bc7bfd55ed2293"
+   }
+  },
+  {
+   "key": "term:evidence_kind:repository",
+   "facet": "evidence_kind",
+   "id": "repository",
+   "label": "Repository",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "9b28e090a28bf485bc8ebe3e13b7eb2801a5afae61fb18c5556014bdde841e69"
+   }
+  },
+  {
+   "key": "term:evidence_kind:release",
+   "facet": "evidence_kind",
+   "id": "release",
+   "label": "Release",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "ea3d7f2eeeef3ebc07d6cdb53f100674d761b14bc660bf0988faddf0072a63ed"
+   }
+  },
+  {
+   "key": "term:evidence_kind:paper",
+   "facet": "evidence_kind",
+   "id": "paper",
+   "label": "Paper",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "39a065c8414dba32b27a9fd0273f8e587f014b8ae9be9afac0ab0901f68c5f56"
+   }
+  },
+  {
+   "key": "term:evidence_kind:page",
+   "facet": "evidence_kind",
+   "id": "page",
+   "label": "Page",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "f074fd56b6b4b54a71c48bb131999870554dd156f9aa0f45bf33bcfd4b08d34e"
+   }
+  },
+  {
+   "key": "term:evidence_kind:dataset",
+   "facet": "evidence_kind",
+   "id": "dataset",
+   "label": "Dataset",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "b69d10adf03de34b7d3a7fc687b5b68c6e8407ad6cdf0e26829b8387b1a68a84"
+   }
+  },
+  {
+   "key": "term:evidence_kind:work",
+   "facet": "evidence_kind",
+   "id": "work",
+   "label": "Work",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "3ed5d0d23048dac4d53245ce0ae0a01a921e14e66bde4e2ff195f7f85fa9e55b"
+   }
+  },
+  {
+   "key": "term:relation:references",
+   "facet": "relation",
+   "id": "references",
+   "label": "References",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "2c4ccb965835a0382ff5242355eb35880d4ac529da405d2c0afd1a7277536504"
+   }
+  },
+  {
+   "key": "term:relation:extends",
+   "facet": "relation",
+   "id": "extends",
+   "label": "Extends",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "f71203d105966d86e971c2f3245bfb09d7e37ea53fe01f922a6b2c36e18e567e"
+   }
+  },
+  {
+   "key": "term:relation:implements",
+   "facet": "relation",
+   "id": "implements",
+   "label": "Implements",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "5a107fa0cd10fbae7d1a3dee0f5e6e70ed3b6e49a3fe096d0bd5cf18c4c8a5be"
+   }
+  },
+  {
+   "key": "term:relation:documents",
+   "facet": "relation",
+   "id": "documents",
+   "label": "Documents",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "7ab2dfc98d48d124656840aeb2dfe362510b7cede61f1ab15731621326b39d76"
+   }
+  },
+  {
+   "key": "term:relation:reproduces",
+   "facet": "relation",
+   "id": "reproduces",
+   "label": "Reproduces",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "b42c21b38dffed0d1e55371213817c7ab4ef2d5de1f3022af3dc8fa4765519dd"
+   }
+  },
+  {
+   "key": "term:check_method:executed",
+   "facet": "check_method",
+   "id": "executed",
+   "label": "Ran independently",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "f3dd699a9c58929e032c59931136f525e646409dd02fe1df270028aac20a8d80"
+   }
+  },
+  {
+   "key": "term:check_method:inspected",
+   "facet": "check_method",
+   "id": "inspected",
+   "label": "Source inspected",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "5e01277675eb982d4df6fe615a9f6dae0a13597177e698979f591d489c7bdc25"
+   }
+  },
+  {
+   "key": "term:check_method:reproduced",
+   "facet": "check_method",
+   "id": "reproduced",
+   "label": "Reproduced independently",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "df3f19e59027800f42f8905ad402db9a09663e1934e63b256d0a9811fb2f2b0f"
+   }
+  },
+  {
+   "key": "term:check_method:recorded",
+   "facet": "check_method",
+   "id": "recorded",
+   "label": "Dated record",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "78d246d71064512db5627620fc9564a6ef8d27b1035883c55b6eef232605b126"
+   }
+  },
+  {
+   "key": "term:check_method:documented",
+   "facet": "check_method",
+   "id": "documented",
+   "label": "Documented",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "bb2f522777230b7d41c6fef22295604e4faba5fea0edeb41f55cb219047fd238"
+   }
+  },
+  {
+   "key": "term:check_method:reported",
+   "facet": "check_method",
+   "id": "reported",
+   "label": "Reported by others",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "1f9a057d1e33c755152ee6f9ea3e10d54acc0f7369fc1e26924ca8be34d04dbc"
+   }
+  }
+ ],
+ "collections": [
+  {
+   "key": "collection:discriminology",
+   "id": "discriminology",
+   "name": "Discriminology",
+   "line": "Developing instruments to examine how institutions shape human environments, rooted in the pursuit of racial equity in education.",
+   "since": 2017,
+   "classes": {
+    "domain": [
+     "civic-systems"
+    ],
+    "concept": [
+     "measurement",
+     "equity"
+    ]
+   },
+   "featured": [
+    "civic-systems",
+    "measurement",
+    "equity"
+   ],
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "22bdf3b108dabbce1ef724e6268935546dd626fca16f553814fad41de51fd006"
+   }
+  },
+  {
+   "key": "collection:aeiiea",
+   "id": "aeiiea",
+   "name": "AEIIEA",
+   "line": "Studying intelligence and developing infrastructure for preserving evidence and making records of inquiry independently verifiable.",
+   "since": 2025,
+   "classes": {
+    "domain": [
+     "intelligence"
+    ],
+    "concept": [
+     "evidence",
+     "verification"
+    ]
+   },
+   "featured": [
+    "intelligence",
+    "evidence",
+    "verification"
+   ],
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "b43b4a5660de75aa0e08dbb64ec652a38eb6f5ec361182b2643301e9e346a511"
+   }
+  },
+  {
+   "key": "collection:cypherdao",
+   "id": "cypherdao",
+   "name": "CypherDAO",
+   "line": "Exploring computation as an artistic medium, with roots in supporting and preserving the work of Black and Brown creators.",
+   "since": 2020,
+   "classes": {
+    "domain": [
+     "art",
+     "culture"
+    ],
+    "concept": [
+     "computation"
+    ]
+   },
+   "featured": [
+    "art",
+    "computation",
+    "culture"
+   ],
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "da8f1f47ee49ba165f098a6a2d0617153bc991f4e65198c007a060b425bb9b1c"
+   }
+  }
+ ],
+ "works": [
+  {
+   "key": "work:discriminology-plus",
+   "id": "discriminology-plus",
+   "kind": "software",
+   "lang": "en",
+   "collections": [
+    "discriminology"
+   ],
+   "title": "Discriminology Plus",
+   "classes": {
+    "domain": [
+     "education",
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "measurement",
+     "education-data"
+    ],
+    "technology": [
+     "javascript",
+     "nextjs",
+     "react",
+     "nodejs",
+     "aws-lambda",
+     "dynamodb",
+     "aws-bedrock",
+     "claude",
+     "qualtrics"
+    ],
+    "platform": [
+     "aws",
+     "vercel",
+     "web"
+    ],
+    "methodology": [
+     "instrument-design"
+    ]
+   },
+   "featured": [
+    "measurement",
+    "education-data",
+    "instrument-design"
+   ],
+   "links": [
+    {
+     "label": "See",
+     "url": "https://www.discriminology.com/",
+     "text": "Discriminology, the organisation"
+    },
+    {
+     "label": "Read",
+     "url": "https://www.discriminology.com/architecture",
+     "text": "how the platform is built (background)"
+    },
+    {
+     "label": "Read",
+     "url": "https://marzee.co/case-studies/di-plus-ai-survey-insights",
+     "text": "Marzee's case study of the platform"
+    },
+    {
+     "label": "See",
+     "url": "https://wegomajor.com/",
+     "text": "Major, design and software engineering, wegomajor.com"
+    },
+    {
+     "label": "See",
+     "url": "https://marzee.co/",
+     "text": "Marzee, design and software engineering, marzee.co"
+    }
+   ],
+   "summary": "Structured survey measurement, analytics and AI-assisted interpretation.",
+   "description": "Discriminology Plus is designed for schools and community leaders. It separates survey administration from measurement and interpretation: structured survey data is used for analytical measures, visualization and AI-assisted insights. By DeMar Pitman's account, it is in operation and accessible to partners, and it is being refactored from the Culturally Affirming Climate Survey toward multiple instruments.",
+   "lifecycle": "maintained",
+   "credits": "Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. By his account, it was developed in close partnership with Village of Wisdom and its Culturally Affirming Climate Survey.",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "f3ff0cf4eccbcf4856dcb9662f14bd04b32c3a1c15859aee94360e5a210b957d"
+   }
+  },
+  {
+   "key": "work:school-report-cards",
+   "id": "school-report-cards",
+   "kind": "software",
+   "lang": "en",
+   "collections": [
+    "discriminology"
+   ],
+   "title": "School Report Cards",
+   "classes": {
+    "domain": [
+     "education",
+     "data-and-information"
+    ],
+    "concept": [
+     "disparity-measures",
+     "school-discipline",
+     "education-data",
+     "measurement",
+     "data-pipelines"
+    ],
+    "technology": [
+     "typescript",
+     "nextjs",
+     "react",
+     "sql",
+     "postgresql",
+     "prisma",
+     "algolia"
+    ],
+    "platform": [
+     "aws",
+     "vercel",
+     "web"
+    ]
+   },
+   "featured": [
+    "disparity-measures",
+    "school-discipline",
+    "education-data"
+   ],
+   "links": [
+    {
+     "label": "Open",
+     "url": "https://k12.discriminology.com/",
+     "text": "School Report Cards, k12.discriminology.com"
+    },
+    {
+     "label": "See",
+     "url": "https://www.discriminology.com/",
+     "text": "Discriminology, the organisation"
+    },
+    {
+     "label": "Read",
+     "url": "https://www.mic.com/impact/discriminology-founder-demar-pitman-wants-to-educate-parents-about-school-discrimination-18732239",
+     "text": "the 2019 Mic profile"
+    },
+    {
+     "label": "See",
+     "url": "https://wegomajor.com/",
+     "text": "Major, design and software engineering, wegomajor.com"
+    },
+    {
+     "label": "See",
+     "url": "https://marzee.co/",
+     "text": "Marzee, design and software engineering, marzee.co"
+    }
+   ],
+   "summary": "School-level reporting on educational opportunity, discipline and disparities.",
+   "description": "Discriminology describes School Report Cards as a national public measurement platform that translates publicly available education data into consistent, comparable indicators across schools and communities. By DeMar Pitman's account, it is one continuing work, built in several generations since Discriminology's beta site, which a 2019 profile in Mic described as letting people look up schools and districts and see rates of disciplinary action by race and gender.",
+   "lifecycle": "live",
+   "credits": "Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. By his account, School Report Cards and related Discriminology work have involved community-based organizations, the Schott Foundation and organizations in its Opportunity to Learn network.",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "175003c3098691cf9cecf746c67677d5def6633f2b01b407bdb2dfbb86ead4f7"
+   }
+  },
+  {
+   "key": "work:educational-equity-data-commons",
+   "id": "educational-equity-data-commons",
+   "kind": "software",
+   "lang": "en",
+   "collections": [
+    "discriminology"
+   ],
+   "title": "Educational Equity Data Commons",
+   "classes": {
+    "domain": [
+     "education",
+     "data-and-information"
+    ],
+    "concept": [
+     "education-data",
+     "disparity-measures",
+     "data-pipelines"
+    ],
+    "technology": [
+     "python",
+     "sql"
+    ],
+    "methodology": [
+     "open-source"
+    ]
+   },
+   "featured": [
+    "disparity-measures",
+    "python",
+    "open-source"
+   ],
+   "links": [
+    {
+     "label": "See",
+     "url": "https://github.com/Discriminology/Educational-Equity-Data-Commons",
+     "text": "the public repository"
+    }
+   ],
+   "summary": "Open-source data processing for district-level education disparity measures.",
+   "description": "A data pipeline for the U.S. Department of Education's Civil Rights Data Collection, covering the school years 2011–12, 2013–14, 2015–16 and 2017–18. It cleans and standardizes the files across years, aggregates schools into districts, and computes rates, risk ratios between student groups and a dissimilarity score for each district, with flags for statistical significance. The code is public under the GNU Affero General Public License, version 3; its history runs from July 2020 to July 2022.",
+   "lifecycle": "published",
+   "credits": "Most of the pipeline was written by Asna Ansari, by the repository's public history. It follows ProPublica's Miseducation methodology for small counts, and uses data from the U.S. Department of Education's Office for Civil Rights and school locations from the National Center for Education Statistics.",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "92e5515b193bdb59b7f8134cd7359e1fb3c24d3918edba8463fe5f75989249dd"
+   }
+  },
+  {
+   "key": "work:racial-equity-matrix",
+   "id": "racial-equity-matrix",
+   "kind": "tool",
+   "lang": "en",
+   "collections": [
+    "discriminology"
+   ],
+   "title": "Racial Equity Matrix",
+   "classes": {
+    "domain": [
+     "education",
+     "civic-systems"
+    ],
+    "concept": [
+     "racial-equity",
+     "measurement",
+     "assessment"
+    ],
+    "methodology": [
+     "instrument-design"
+    ]
+   },
+   "featured": [
+    "racial-equity",
+    "measurement",
+    "education"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://cdn.ofn.org/uploads/2022/02/24093012/REM-Informational-v0.2.2.1.pdf",
+     "text": "the Racial Equity Matrix overview, hosted by Opportunity Finance Network"
+    },
+    {
+     "label": "Read",
+     "url": "https://www.reinvestment.com/insights/centering-equity-in-education/",
+     "text": "Reinvestment Fund's account, Centering Equity in Education"
+    },
+    {
+     "label": "Read",
+     "url": "https://www.liifund.org/research/inspiration-from-the-field-education-impact-tool-and-its-effects-on-our-lending/",
+     "text": "the Low Income Investment Fund's account of piloting it"
+    },
+    {
+     "label": "Read",
+     "url": "https://nextcity.org/urbanist-news/is-there-a-formula-to-creating-an-anti-racist-school",
+     "text": "Next City's coverage"
+    }
+   ],
+   "summary": "A research-informed framework assessing institutional commitments to educational equity.",
+   "description": "The Racial Equity Matrix is a framework developed in 2018 by Discriminology, Village of Wisdom and we are, with eight community development financial institutions (CDFIs). It is organized around ten equity focus areas and four lenses on an institution's commitments, with structured assessment and conversation materials meant to inform discussions about investing in schools. Its published overview names Resources among the four lenses; its screening tool names Incentives in that place. Participating lenders have since described piloting it with school borrowers and adapting elements of it. These accounts show collaboration, piloting and adaptation; they do not show validated measurement or effects on students.",
+   "lifecycle": "published",
+   "credits": "Developed by Discriminology, Village of Wisdom and we are, with eight CDFIs, among them Reinvestment Fund and the Low Income Investment Fund. DeMar Pitman's contributions, by his account, included research, conceptual development, indicator and instrument design, technical prototyping, implementation, and demonstrations during workshops.",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "befcee74ee7649b9ffd187689a7066e4cf822b421bac792224acce63aa9db229"
+   }
+  },
+  {
+   "key": "work:humanizing-student-success-systems",
+   "id": "humanizing-student-success-systems",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [
+    "discriminology"
+   ],
+   "title": "Humanizing Student Success Systems",
+   "classes": {
+    "domain": [
+     "education",
+     "culture"
+    ],
+    "concept": [
+     "student-support-systems",
+     "systems-thinking",
+     "ecological-systems-theory",
+     "education-data"
+    ]
+   },
+   "featured": [
+    "student-support-systems",
+    "systems-thinking",
+    "education-data"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://www.linkedin.com/pulse/humanizing-student-success-systems-key-takeaways-from-demar-pitman-jyouf",
+     "text": "on LinkedIn"
+    },
+    {
+     "label": "Read",
+     "url": "https://demarpitman.substack.com/p/humanizing-student-success-systems",
+     "text": "on Substack"
+    }
+   ],
+   "summary": "Student support systems viewed through context, equity and ecological systems thinking.",
+   "description": "Subtitled \"Key Takeaways from the GRAD Partnership Convening\", the essay reflects on Multi-Tiered System of Supports and Student Success Systems: humanizing data, collaboration across teams, equity and cultural competency, community engagement, and an ecological systems perspective.",
+   "lifecycle": "published",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "3f0b0fbc87cce423affe9186a82f9c7e521c98c9d6d4720900d4dc7db436c509"
+   }
+  },
+  {
+   "key": "work:education-decision-context",
+   "id": "education-decision-context",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [
+    "discriminology",
+    "aeiiea"
+   ],
+   "title": "A System of Record for Education Decision Context",
+   "classes": {
+    "domain": [
+     "education",
+     "civic-systems"
+    ],
+    "concept": [
+     "decision-context",
+     "education-governance"
+    ]
+   },
+   "featured": [
+    "decision-context",
+    "education-governance",
+    "education"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://www.linkedin.com/pulse/system-record-education-decision-context-d%CE%BEmar--t1ece",
+     "text": "on LinkedIn"
+    }
+   ],
+   "summary": "Preserving the reasoning and conditions behind institutional decisions.",
+   "description": "The essay proposes that education communities keep a durable, cumulative record of how institutional decisions are made, including the conditions, discretion and participation behind them, as civic infrastructure rather than a technical tool.",
+   "lifecycle": "published",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "75621c3d9cc2c7949110efd526826453eaaa8cc9794e7e7695209ac055c082f0"
+   }
+  },
+  {
+   "key": "work:record-contract",
+   "id": "record-contract",
+   "kind": "tool",
+   "lang": "en",
+   "collections": [
+    "aeiiea"
+   ],
+   "title": "Record contract and checker",
+   "classes": {
+    "domain": [
+     "artificial-intelligence",
+     "data-and-information"
+    ],
+    "concept": [
+     "open-spec",
+     "offline-checker",
+     "verification",
+     "sealed-records",
+     "trusted-timestamps",
+     "evidence-infrastructure"
+    ],
+    "technology": [
+     "javascript",
+     "nodejs",
+     "go",
+     "webassembly",
+     "sha-256"
+    ],
+    "platform": [
+     "web"
+    ],
+    "methodology": [
+     "conformance-testing",
+     "open-source",
+     "multiple-implementations",
+     "cross-model-review",
+     "ai-assisted-development"
+    ]
+   },
+   "featured": [
+    "open-spec",
+    "offline-checker",
+    "conformance-testing"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://github.com/AEIIEA/record-contract",
+     "text": "the contract, checker and conformance cases, github.com/AEIIEA/record-contract"
+    },
+    {
+     "label": "Check",
+     "url": "https://explorer.aeiiea.io/verify",
+     "text": "explorer.aeiiea.io/verify"
+    },
+    {
+     "label": "See",
+     "url": "https://explorer.aeiiea.io/verify/releases.json",
+     "text": "the checker's releases"
+    }
+   ],
+   "summary": "A local checker for evidence bundles and their cryptographic commitments.",
+   "description": "aeiiea-verify is a checker that opens a record's evidence bundle in the visitor's own browser, compares the bundle's bytes with the fingerprints it carries and with the applicable schema and instrument checks, and reports which checks pass and which could not be completed. In sampled browser tests it made no upload after loading. Since 9 December 2026, the written contract, the checker's source, a package of 231 conformance test cases and the release manifest are public in AEIIEA's record-contract repository; the producer implementations and the complete research archive are not part of that release. Five further checkers, all written by AI models from the published package, agree with it on all 231 cases. Each case carries the answer a correct checker must give, and none of those five checkers is in the repository. Since 14 October 2026, an outside timestamp authority has timestamped lists of the archive's index files; such a timestamp shows that a list existed by that time.",
+   "lifecycle": "live",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "d4c99eb720f954af75d4c92fad092c0d6f3bbf1c97e3b5543af3481166c9afc8"
+   }
+  },
+  {
+   "key": "work:symposium",
+   "id": "symposium",
+   "kind": "software",
+   "lang": "en",
+   "collections": [
+    "aeiiea"
+   ],
+   "title": "Symposium and the Explorer",
+   "classes": {
+    "domain": [
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "ai-evaluation",
+     "multi-model-systems",
+     "sealed-records"
+    ],
+    "technology": [
+     "javascript",
+     "three-js"
+    ],
+    "platform": [
+     "web"
+    ],
+    "methodology": [
+     "ai-assisted-development",
+     "cross-model-review"
+    ]
+   },
+   "featured": [
+    "ai-evaluation",
+    "multi-model-systems",
+    "sealed-records"
+   ],
+   "links": [
+    {
+     "label": "Check",
+     "url": "https://explorer.aeiiea.io/",
+     "text": "the Explorer, explorer.aeiiea.io"
+    },
+    {
+     "label": "Read",
+     "url": "https://explorer.aeiiea.io/trust",
+     "text": "what the records do and do not establish"
+    }
+   ],
+   "summary": "Structured multi-model evaluation and verifiable research records.",
+   "description": "Symposium is AEIIEA's private structured multi-model evaluation harness, designed to examine model responses and judgment through defined interaction protocols. Its structured multi-model evaluation sessions produce evaluation records; auditing and narration are available in sessions, not present in every record. The Explorer is the public, read-only site where anyone can read those evaluation records and check each against its recorded commitment. Such a check shows consistency with that commitment; it does not show that what a record says is true, or who published it.",
+   "lifecycle": "live",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "1281de2ce6e0d019290c7e7484c34b39b1cdc0446a02814473419ce64cd5419f"
+   }
+  },
+  {
+   "key": "work:atlas-agora",
+   "id": "atlas-agora",
+   "kind": "research",
+   "lang": "en",
+   "collections": [
+    "aeiiea"
+   ],
+   "title": "Atlas and Agora",
+   "classes": {
+    "domain": [
+     "education",
+     "civic-systems",
+     "data-and-information",
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "education-governance",
+     "decision-context",
+     "provenance",
+     "education-data",
+     "evidence-infrastructure",
+     "digital-preservation",
+     "computational-preservation"
+    ],
+    "methodology": [
+     "document-analysis",
+     "cross-model-review",
+     "ai-assisted-development",
+     "evidence-custody"
+    ]
+   },
+   "featured": [
+    "education-governance",
+    "decision-context",
+    "provenance"
+   ],
+   "links": [],
+   "summary": "Research into the public record of how education decisions are made.",
+   "description": "Atlas and Agora investigate how the public records of education governance can be collected, preserved and organized to make institutional decision-making more accessible. Agora develops methods and instruments for capturing documentary evidence, while Atlas organizes that evidence around places, institutions, authority and historical change. Research datasets and collection tools exist, with separate AI-assisted assessments of sampled records and methods. The proposed integration with AEIIEA's shared record infrastructure remains under development.",
+   "lifecycle": "research",
+   "credits": "Led by DeMar Pitman, with AI research agents under his direction and outside AI review. That review is not human peer review.",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "a8dde66983da3bb8b85fb795497f7078428763826e3dfd0a96f86c31df389d45"
+   }
+  },
+  {
+   "key": "work:epistemic-engine",
+   "id": "epistemic-engine",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [
+    "aeiiea"
+   ],
+   "title": "Epistemic Engine",
+   "classes": {
+    "domain": [
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "multi-model-systems",
+     "ai-evaluation"
+    ]
+   },
+   "featured": [
+    "multi-model-systems",
+    "ai-evaluation",
+    "artificial-intelligence"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://aeiiea.org/blog/epistemic-engine",
+     "text": "aeiiea.org"
+    }
+   ],
+   "summary": "An essay on separating roles within a structured multi-model system.",
+   "description": "The essay describes a structured multi-model system in which separate models argue, audit the exchange and narrate it, with no model able to see the whole. It argues that separating generation, evaluation, interpretation and governance keeps a multi-model conversation from converging too quickly on fluent but ungrounded claims.",
+   "lifecycle": "published",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "15aa09a28d7825ab2e3ffac6dcfb91af360c52b4e9165a3176199a09126aeb99"
+   }
+  },
+  {
+   "key": "work:structural-invariants",
+   "id": "structural-invariants",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [
+    "aeiiea"
+   ],
+   "title": "Structural Invariants",
+   "classes": {
+    "domain": [
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "multi-model-systems"
+    ],
+    "methodology": [
+     "invariant-testing",
+     "adversarial-testing"
+    ]
+   },
+   "featured": [
+    "invariant-testing",
+    "adversarial-testing",
+    "multi-model-systems"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://aeiiea.org/blog/structural-invariants",
+     "text": "aeiiea.org"
+    }
+   ],
+   "summary": "An essay on testing multi-model systems by what must always hold.",
+   "description": "Describes testing the core of a multi-model dialogue system by its invariants: events in strict order, turn counts that match the transcript, costs that reconcile, and limits that stay bounded. It also describes stopping the system at awkward moments to confirm that nothing is left in an inconsistent state.",
+   "lifecycle": "published",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "299ea7f2a11cb72f6ee5ad8a3dc7a0514679af99edb1d7682ec16691a52577f3"
+   }
+  },
+  {
+   "key": "work:chaos-engineering",
+   "id": "chaos-engineering",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [
+    "aeiiea"
+   ],
+   "title": "Chaos Engineering",
+   "classes": {
+    "domain": [
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "agentic-systems",
+     "ai-evaluation"
+    ]
+   },
+   "featured": [
+    "agentic-systems",
+    "ai-evaluation",
+    "artificial-intelligence"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://aeiiea.org/blog/blog-post-title-three-y3peb-4lwnz-6wacb",
+     "text": "aeiiea.org"
+    }
+   ],
+   "summary": "An essay on stress-testing judgment in autonomous AI systems.",
+   "description": "Argues that systems which perceive, decide and act face attacks on interpretation rather than on code, such as prompt injection and poisoned context. It proposes applying that pressure deliberately, before the world does, and measuring a system by how wisely it declines to act.",
+   "lifecycle": "published",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "5aabfa58ef7c5d1c9954b4e5c63a933f378148c03c7031529a217bd90a86930d"
+   }
+  },
+  {
+   "key": "work:the-chamber",
+   "id": "the-chamber",
+   "kind": "artwork",
+   "lang": "en",
+   "collections": [
+    "cypherdao"
+   ],
+   "title": "The Chamber",
+   "classes": {
+    "domain": [
+     "art",
+     "computing"
+    ],
+    "concept": [
+     "commodore-64",
+     "emulation",
+     "generative-art",
+     "on-chain-art"
+    ],
+    "technology": [
+     "solidity",
+     "6502-6510",
+     "python"
+    ],
+    "platform": [
+     "ethereum",
+     "web"
+    ]
+   },
+   "featured": [
+    "commodore-64",
+    "emulation",
+    "ethereum"
+   ],
+   "links": [
+    {
+     "label": "See",
+     "url": "https://chamber64.com/",
+     "text": "chamber64.com"
+    },
+    {
+     "label": "Play",
+     "url": "https://chamber64.com/machine/",
+     "text": "the Machine, its interactive environment"
+    },
+    {
+     "label": "Read",
+     "url": "https://chamber64.com/black-paper-00/",
+     "text": "Black Paper 00"
+    },
+    {
+     "label": "See",
+     "url": "https://github.com/DeMEdPit/the-chamber",
+     "text": "the source repository"
+    },
+    {
+     "label": "Check",
+     "url": "https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/machine/verify.py",
+     "text": "verification code"
+    },
+    {
+     "label": "See",
+     "url": "https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/machine/catalogue.json",
+     "text": "machine catalogue"
+    },
+    {
+     "label": "Check",
+     "url": "https://etherscan.io/address/0x75FD5A9c4440c38561A0099B216F825b7C6db924",
+     "text": "the contract on Etherscan"
+    },
+    {
+     "label": "Check",
+     "url": "https://onchainchecker.xyz/collection/ethereum/0x75fd5a9c4440c38561a0099b216f825b7c6db924/20",
+     "text": "token 20 on Onchain Checker"
+    }
+   ],
+   "summary": "A Commodore 64 artwork with block-derived room variation.",
+   "description": "The Chamber is a collection of 64 tokens sharing one Commodore 64 program, with fixed token traits and room parameters derived from Ethereum block data. The tokens were minted after the contract was deployed, and the collection was then locked, closing the minting role. Token pages assemble the preserved emulator and program from chain state; two sampled pages were run offline.",
+   "lifecycle": "published",
+   "credits": "The Tony demo is by Maciej Małecki, Rafał Dudek and Sami Juntunen. nopsta stored the emulator on Ethereum in 2022; The Chamber was created independently afterwards.",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "ccd349e0c0c40722fe7bf10d568cf9d2b84a55ecbb00cefd81c98adf1c2740c5"
+   }
+  },
+  {
+   "key": "work:perception-chamber",
+   "id": "perception-chamber",
+   "kind": "artwork",
+   "lang": "en",
+   "collections": [
+    "cypherdao"
+   ],
+   "title": "Perception Chamber Canary",
+   "classes": {
+    "domain": [
+     "art",
+     "artificial-intelligence",
+     "computing"
+    ],
+    "concept": [
+     "perceptron",
+     "machine-learning",
+     "deterministic-replay",
+     "commodore-64",
+     "emulation",
+     "on-chain-art"
+    ],
+    "technology": [
+     "solidity",
+     "6502-6510",
+     "python"
+    ],
+    "platform": [
+     "ethereum",
+     "web"
+    ]
+   },
+   "featured": [
+    "perceptron",
+    "deterministic-replay",
+    "ethereum"
+   ],
+   "links": [
+    {
+     "label": "Play",
+     "url": "https://chamber64.com/machine/",
+     "text": "the Machine, a shared interactive environment"
+    },
+    {
+     "label": "Read",
+     "url": "https://chamber64.com/black-paper-01/",
+     "text": "Black Paper 01"
+    },
+    {
+     "label": "See",
+     "url": "https://listofaimodelsthatarefullyonchain.com/",
+     "text": "an external registry of on-chain AI models"
+    },
+    {
+     "label": "Check",
+     "url": "https://github.com/incarterseyes/listofaimodelsthatarefullyonchain/blob/bd0af8d3d7d3ef35e4d7e31a7a293673cac42107/models/perception-chamber-canary.json",
+     "text": "the accepted registry entry"
+    },
+    {
+     "label": "Check",
+     "url": "https://etherscan.io/address/0x6f54E1aAE0E9A679A52e5E733645cB11e0cE6127",
+     "text": "the contract on Etherscan"
+    },
+    {
+     "label": "Check",
+     "url": "https://onchainchecker.xyz/collection/ethereum/0x6f54e1aae0e9a679a52e5e733645cb11e0ce6127/1",
+     "text": "token 1 on Onchain Checker"
+    }
+   ],
+   "summary": "A small learner whose saved revisions are replay-checked on Ethereum.",
+   "description": "Perception Chamber Canary is a single-token artwork in which a Commodore 64 program uses a perceptron with 80 inputs, 10 actions and 800 signed weights. The program runs in an emulator in the browser; an Ethereum contract replays submitted lessons and checks the derived state before accepting a new revision. When its lineage was read on 4 December 2026, it held 94 lessons across three saved revisions. That record does not show who produced the lessons, or that the Commodore 64 program computes exactly as the contract does.",
+   "lifecycle": "published",
+   "credits": "nopsta stored the emulator on Ethereum in 2022; The Chamber was created independently afterwards.",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "3ceb4b3e8f2081172a407e47f8d0be07a5ed14075ed0e408c6a6d94369f5a4ac"
+   }
+  },
+  {
+   "key": "work:openroms-pressing-1",
+   "id": "openroms-pressing-1",
+   "kind": "software",
+   "lang": "en",
+   "collections": [
+    "cypherdao"
+   ],
+   "title": "OpenROMs — Pressing 1",
+   "classes": {
+    "domain": [
+     "computing"
+    ],
+    "concept": [
+     "open-firmware",
+     "computational-preservation",
+     "verification",
+     "commodore-64"
+    ],
+    "technology": [
+     "solidity",
+     "6502-6510"
+    ],
+    "platform": [
+     "ethereum"
+    ]
+   },
+   "featured": [
+    "open-firmware",
+    "computational-preservation",
+    "ethereum"
+   ],
+   "links": [
+    {
+     "label": "See",
+     "url": "https://github.com/DeMEdPit/openroms-ethereum-pressing-1",
+     "text": "the public repository"
+    },
+    {
+     "label": "Check",
+     "url": "https://etherscan.io/address/0xE0a71d57FB514C8f5793e26937559935350b3406",
+     "text": "the contract on Etherscan"
+    },
+    {
+     "label": "See",
+     "url": "https://x.com/CypherDAO",
+     "text": "CypherDAO on X"
+    }
+   ],
+   "summary": "C64 firmware built from the OpenROMs project, as a locked release on Ethereum.",
+   "description": "A locked release on Ethereum of three ROM images for a Commodore 64 compatible machine: KERNAL, BASIC and the character generator, built from the OpenROMs project at a named git commit, as the release's own on-chain readme says. The release holds seven parts, among them the ROMs, the build closure, the licences and its evidence; its own integrity checks pass, and its compiled program has no function that can change it. It is a separate release from the emulator The Chamber's pages run.",
+   "lifecycle": "published",
+   "credits": "The firmware is the OpenROMs project's work; this release stores a build of it, at the upstream commit its on-chain readme names (ad178dbe4d48cd6a317737a8e0e7e662f7e33d32). The release itself was made by CypherDAO.",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "3e5d9eea4b9e2742ae37e4e12b920ffe1a46e2766965320c7c8449aec63138ed"
+   }
+  },
+  {
+   "key": "work:black-paper-00-genesis",
+   "id": "black-paper-00-genesis",
+   "kind": "paper",
+   "lang": "en",
+   "collections": [
+    "cypherdao"
+   ],
+   "title": "Black Paper 00: Genesis",
+   "classes": {
+    "domain": [
+     "art",
+     "computing"
+    ],
+    "concept": [
+     "commodore-64",
+     "emulation",
+     "generative-art"
+    ],
+    "platform": [
+     "ethereum"
+    ]
+   },
+   "featured": [
+    "commodore-64",
+    "generative-art",
+    "ethereum"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://chamber64.com/black-paper-00/",
+     "text": "the web edition"
+    },
+    {
+     "label": "Read",
+     "url": "https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/black-paper-00/paper.md",
+     "text": "the paper's source, at a fixed revision"
+    }
+   ],
+   "summary": "A technical paper on The Chamber's program, room generation and authored behavior.",
+   "description": "The paper describes the original Chamber's token traits, block-derived program parameters and authored character behavior. It discusses the shift from sound-chip-derived randomness to a seeded mechanism and distinguishes emulator testing from untested physical hardware. The deployed collection was minted after contract creation and then locked; the linked paper's constructor-minting statement is inaccurate.",
+   "lifecycle": "published",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "363a51b789d6cf81f36976f4a8d4018e6116238f3754938f00e2ac58d30c1644"
+   }
+  },
+  {
+   "key": "work:black-paper-01-perception",
+   "id": "black-paper-01-perception",
+   "kind": "paper",
+   "lang": "en",
+   "collections": [
+    "cypherdao"
+   ],
+   "title": "Black Paper 01: Perception",
+   "classes": {
+    "domain": [
+     "art",
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "perceptron",
+     "machine-learning",
+     "deterministic-replay",
+     "provenance",
+     "commodore-64"
+    ],
+    "platform": [
+     "ethereum"
+    ]
+   },
+   "featured": [
+    "perceptron",
+    "deterministic-replay",
+    "provenance"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://chamber64.com/black-paper-01/",
+     "text": "the web edition"
+    },
+    {
+     "label": "Read",
+     "url": "https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/black-paper-01/paper.md",
+     "text": "the paper's source, at a fixed revision"
+    }
+   ],
+   "summary": "A technical paper on portable learned state and replay-checked learning.",
+   "description": "The paper describes an 80-input, 10-output perceptron and its serialized state. It discusses the proposed integrity boundary between the Commodore 64 runtime, reference implementation and Ethereum, as well as prior art and limits of the claims.",
+   "lifecycle": "published",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "e57a14011c4454fd8a3ae1d05a9a36afa4926ca427e907e44f54e1e9171a3636"
+   }
+  },
+  {
+   "key": "work:taxonomy",
+   "id": "taxonomy",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [
+    "cypherdao"
+   ],
+   "title": "Toward a Shared Language for On-Chain Art",
+   "classes": {
+    "domain": [
+     "art",
+     "culture"
+    ],
+    "concept": [
+     "on-chain-art",
+     "taxonomy",
+     "cryptography"
+    ],
+    "platform": [
+     "ethereum"
+    ]
+   },
+   "featured": [
+    "on-chain-art",
+    "taxonomy",
+    "ethereum"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://x.com/CypherDAO/status/2086637952482865318",
+     "text": "the article on X"
+    },
+    {
+     "label": "See",
+     "url": "https://x.com/CypherDAO",
+     "text": "CypherDAO on X"
+    }
+   ],
+   "summary": "A non-hierarchical taxonomy of how art relates to Ethereum.",
+   "description": "A working draft, version 0.1, proposing six descriptive, non-hierarchical axes for how a work of art relates to Ethereum, and class labels for common regions of that space. Written by DeMar Pitman and published through CypherDAO, it benefited from community critique, feedback and suggestions.",
+   "lifecycle": "published",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "d4e283552309e11e34298c16d19c3cbf94d853e776d943c6a4569d1bef17e12e"
+   }
+  },
+  {
+   "key": "work:ethereum-cultural-escape-valve",
+   "id": "ethereum-cultural-escape-valve",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [
+    "cypherdao"
+   ],
+   "title": "Ethereum and the Cultural Escape Valve",
+   "classes": {
+    "domain": [
+     "culture",
+     "art"
+    ],
+    "platform": [
+     "ethereum"
+    ]
+   },
+   "featured": [
+    "culture",
+    "art",
+    "ethereum"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://x.com/CypherDAO/status/1994829591861760471",
+     "text": "the article on X"
+    }
+   ],
+   "summary": "Why culture is moving into computational systems, with Ethereum as medium and memory.",
+   "description": "Published through CypherDAO. The essay argues that when established institutions cannot absorb new cultural forms, culture moves into new containers, and that Ethereum serves as both a new artistic medium and a new memory system, supporting new forms of patronage. Its comparison with Renaissance patronage is an interpretive argument.",
+   "lifecycle": "published",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "c70c4560bba1668d45534dbb63311a4007a84035d0cba3f5387a37de4394ee96"
+   }
+  },
+  {
+   "key": "work:agenticity",
+   "id": "agenticity",
+   "kind": "software",
+   "lang": "en",
+   "collections": [],
+   "title": "Agenticity",
+   "classes": {
+    "domain": [
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "agent-simulation",
+     "agency",
+     "cognitive-load",
+     "particle-system"
+    ],
+    "technology": [
+     "javascript",
+     "three-js"
+    ],
+    "platform": [
+     "web"
+    ]
+   },
+   "featured": [
+    "agent-simulation",
+    "agency",
+    "three-js"
+   ],
+   "links": [
+    {
+     "label": "Play",
+     "url": "https://agenticity.io/",
+     "text": "agenticity.io"
+    }
+   ],
+   "summary": "An interactive simulation exploring attention, opportunity and agency.",
+   "description": "Agenticity is a single-page simulation that runs in the browser. An explorer acts in a small world while three quantities change: attention, opportunity and pressure; the page's own equations define agency as attention multiplied by effective opportunity. Its author describes it as a cognitive playground, made as a way to think.",
+   "lifecycle": "live",
+   "credits": "Uses three.js and KaTeX. Its noise function is based on simplex-noise by Jonas Wagner. Its pressure model draws on the Yerkes–Dodson law (1908).",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "42c09150f7e682c5c6b354c967335783030f14ffd04340032ce8851379df67ac"
+   }
+  },
+  {
+   "key": "work:accelerationism-racial-equity",
+   "id": "accelerationism-racial-equity",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [],
+   "title": "Accelerationism, Racial Equity, and the Need for Thoughtful Technological Progress",
+   "classes": {
+    "domain": [
+     "artificial-intelligence",
+     "civic-systems"
+    ],
+    "concept": [
+     "racial-equity",
+     "algorithmic-bias"
+    ]
+   },
+   "featured": [
+    "artificial-intelligence",
+    "racial-equity",
+    "algorithmic-bias"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://www.linkedin.com/pulse/accelerationism-racial-equity-need-thoughtful-progress-demar-pitman-o021f",
+     "text": "on LinkedIn"
+    }
+   ],
+   "summary": "An essay on technological progress, racial equity and accountability.",
+   "description": "The author's 2024 argument that technological progress need not be halted but should center racial equity: inclusive AI, ethical oversight, and the involvement of marginalized communities in designing and governing decentralized systems. It is a perspective, not an empirical study.",
+   "lifecycle": "published",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "254679184f0f46fd60326819e1fd99f29267c176e0af2044d02029c7fb748b43"
+   }
+  },
+  {
+   "key": "work:build-what-you-believe-should-exist",
+   "id": "build-what-you-believe-should-exist",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [],
+   "title": "Build What You Believe Should Exist",
+   "classes": {
+    "domain": [
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "agency"
+    ]
+   },
+   "featured": [
+    "artificial-intelligence",
+    "agency"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://demarpitman.substack.com/p/build-what-you-believe-should-exist",
+     "text": "on Substack"
+    }
+   ],
+   "summary": "AI-assisted development, creative agency and the changing economics of imagination.",
+   "description": "Subtitled \"The Changing Economics of Imagination\", the essay argues that AI-assisted development narrows the distance between imagining a system and building a first version of it, and encourages testing ideas against reality and with the people they serve, rather than waiting for funding to validate them first.",
+   "lifecycle": "published",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "64621f669bcec6f2021fec20714bf035538dc00e97b5b2f87902b7f7ad21bfd8"
+   }
+  },
+  {
+   "key": "work:unseen-rhythms",
+   "id": "unseen-rhythms",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [],
+   "title": "Unseen Rhythms: Navigating the Hidden Systems of Life",
+   "classes": {
+    "concept": [
+     "systems-thinking",
+     "agency"
+    ]
+   },
+   "featured": [
+    "systems-thinking",
+    "agency"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://www.linkedin.com/pulse/unseen-rhythms-navigating-hidden-systems-life-demar-pitman-gurve/",
+     "text": "on LinkedIn"
+    }
+   ],
+   "summary": "Why the systems that shape daily life are hard to see, and why seeing them matters.",
+   "description": "An essay on the natural and human-made systems that guide everyday actions, decisions and perceptions; on why people tend not to notice them; and on why recognizing them is needed to make informed decisions and exercise agency.",
+   "lifecycle": "published",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "ee23493865aae24c9fca30785ae5a68c65ba6f3734987251b1880ff2d4c2f9bd"
+   }
+  },
+  {
+   "key": "work:foundation-models-nonlinear-mind",
+   "id": "foundation-models-nonlinear-mind",
+   "kind": "essay",
+   "lang": "en",
+   "collections": [],
+   "title": "How I Use Foundation Models to Give Structure to a Nonlinear Mind",
+   "classes": {
+    "domain": [
+     "artificial-intelligence"
+    ],
+    "concept": [
+     "multi-model-systems"
+    ]
+   },
+   "featured": [
+    "artificial-intelligence",
+    "multi-model-systems"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://www.linkedin.com/pulse/how-i-use-foundation-models-give-structure-nonlinear-mind-d%CE%BEmar--vb7me/",
+     "text": "on LinkedIn"
+    }
+   ],
+   "summary": "Using several foundation models side by side as scaffolding for nonlinear thought.",
+   "description": "A first-person account, from November 2025, of using several foundation models side by side as cognitive scaffolding, moving one idea through them in what the essay calls a cognitive relay. Its descriptions of the models are the author's account at the time, not benchmarks.",
+   "lifecycle": "published",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "01d256c83b65445f162f02e1ad7b3db428d6c46f6d50a432086d580df1ce5915"
+   }
+  }
+ ],
+ "events": [
+  {
+   "key": "event:eedc-earliest-commit",
+   "id": "eedc-earliest-commit",
+   "date": "2020-07-04",
+   "precision": "day",
+   "kind": "started",
+   "text": "The public repository's earliest commit carries this date.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "label": "The public repository",
+     "url": "https://github.com/Discriminology/Educational-Equity-Data-Commons",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Cloned the public repository and read its commit history.",
+      "scope": "Commit dates are set by the author's own computer.",
+      "result": "219 commits, from 4 July 2020 to 18 July 2022."
+     }
+    }
+   ],
+   "work": "educational-equity-data-commons",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "4d9630663055fb712c3ee91ef74d4c7dd63b9295fff37e4dbb7a8e771d9edebd"
+   }
+  },
+  {
+   "key": "event:eedc-licensed",
+   "id": "eedc-licensed",
+   "date": "2020-09-25",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "The repository's history shows the GNU Affero General Public License, version 3, added on this day.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "label": "The public repository",
+     "url": "https://github.com/Discriminology/Educational-Equity-Data-Commons",
+     "check": {
+      "date": "2026-12-03",
+      "method": "inspected",
+      "how": "Cloned the public repository and read its LICENSE file and the commit that added it.",
+      "scope": "The date is the commit's own.",
+      "result": "The LICENSE file is the GNU Affero General Public License, version 3. The commit that added it is dated 25 September 2020."
+     }
+    }
+   ],
+   "work": "educational-equity-data-commons",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "ddc7c0c41fc0183db05474568e5195644d3f4eaeaf552ff04e8813bd56f29573"
+   }
+  },
+  {
+   "key": "event:eedc-latest-change",
+   "id": "eedc-latest-change",
+   "date": "2022-07-18",
+   "precision": "day",
+   "kind": "version",
+   "text": "The latest change in the public repository carries this date.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "label": "The public repository",
+     "url": "https://github.com/Discriminology/Educational-Equity-Data-Commons",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Cloned the public repository and read its commit history.",
+      "scope": "Commit dates are set by the author's own computer.",
+      "result": "The latest commit, an update to the README, is dated 18 July 2022."
+     }
+    }
+   ],
+   "work": "educational-equity-data-commons",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "f21acc6eb1c52eccb407be83568ae38d7305488ca1c9fcb2882436c3ac598341"
+   }
+  },
+  {
+   "key": "event:rem-developed",
+   "id": "rem-developed",
+   "date": "2018",
+   "precision": "year",
+   "kind": "milestone",
+   "text": "Discriminology, Village of Wisdom and we are worked with eight CDFIs to develop the Racial Equity Matrix.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The overview, page 7",
+     "url": "https://cdn.ofn.org/uploads/2022/02/24093012/REM-Informational-v0.2.2.1.pdf"
+    },
+    {
+     "kind": "page",
+     "label": "Reinvestment Fund's account",
+     "url": "https://www.reinvestment.com/insights/centering-equity-in-education/"
+    }
+   ],
+   "work": "racial-equity-matrix",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "d97b0b1a46715b63c3f3dce07fe5af7e4d625c0e86bc7ccb8345653bfb96c8d6"
+   }
+  },
+  {
+   "key": "event:rem-reinvestment-account",
+   "id": "rem-reinvestment-account",
+   "date": "2021-09-20",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "Reinvestment Fund published an account of the collaborative and of the matrix's development.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "Centering Equity in Education",
+     "url": "https://www.reinvestment.com/insights/centering-equity-in-education/"
+    }
+   ],
+   "work": "racial-equity-matrix",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "1b333c94656820f4bcd0a054980666d88bea9c698505986c39f2ca46f094d24e"
+   }
+  },
+  {
+   "key": "event:rem-liif-account",
+   "id": "rem-liif-account",
+   "date": "2022-01-12",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "The Low Income Investment Fund described piloting the matrix with school borrowers and building elements of it into its Education Impact Tool.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "Inspiration from the Field",
+     "url": "https://www.liifund.org/research/inspiration-from-the-field-education-impact-tool-and-its-effects-on-our-lending/"
+    }
+   ],
+   "work": "racial-equity-matrix",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "8eed23ff054f5b6af83fe22a141eed5f0f6ff30d17cd9d3940252003b703b1f1"
+   }
+  },
+  {
+   "key": "event:humanizing-student-success-systems-published",
+   "id": "humanizing-student-success-systems-published",
+   "date": "2023-11-08",
+   "precision": "day",
+   "kind": "published",
+   "text": "Published on LinkedIn.",
+   "evidence": [
+    {
+     "kind": "page",
+     "url": "https://www.linkedin.com/pulse/humanizing-student-success-systems-key-takeaways-from-demar-pitman-jyouf"
+    }
+   ],
+   "work": "humanizing-student-success-systems",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "ed7374b3b02d636267f7ccf8d6b4c60c0bbd758c4d026746dd6b640b4a04d9fb"
+   }
+  },
+  {
+   "key": "event:education-decision-context-published",
+   "id": "education-decision-context-published",
+   "date": "2025-12-26",
+   "precision": "day",
+   "kind": "published",
+   "text": "Published on LinkedIn.",
+   "evidence": [
+    {
+     "kind": "page",
+     "url": "https://www.linkedin.com/pulse/system-record-education-decision-context-d%CE%BEmar--t1ece"
+    }
+   ],
+   "work": "education-decision-context",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "90ff6ccc727c4008fe162ae2bee91b14aba42261ae938f7a4a35ff49a73f5114"
+   }
+  },
+  {
+   "key": "event:record-format-1-0-0",
+   "id": "record-format-1-0-0",
+   "date": "2026-02-19",
+   "precision": "day",
+   "kind": "version",
+   "text": "Record format 1.0.0 carries this date in the project's public history.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The project's public history",
+     "url": "https://explorer.aeiiea.io/api/readout/history",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the public history file and found the entry titled \"schema 1.0.0\".",
+      "scope": "The date is the project's own record. The document the entry cites is in a repository that is not public.",
+      "result": "The entry is dated 19 February 2026. Formats 1.1.0, 1.2.0 and 1.3.0 follow on 1, 15 and 18 March 2026."
+     }
+    }
+   ],
+   "work": "record-contract",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "ee1ba2969b108b4b2952ce673ae3097c68d9d9e0eefd50b789a46b8b3d2b46d9"
+   }
+  },
+  {
+   "key": "event:checker-dated-from",
+   "id": "checker-dated-from",
+   "date": "2026-10-13",
+   "precision": "day",
+   "kind": "version",
+   "text": "The checker, then numbered 0.2.0, is dated from this day in the project's public release list.",
+   "evidence": [
+    {
+     "kind": "release",
+     "label": "The checker's release list",
+     "url": "https://explorer.aeiiea.io/verify/releases.json",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the note at the head of the public release list.",
+      "scope": "The date is the list's own. The list adds that the code changed under that number until numbered releases began.",
+      "result": "The list says the checker called itself 0.2.0 from 13 October 2026."
+     }
+    },
+    {
+     "kind": "page",
+     "label": "The project's public history",
+     "url": "https://explorer.aeiiea.io/api/readout/history",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the public history file's entries for 13 October 2026.",
+      "result": "An entry of that date is titled \"The Verify page runs the one verifier, and uploads nothing.\""
+     }
+    }
+   ],
+   "work": "record-contract",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "39c0065732d16e27d2489405e87e4d50d46baeb412cd956f953f3e2f548d7ed3"
+   }
+  },
+  {
+   "key": "event:witness-earliest-timestamp",
+   "id": "witness-earliest-timestamp",
+   "date": "2026-10-14",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "DigiCert, an outside timestamp authority, timestamps a list of the archive's daily index files.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The preserved timestamps",
+     "url": "https://explorer.aeiiea.io/api/witness/evidence",
+     "check": {
+      "date": "2026-11-29",
+      "method": "executed",
+      "how": "Downloaded the timestamps and the lists they cover from the public site and checked each with OpenSSL against DigiCert's root certificate.",
+      "scope": "Eight timestamps were checked and all passed. One, earlier the same day, is over test data; this is the earliest over the real archive. A timestamp shows the list existed by that time, not when each record was made.",
+      "result": "OpenSSL reported \"Verification: OK\". The timestamp's time is 14 October 2026, 22:24:41 UTC, over a list of 84 daily index files."
+     }
+    }
+   ],
+   "work": "record-contract",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "63c4ffbe1f338717a8a3422866133966671dc54aa3c0d564d2f6766eb054bd39"
+   }
+  },
+  {
+   "key": "event:checker-0-3-0",
+   "id": "checker-0-3-0",
+   "date": "2026-11-02",
+   "precision": "day",
+   "kind": "version",
+   "text": "Checker 0.3.0 carries this date in the project's public release list, the earliest of six numbered releases.",
+   "evidence": [
+    {
+     "kind": "release",
+     "label": "The checker's release list",
+     "url": "https://explorer.aeiiea.io/verify/releases.json",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the public release list.",
+      "scope": "The dates are the list's own. Only the current release's file is served, so the 0.3.0 file was not fingerprinted. A DigiCert timestamp over the archive's index, checked separately, is dated the same day.",
+      "result": "Six releases: 0.3.0 (2 November), 0.3.1 (10 November), 0.4.0 (13 November), 0.5.0 (16 November), 0.6.0 (21 November) and 0.7.0 (23 November 2026)."
+     }
+    }
+   ],
+   "work": "record-contract",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "d3a9c55fad5f09721270d049791a46d7aa1a979f731301a70a987207e86b9058"
+   }
+  },
+  {
+   "key": "event:checker-0-5-0",
+   "id": "checker-0-5-0",
+   "date": "2026-11-16",
+   "precision": "day",
+   "kind": "version",
+   "text": "Checker 0.5.0, the earliest release that lists contract version 0.3.0, carries this date in the public release list.",
+   "evidence": [
+    {
+     "kind": "release",
+     "label": "The checker's release list",
+     "url": "https://explorer.aeiiea.io/verify/releases.json",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read which contract versions each release in the public list names.",
+      "scope": "The date is the list's own. The contract's text is not public, so only its version number was read.",
+      "result": "Releases 0.3.1 and 0.4.0 name contract 0.2.0; releases 0.5.0, 0.6.0 and 0.7.0 name 0.2.0 and 0.3.0."
+     }
+    }
+   ],
+   "work": "record-contract",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "00df90ba3c4c8dad0616103629aa2e44d6d74c0493db9085a2bff6fd951c04f6"
+   }
+  },
+  {
+   "key": "event:record-contract-final",
+   "id": "record-contract-final",
+   "date": "2026-11-23",
+   "precision": "day",
+   "kind": "version",
+   "text": "Checker 0.7.0, the version the site served when checked on 3 December 2026, carries this date in the project's public release list.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The checker file",
+     "url": "https://explorer.aeiiea.io/verify/aeiiea-verify.browser.js",
+     "check": {
+      "date": "2026-12-03",
+      "method": "executed",
+      "how": "Downloaded the checker file the site serves and compared its SHA-256 with the fingerprint the public release list gives for 0.7.0.",
+      "scope": "Also done on 29 November 2026, with the same result. That day the Verify page was run in a browser on two real records, which passed, and on one altered record, which failed; it made no network request while checking. The file's code was read on 3 December and holds no call that could send data.",
+      "result": "The fingerprints match. The file names itself aeiiea-verify 0.7.0 and lists contract versions 0.2.0 and 0.3.0."
+     }
+    },
+    {
+     "kind": "release",
+     "label": "The checker's release list",
+     "url": "https://explorer.aeiiea.io/verify/releases.json",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the public release list.",
+      "scope": "The date is the list's own.",
+      "result": "Release 0.7.0 is dated 23 November 2026, 14:34 UTC."
+     }
+    }
+   ],
+   "work": "record-contract",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "a5c035b15c31ff6897a6853fa9772a2fd0d5f6dc882fd1edfb499b3ac188f362"
+   }
+  },
+  {
+   "key": "event:record-contract-public-release-1",
+   "id": "record-contract-public-release-1",
+   "date": "2026-12-09",
+   "precision": "day",
+   "kind": "released",
+   "text": "Public preview Release 1 of the AEIIEA record contract 0.3.0, offline checker 0.7.0 and 231 conformance cases.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "label": "The public repository",
+     "url": "https://github.com/AEIIEA/record-contract",
+     "check": {
+      "date": "2026-12-09",
+      "method": "inspected",
+      "how": "Read the public repository at commit df07b69a44b6fdbda4de85d183d316b7e5eae6a6.",
+      "result": "Public; it holds the specification, the checker's source, the conformance package and the release manifest, whose SHA-256 is fab9203d4425a8b5bc7b986c58474bcd752990c7366d5d5f0afe8e1cb64732d3, as its release commit states."
+     }
+    }
+   ],
+   "work": "record-contract",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "d1533c85a1bdd235254486b42032f77577226c4eb3e6ccbbc89c0a3f24135286"
+   }
+  },
+  {
+   "key": "event:symposium-first-sealed",
+   "id": "symposium-first-sealed",
+   "date": "2026-03-20",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "The earliest record in the public archive carries this date.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The earliest record",
+     "url": "https://explorer.aeiiea.io/r/9a04a26eb9be87a6",
+     "check": {
+      "date": "2026-12-03",
+      "method": "executed",
+      "how": "Downloaded the record through the Explorer's public API and compared the SHA-256 of the bytes received with the fingerprint in the public index.",
+      "scope": "Shows the record is unchanged since its index line was written. The date is the record's own; nothing outside the system dates the archive before 14 October 2026. The twelve earliest records were sampled the same way: all twelve matched, and four carry no audit.",
+      "result": "The fingerprints match. The record gives its own export time as 20 March 2026, 22:14 UTC, and carries no audit."
+     }
+    }
+   ],
+   "work": "symposium",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "bc3bed5207d7aee87800392602a25bd978b337e8452f028a991e7615b7a8cb1f"
+   }
+  },
+  {
+   "key": "event:symposium-format-1-4-0",
+   "id": "symposium-format-1-4-0",
+   "date": "2026-11-24",
+   "precision": "day",
+   "kind": "version",
+   "text": "After a gap since 20 October, new evaluation records appear, in record format 1.4.0, which names the contract they were made under.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The newest record",
+     "url": "https://explorer.aeiiea.io/r/a792f974b9821b13",
+     "check": {
+      "date": "2026-12-03",
+      "method": "executed",
+      "how": "Downloaded the newest record through the public API, compared its SHA-256 with the public index, and read its format and contract fields.",
+      "scope": "The dates are the records' own; no outside timestamp covers records made after 20 October 2026 yet.",
+      "result": "The fingerprints match. The record gives format 1.4.0 and contract version 0.3.0."
+     }
+    },
+    {
+     "kind": "page",
+     "label": "The archive's counts by day",
+     "url": "https://explorer.aeiiea.io/api/counts",
+     "check": {
+      "date": "2026-12-03",
+      "method": "inspected",
+      "how": "Read the public counts by day.",
+      "result": "The last two days listed are 20 October 2026 and 24 November 2026."
+     }
+    }
+   ],
+   "work": "symposium",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "2d7aaf87ce0af29c8ccffe0f796ff885230aa82a6c647ecbc71bd1c589b0a797"
+   }
+  },
+  {
+   "key": "event:atlas-research-begins",
+   "id": "atlas-research-begins",
+   "date": "2026-10-20",
+   "precision": "day",
+   "kind": "started",
+   "text": "Atlas and Agora research began.",
+   "evidence": [],
+   "work": "atlas-agora",
+   "attested_by": "owner",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "fe7e3a1ba14bbe8923c5d30e8eaf500895cde932d63ecf12cd3d7a5d60b7b629"
+   }
+  },
+  {
+   "key": "event:atlas-agora-methodology-0-1",
+   "id": "atlas-agora-methodology-0-1",
+   "date": "2026-10-24",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "An experimental collection methodology for public education records, version 0.1, was documented.",
+   "evidence": [],
+   "work": "atlas-agora",
+   "attested_by": "owner",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "d1bb2e73719834f1a33894c7ac806fae6c77dd9945470792448379b2ea681ea3"
+   }
+  },
+  {
+   "key": "event:atlas-agora-state-report-cards",
+   "id": "atlas-agora-state-report-cards",
+   "date": "2026-11-14",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "State report-card datasets were loaded for 30 jurisdictions; the limits encountered in the other 21 were documented.",
+   "evidence": [],
+   "work": "atlas-agora",
+   "attested_by": "owner",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "ed98f693e9629474f1bc8b7f15bed8dab259d8951a5a667917b706fcfadc8efb"
+   }
+  },
+  {
+   "key": "event:atlas-agora-national-base",
+   "id": "atlas-agora-national-base",
+   "date": "2026-11-19",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "A national base of 92,404 public-school records was assembled, excluding Texas.",
+   "evidence": [],
+   "work": "atlas-agora",
+   "attested_by": "owner",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "3a56678fdd37dfa317f42230d71ce6598482377d49226166e47ba5f09cf2e522"
+   }
+  },
+  {
+   "key": "event:atlas-agora-nc-research-begins",
+   "id": "atlas-agora-nc-research-begins",
+   "date": "2026-11-20",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "Documentary research on AI in North Carolina's 115 school districts began.",
+   "evidence": [],
+   "work": "atlas-agora",
+   "attested_by": "owner",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "82c5e076e558047b12b5e004733d5b3c39c397a46e5d27616cb0e62f1a023b43"
+   }
+  },
+  {
+   "key": "event:atlas-agora-nc-slots-accounted",
+   "id": "atlas-agora-nc-slots-accounted",
+   "date": "2026-12-08",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "All 690 district checklist slots were accounted for, through searches or documented access limitations.",
+   "evidence": [],
+   "work": "atlas-agora",
+   "attested_by": "owner",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "0732ecee42ba5a6f399f2788f5eaf416a43467cc9aa4df142c4cf5840121db06"
+   }
+  },
+  {
+   "key": "event:epistemic-engine-page-dated",
+   "id": "epistemic-engine-page-dated",
+   "date": "2026-02-28",
+   "precision": "day",
+   "kind": "version",
+   "text": "The essay's page on aeiiea.org was last changed on this day, by the page's own data.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The essay",
+     "url": "https://aeiiea.org/blog/epistemic-engine",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the essay's page and the dates in the page's own data.",
+      "scope": "The page displays 28 May 2019 as its date, which appears to be a site template default: all three essays share it, and it is earlier than the work the essay describes. The last-changed date is used instead; it is not the day the essay was published, which no public record gives.",
+      "result": "Last changed 28 February 2026. The essay was public when read on 3 December 2026. The byline reads \"Written by DeMar Pitman\"."
+     }
+    }
+   ],
+   "work": "epistemic-engine",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "7bbf1245bd5b6677bfbdb0616965e3564f0801b0281775b1a8a4d055e1ec8d4d"
+   }
+  },
+  {
+   "key": "event:structural-invariants-page-dated",
+   "id": "structural-invariants-page-dated",
+   "date": "2026-02-25",
+   "precision": "day",
+   "kind": "version",
+   "text": "The essay's page on aeiiea.org was last changed on this day, by the page's own data.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The essay",
+     "url": "https://aeiiea.org/blog/structural-invariants",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the essay's page and the dates in the page's own data.",
+      "scope": "The page displays 28 May 2019 as its date, which appears to be a site template default. The last-changed date is used instead; it is not the day the essay was published, which no public record gives.",
+      "result": "Last changed 25 February 2026. The essay was public when read on 3 December 2026. The byline reads \"Written by DeMar Pitman\"."
+     }
+    }
+   ],
+   "work": "structural-invariants",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "c1e3b0ecd39d10e7342c09f2e8790c615375f0587d012da47d64e0045c021486"
+   }
+  },
+  {
+   "key": "event:chaos-engineering-page-dated",
+   "id": "chaos-engineering-page-dated",
+   "date": "2026-02-28",
+   "precision": "day",
+   "kind": "version",
+   "text": "The essay's page on aeiiea.org was last changed on this day, by the page's own data.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "The essay",
+     "url": "https://aeiiea.org/blog/blog-post-title-three-y3peb-4lwnz-6wacb",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the essay's page and the dates in the page's own data.",
+      "scope": "The page displays 28 May 2019 as its date, which appears to be a site template default. The last-changed date is used instead; it is not the day the essay was published, which no public record gives.",
+      "result": "Last changed 28 February 2026. The essay was public when read on 3 December 2026. The byline reads \"Written by DeMar Pitman\"."
+     }
+    }
+   ],
+   "work": "chaos-engineering",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "c01dd215224bfa06f1f73cf8fa636f392e713d94a5ff21a3852ea7b534f6eb8e"
+   }
+  },
+  {
+   "key": "event:chamber-deployed",
+   "id": "chamber-deployed",
+   "date": "2026-09-08",
+   "precision": "day",
+   "kind": "deployed",
+   "text": "The Chamber contract was deployed to Ethereum on 8 September 2026 (UTC).",
+   "evidence": [
+    {
+     "kind": "contract",
+     "chain": "ethereum",
+     "address": "0x75FD5A9c4440c38561A0099B216F825b7C6db924",
+     "check": {
+      "date": "2026-12-04",
+      "method": "inspected",
+      "how": "Research B read the creation transaction and receipt through two public nodes, checked the block time and code before and at creation, and compared code with the pinned-block reading.",
+      "scope": "Chain ID 1; creation block 25929469; pinned block 26558596; creation transaction 0xbce5b17a87bd18af647c5e116c4a17304a13776f7f698c0a2502e8861c4bda05; historical code bracket from one archival node.",
+      "result": "Creation succeeded at 2026-09-08 01:50:11 UTC; 19,192 runtime bytes were read at the pinned block, and creation-block code matched that reading."
+     }
+    }
+   ],
+   "work": "the-chamber",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "3b2ac1e9bb29e7dbad82561100a8519bae89fcb8d668d62b2accca399088f273"
+   }
+  },
+  {
+   "key": "event:chamber-tokens-locked",
+   "id": "chamber-tokens-locked",
+   "date": "2026-09-08",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "After all 64 tokens existed, The Chamber's minting role was closed on 8 September 2026 (UTC).",
+   "evidence": [
+    {
+     "kind": "contract",
+     "chain": "ethereum",
+     "address": "0x75FD5A9c4440c38561A0099B216F825b7C6db924",
+     "check": {
+      "date": "2026-12-04",
+      "method": "inspected",
+      "how": "Research B queried the Locked event and read locked() and totalSupply() immediately before and in the lock block through an archival public node.",
+      "scope": "Ethereum blocks 25929619 and 25929620; one historical provider; pinned-block minter read separately through answering providers; lock transaction 0x10118db3e33492e5d16fef5b221f148b0574227c6433ec2d29fb62e8862fd983.",
+      "result": "Supply was 64 before and after; locked changed from false to true at 02:20:35 UTC, and the pinned-block minter was zero."
+     }
+    }
+   ],
+   "work": "the-chamber",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "11e0b4ddf37907416124134eefcd4259c93bbe552f1c799a23eb66dfdf3bbdca"
+   }
+  },
+  {
+   "key": "event:chamber-ready-64",
+   "id": "chamber-ready-64",
+   "date": "2026-08-30",
+   "precision": "day",
+   "kind": "deployed",
+   "text": "READY 64 was deployed to Ethereum on 30 August 2026 (UTC).",
+   "evidence": [
+    {
+     "kind": "contract",
+     "chain": "ethereum",
+     "address": "0x0444C08150D830b3056926119DBEaB791669fF53",
+     "check": {
+      "date": "2026-12-04",
+      "method": "inspected",
+      "how": "Research B read the creation transaction and receipt through two public nodes, checked the block time and code before and at creation, and compared code with the pinned-block reading.",
+      "scope": "Chain ID 1; creation block 25864575; pinned block 26558596; creation transaction 0x8502c326d35d932583542ccf42aa683afea52e95b1385f25b7d209024ecc7ca6; historical code bracket from one archival node.",
+      "result": "Creation succeeded at 2026-08-30 00:43:47 UTC; 7,617 runtime bytes were read at the pinned block, and creation-block code matched that reading."
+     }
+    }
+   ],
+   "work": "the-chamber",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "579282e02abc8d05d9c3b731dafafff7a976f2ebe0f2e5c78287390d9e347337"
+   }
+  },
+  {
+   "key": "event:chamber-tony",
+   "id": "chamber-tony",
+   "date": "2026-08-28",
+   "precision": "day",
+   "kind": "deployed",
+   "text": "The Tony: Born for Adventure demo token was deployed to Ethereum on 28 August 2026 (UTC).",
+   "evidence": [
+    {
+     "kind": "contract",
+     "chain": "ethereum",
+     "address": "0xeBa8B68d17cAEaC99044aC9b8C9D44C0bBC8376C",
+     "check": {
+      "date": "2026-12-04",
+      "method": "inspected",
+      "how": "Research B read the creation transaction and receipt through two public nodes, checked the block time and code before and at creation, and compared code with the pinned-block reading.",
+      "scope": "Chain ID 1; creation block 25850253; pinned block 26558596; creation transaction 0x274cbff49a79a4eb44ca08bbc783b13f120a89dc8724c1df0c19474ff9e69da4; historical code bracket from one archival node.",
+      "result": "Creation succeeded at 2026-08-28 00:48:47 UTC; 7,617 runtime bytes were read at the pinned block, and creation-block code matched that reading."
+     }
+    }
+   ],
+   "work": "the-chamber",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "739ffbc47463cb4c4bdf7485e215cbe2ced5eff88c5e24d3c6a62b0b645504a9"
+   }
+  },
+  {
+   "key": "event:pc-canary-deployed",
+   "id": "pc-canary-deployed",
+   "date": "2026-09-17",
+   "precision": "day",
+   "kind": "deployed",
+   "text": "Perception Chamber Canary was deployed to Ethereum on 17 September 2026 (UTC).",
+   "evidence": [
+    {
+     "kind": "contract",
+     "chain": "ethereum",
+     "address": "0x6f54E1aAE0E9A679A52e5E733645cB11e0cE6127",
+     "check": {
+      "date": "2026-12-04",
+      "method": "inspected",
+      "how": "Research B read the creation transaction and receipt through two public nodes, checked the block time and code before and at creation, and compared code with the pinned-block reading.",
+      "scope": "Chain ID 1; creation block 25998273; pinned block 26558596; creation transaction 0x3315b2554a0b9ce928ee297371ef2d611095057a4dbdc0d249b87aad1bd11144; historical code bracket from one archival node.",
+      "result": "Creation succeeded at 2026-09-17 16:02:11 UTC; 21,532 runtime bytes were read at the pinned block, and creation-block code matched that reading."
+     }
+    }
+   ],
+   "work": "perception-chamber",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "f7666674e0c6281a407451fe6e654a173fbfb3445b7bf1bcd95b61fd24b1e430"
+   }
+  },
+  {
+   "key": "event:pc-revisions-recorded",
+   "id": "pc-revisions-recorded",
+   "date": "2026-09-17",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "The canary's on-chain lineage lists three saved revisions dated 17 September 2026 (UTC).",
+   "evidence": [
+    {
+     "kind": "contract",
+     "chain": "ethereum",
+     "address": "0x6f54E1aAE0E9A679A52e5E733645cB11e0cE6127",
+     "check": {
+      "date": "2026-12-04",
+      "method": "executed",
+      "how": "Research B read head(1), lineageJSON(1) and brain(1) at the pinned block, dated the recorded revision blocks, and compared the retrieved head brain's SHA-256 with the recorded canonical hash.",
+      "scope": "Ethereum block 26558596; recorded revision blocks 25998434, 25998822, 25998838; no independent lesson replay or save transaction.",
+      "result": "Head revision 3; 32, 30 and 32 lessons listed; 834-byte head brain hash matched."
+     }
+    }
+   ],
+   "work": "perception-chamber",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "9d0409db0474f1f44cc3cbae1f2b91a44dec4a0206f985d821408fb0d252b7af"
+   }
+  },
+  {
+   "key": "event:pc-registry-listed",
+   "id": "pc-registry-listed",
+   "date": "2026-12-04",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "Perception Chamber Canary was accepted into the external registry of neural networks stored on Ethereum.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "url": "https://github.com/incarterseyes/listofaimodelsthatarefullyonchain/pull/21",
+     "check": {
+      "date": "2026-12-07",
+      "method": "recorded",
+      "how": "Read the pull request's merged status, merge timestamp and maintainer discussion, then inspect the entry at the merge commit.",
+      "scope": "Registry inclusion, not a new contract deployment or independent full learning replay.",
+      "result": "Merged 4 December 2026 at 15:13:44 UTC; entry present in merge and current main."
+     }
+    },
+    {
+     "kind": "page",
+     "url": "https://github.com/incarterseyes/listofaimodelsthatarefullyonchain/actions/runs/47361026921/job/145138586779",
+     "check": {
+      "date": "2026-12-07",
+      "method": "reported",
+      "how": "Read the successful registry workflow's live-check log for the Canary.",
+      "scope": "CI's own executed test, not Research A's execution; block 26557601; registered program-export call.",
+      "result": "CI reports four public Ethereum servers agreed on code and the 52,192-byte result."
+     }
+    },
+    {
+     "kind": "page",
+     "url": "https://listofaimodelsthatarefullyonchain.com/",
+     "check": {
+      "date": "2026-12-07",
+      "method": "inspected",
+      "how": "Inspect the public registry entry and its currently displayed call.",
+      "scope": "Page read 7 December 2026; version 1.0.6; no interactive call executed.",
+      "result": "Canary listed with CypherDAO attribution and prgWithBrain(1) as the live check."
+     }
+    }
+   ],
+   "work": "perception-chamber",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "7729f5ea550d779189d55b3701a88d825d2fa57de0df52f02481f74e492a490d"
+   }
+  },
+  {
+   "key": "event:chamber-openroms-1",
+   "id": "chamber-openroms-1",
+   "date": "2026-09-03",
+   "precision": "day",
+   "kind": "deployed",
+   "text": "OpenROMs C64 firmware, pressing 1, was deployed to Ethereum on 3 September 2026 (UTC).",
+   "evidence": [
+    {
+     "kind": "contract",
+     "chain": "ethereum",
+     "address": "0xE0a71d57FB514C8f5793e26937559935350b3406",
+     "check": {
+      "date": "2026-12-04",
+      "method": "inspected",
+      "how": "Research B read the creation transaction and receipt through two public nodes, checked the block time and code before and at creation, and compared code with the pinned-block reading.",
+      "scope": "Chain ID 1; creation block 25899308; pinned block 26558596; creation transaction 0x70fc055f4b0a43a4032b0267ca27c84cae8c9dc3ff24a544ac5ca3af6260050c; historical code bracket from one archival node.",
+      "result": "Creation succeeded at 2026-09-03 20:55:35 UTC; 9,720 runtime bytes were read at the pinned block, and creation-block code matched that reading."
+     }
+    }
+   ],
+   "work": "openroms-pressing-1",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "cae1072d3252b3202f0f2d217884821a2bb089800de679a573f6541d5b80f30f"
+   }
+  },
+  {
+   "key": "event:black-paper-00-genesis-published",
+   "id": "black-paper-00-genesis-published",
+   "date": "2026",
+   "precision": "year",
+   "kind": "published",
+   "text": "Published.",
+   "evidence": [
+    {
+     "kind": "paper",
+     "url": "https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/black-paper-00/paper.md"
+    }
+   ],
+   "work": "black-paper-00-genesis",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "44b358fab6c21427431b7bef76ea8683717c29fecc51a20037e896bdb356d236"
+   }
+  },
+  {
+   "key": "event:black-paper-01-perception-published",
+   "id": "black-paper-01-perception-published",
+   "date": "2026",
+   "precision": "year",
+   "kind": "published",
+   "text": "Published.",
+   "evidence": [
+    {
+     "kind": "paper",
+     "url": "https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/black-paper-01/paper.md"
+    }
+   ],
+   "work": "black-paper-01-perception",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "4d7e06d4ea8cb19a9fc9a111ebdab49e707fb892b12cbb40faea664a02c57ba1"
+   }
+  },
+  {
+   "key": "event:taxonomy-v0-1",
+   "id": "taxonomy-v0-1",
+   "date": "2026-08",
+   "precision": "month",
+   "kind": "version",
+   "text": "The supplied working draft carries version 0.1 and an August 2026 date.",
+   "evidence": [
+    {
+     "kind": "page",
+     "url": "https://x.com/CypherDAO/status/2086637952482865318"
+    }
+   ],
+   "work": "taxonomy",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "bcdbff003b595b0c3fc09676e445cf3cdf01628f06f2187a0abcc8665b413187"
+   }
+  },
+  {
+   "key": "event:ethereum-cultural-escape-valve-published",
+   "id": "ethereum-cultural-escape-valve-published",
+   "date": "2025-11-29",
+   "precision": "day",
+   "kind": "published",
+   "text": "Published on X, through CypherDAO.",
+   "evidence": [
+    {
+     "kind": "page",
+     "url": "https://x.com/CypherDAO/status/1994829591861760471"
+    }
+   ],
+   "work": "ethereum-cultural-escape-valve",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "c4b451703be59d5e64f760cfd4daee2dd9305d8252a440c2c081cdaf2232d372"
+   }
+  },
+  {
+   "key": "event:agenticity-released",
+   "id": "agenticity-released",
+   "date": "2026-01-24",
+   "precision": "day",
+   "kind": "version",
+   "text": "The Agenticity page served at agenticity.io was last changed on this day, by the date its server gives.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "agenticity.io",
+     "url": "https://agenticity.io",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Requested the page and read the Last-Modified date its server sends.",
+      "scope": "The date shows when the served file last changed, not when the site went online.",
+      "result": "Last-Modified: 24 January 2026, 04:26 GMT."
+     }
+    },
+    {
+     "kind": "page",
+     "label": "agenticity.io, opened in a browser",
+     "url": "https://agenticity.io/",
+     "check": {
+      "date": "2026-12-03",
+      "method": "executed",
+      "how": "Opened the page in a browser and watched for script errors.",
+      "scope": "One load, in one browser, on one day.",
+      "result": "The page loaded and drew its simulation with no script error."
+     }
+    }
+   ],
+   "work": "agenticity",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "93a64258c7a3175ca71e55034838ee2f5a84af6c7eda771daf1104f1806db4fe"
+   }
+  },
+  {
+   "key": "event:accelerationism-racial-equity-published",
+   "id": "accelerationism-racial-equity-published",
+   "date": "2024-10-02",
+   "precision": "day",
+   "kind": "published",
+   "text": "Published on LinkedIn.",
+   "evidence": [
+    {
+     "kind": "page",
+     "url": "https://www.linkedin.com/pulse/accelerationism-racial-equity-need-thoughtful-progress-demar-pitman-o021f"
+    }
+   ],
+   "work": "accelerationism-racial-equity",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "619a2ab3adc120c0326908ba576b5543a3d046e8345e00b988e8f187a0e393ec"
+   }
+  },
+  {
+   "key": "event:build-what-you-believe-should-exist-published",
+   "id": "build-what-you-believe-should-exist-published",
+   "date": "2026-10-26",
+   "precision": "day",
+   "kind": "published",
+   "text": "Published on Substack.",
+   "evidence": [
+    {
+     "kind": "page",
+     "url": "https://demarpitman.substack.com/p/build-what-you-believe-should-exist"
+    }
+   ],
+   "work": "build-what-you-believe-should-exist",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "613126122a8afe65db7293aeb14aaf7b7a47cbc7c4700b0184df17b93ac70857"
+   }
+  },
+  {
+   "key": "event:unseen-rhythms-published",
+   "id": "unseen-rhythms-published",
+   "date": "2023-10-28",
+   "precision": "day",
+   "kind": "published",
+   "text": "Published on LinkedIn.",
+   "evidence": [
+    {
+     "kind": "page",
+     "url": "https://www.linkedin.com/pulse/unseen-rhythms-navigating-hidden-systems-life-demar-pitman-gurve/"
+    }
+   ],
+   "work": "unseen-rhythms",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "bfb8484c3d5fec4b1ac14b1e13e6e6257fa403f7d36b1f3d4cb1aa06f429c752"
+   }
+  },
+  {
+   "key": "event:foundation-models-nonlinear-mind-published",
+   "id": "foundation-models-nonlinear-mind-published",
+   "date": "2025-11-25",
+   "precision": "day",
+   "kind": "published",
+   "text": "Published on LinkedIn.",
+   "evidence": [
+    {
+     "kind": "page",
+     "url": "https://www.linkedin.com/pulse/how-i-use-foundation-models-give-structure-nonlinear-mind-d%CE%BEmar--vb7me/"
+    }
+   ],
+   "work": "foundation-models-nonlinear-mind",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "1322e4ab5ff6200c37bd435561acbba4bf13df85d33e3f3bef9316e27246dcf6"
+   }
+  },
+  {
+   "key": "event:discriminology-founded",
+   "id": "discriminology-founded",
+   "date": "2017",
+   "precision": "year",
+   "kind": "started",
+   "text": "Discriminology is founded, by the account of a 2019 Mic profile; Echoing Green lists its founder as a 2017 fellow.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "Echoing Green fellows directory",
+     "url": "https://fellows.echoinggreen.org/fellow/demar-pitman/",
+     "check": {
+      "date": "2026-12-03",
+      "method": "documented",
+      "how": "Read the directory entry.",
+      "result": "It lists DeMar Pitman, of Discriminology, as a 2017 Black Male Achievement Fellow."
+     }
+    },
+    {
+     "kind": "page",
+     "label": "Mic, 27 September 2019",
+     "url": "https://www.mic.com/impact/discriminology-founder-demar-pitman-wants-to-educate-parents-about-school-discrimination-18732239",
+     "check": {
+      "date": "2026-12-03",
+      "method": "documented",
+      "how": "Read the article.",
+      "result": "It says he founded the startup in 2017."
+     }
+    }
+   ],
+   "collection": "discriminology",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "4fbc55eadca89c7b9e937a92cc2223b6c240b9b5c7e0fddb705aa576275fc8d6"
+   }
+  },
+  {
+   "key": "event:discriminology-mic-profile",
+   "id": "discriminology-mic-profile",
+   "date": "2019-09-27",
+   "precision": "day",
+   "kind": "milestone",
+   "text": "Mic publishes a profile of Discriminology, describing a site in beta for looking up school discipline rates by race and gender.",
+   "evidence": [
+    {
+     "kind": "page",
+     "label": "Mic, 27 September 2019",
+     "url": "https://www.mic.com/impact/discriminology-founder-demar-pitman-wants-to-educate-parents-about-school-discrimination-18732239",
+     "check": {
+      "date": "2026-12-03",
+      "method": "recorded",
+      "how": "Read the article and its publication line.",
+      "scope": "The date is the publisher's own. The article was updated on 20 February 2024. It does not use the name School Report Cards.",
+      "result": "The article gives its original publication date as 27 September 2019. It says the site, then in beta, lets users look up schools and districts and view rates of disciplinary action by race and gender."
+     }
+    }
+   ],
+   "collection": "discriminology",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "ab540ffe1531845014475b97822da062410ba9b20969040522ff060c720c4159"
+   }
+  },
+  {
+   "key": "event:aeiiea-begins",
+   "id": "aeiiea-begins",
+   "date": "2025",
+   "precision": "year",
+   "kind": "started",
+   "text": "AEIIEA begins, as a Discriminology research initiative.",
+   "evidence": [],
+   "collection": "aeiiea",
+   "attested_by": "owner",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "abb98d21210d09bc9fc420153678c9dd7a278662414c74a93528aeafffda70ed"
+   }
+  },
+  {
+   "key": "event:cypherdao-founded",
+   "id": "cypherdao-founded",
+   "date": "2020",
+   "precision": "year",
+   "kind": "started",
+   "text": "CypherDAO begins.",
+   "evidence": [],
+   "collection": "cypherdao",
+   "attested_by": "owner",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "2bc7feb8f7ac6833e4c32556e99fba2fe6af0d3f1f01ac560de90b9e87ae85f3"
+   }
+  }
+ ],
+ "relations": [
+  {
+   "key": "relation:black-paper-00-documents-chamber",
+   "id": "black-paper-00-documents-chamber",
+   "source": "black-paper-00-genesis",
+   "type": "documents",
+   "target": "the-chamber",
+   "note": "The paper explicitly describes the original Chamber.",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "164fe23631e42d55d3e322b754a791720c28c32395119a6a781bbc013f81dd02"
+   }
+  },
+  {
+   "key": "relation:black-paper-01-documents-perception",
+   "id": "black-paper-01-documents-perception",
+   "source": "black-paper-01-perception",
+   "type": "documents",
+   "target": "perception-chamber",
+   "note": "The paper explicitly describes Perception Chamber Canary.",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "3ecd179704da85b3f46937c18ed3cd5211f352f317b4f139f5372eabc35866e4"
+   }
+  },
+  {
+   "key": "relation:perception-chamber-extends-chamber",
+   "id": "perception-chamber-extends-chamber",
+   "source": "perception-chamber",
+   "type": "extends",
+   "target": "the-chamber",
+   "note": "The later work reuses the earlier ERC-721 implementation and emulator foundation while introducing replay-checked learned state; documented in the two papers and matching contract source.",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "c1a1c228160ed9d69725c26e92f5117a3c83b0bff628976967a843892f70730d"
+   }
+  },
+  {
+   "key": "relation:symposium-implements-record-contract",
+   "id": "symposium-implements-record-contract",
+   "source": "symposium",
+   "type": "references",
+   "target": "record-contract",
+   "note": "A captured Symposium output declares contract version 0.3.0; the supplied checker reports a pass for that record.",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "84dc297e54bbfae6b37779926c542f9549466fadda0fc87e9f8e7bd05695a4fb"
+   }
+  },
+  {
+   "key": "relation:chamber-references-openroms-pressing-1",
+   "id": "chamber-references-openroms-pressing-1",
+   "source": "the-chamber",
+   "type": "references",
+   "target": "openroms-pressing-1",
+   "note": "The Chamber's public repository documents the OpenROMs firmware for its Machine, in the same series and season; no token is claimed to require this pressing.",
+   "approval": {
+    "release": 1,
+    "date": "2026-12-11",
+    "sha256": "2baab97db2c0147ac3de4e46a73a73926cdf74ae40468b7287f4d8428755dde5"
+   }
+  }
+ ]
+}
