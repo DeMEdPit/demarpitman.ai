@@ -19,7 +19,7 @@
 
 use crate::data::{Data, Event, Work, ALL_FACETS};
 use crate::json::{self, Value};
-use crate::{dates, sha256};
+use crate::{dates, sha256, sha3};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Unit {
@@ -27,6 +27,10 @@ pub struct Unit {
     pub title: String,
     pub form: Value,
     pub sha: String,
+    /// The SHA3-512 of the same bytes as `sha` (decision 0148): a second
+    /// fingerprint, from another family, published beside the first.
+    /// Approval is of `sha`, the SHA-256, as before.
+    pub sha3: String,
     /// Keys of the records this one refers to; all must be published first.
     pub refs: Vec<String>,
     /// Why this record cannot go into a release yet, if it cannot.
@@ -355,6 +359,12 @@ pub fn fingerprint(form: &Value) -> String {
     sha256::hex(json::canonical(form).as_bytes())
 }
 
+/// The record's second fingerprint: the SHA3-512 of exactly the bytes whose
+/// SHA-256 is `fingerprint` (decision 0148).
+pub fn fingerprint_sha3(form: &Value) -> String {
+    sha3::hex(json::canonical(form).as_bytes())
+}
+
 // ---------------------------------------------------------------------------
 // Release manifests
 
@@ -594,6 +604,7 @@ pub fn units(d: &Data, manifests: &[Manifest]) -> Vec<Unit> {
                 .unwrap_or("")
                 .to_string();
             let sha = fingerprint(&form);
+            let sha3 = fingerprint_sha3(&form);
             let mut matching: Option<(i64, String)> = None;
             let mut any: Option<(i64, String)> = None;
             for m in manifests {
@@ -618,6 +629,7 @@ pub fn units(d: &Data, manifests: &[Manifest]) -> Vec<Unit> {
                 title,
                 form,
                 sha,
+                sha3,
                 refs,
                 blocked,
                 state,
@@ -844,6 +856,7 @@ pub fn release_public(
             State::Approved { release, date } => Some(obj(vec![
                 ("key", s(&u.key)),
                 ("sha256", s(&u.sha)),
+                ("sha3_512", s(&u.sha3)),
                 ("release", Value::int(*release)),
                 ("date", s(date)),
             ])),
@@ -870,13 +883,14 @@ pub fn release_public(
         })
         .collect();
     obj(vec![
-        ("format", s("demarpitman.ai public release manifest, version 1")),
+        ("format", s("demarpitman.ai public release manifest, version 2")),
         (
             "fingerprints",
             s("Each record's sha256 is the SHA-256 of its published form: the record as it appears in docs/works.json \
 without its \"approval\" field, keeping \"key\" and every other field (\"facet\" for a term), written as JSON \
 with no spaces or line breaks, object keys sorted by their UTF-8 bytes, and only quotation marks, backslashes \
-and control characters escaped. The README gives the steps."),
+and control characters escaped. Its sha3_512 is the SHA3-512 of the same bytes, a second fingerprint from \
+another family; the owner's approval is of the sha256. The README gives the steps."),
         ),
         ("releases", Value::Arr(releases)),
         ("items", Value::Arr(items)),
@@ -891,11 +905,12 @@ and control characters escaped. The README gives the steps."),
 pub fn manifests_from_public(text: &str) -> Result<Vec<Manifest>, String> {
     let v = json::parse(text).map_err(|e| format!("release.json, {e}"))?;
     let mut errors: Vec<String> = Vec::new();
-    let hex64 = |s: &str| {
-        s.len() == 64
+    let hex_of = |s: &str, n: usize| {
+        s.len() == n
             && s.bytes()
                 .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
     };
+    let hex64 = |s: &str| hex_of(s, 64);
     let known = |o: &[(String, Value)], allowed: &[&str], at: &str, errors: &mut Vec<String>| {
         for (k, _) in o {
             if !allowed.contains(&k.as_str()) {
@@ -965,9 +980,15 @@ pub fn manifests_from_public(text: &str) -> Result<Vec<Manifest>, String> {
             errors.push(format!("{at}: not an object"));
             continue;
         };
-        known(o, &["key", "sha256", "release", "date"], &at, &mut errors);
+        known(
+            o,
+            &["key", "sha256", "sha3_512", "release", "date"],
+            &at,
+            &mut errors,
+        );
         let key = it.get("key").and_then(|x| x.as_str()).unwrap_or("");
         let sha = it.get("sha256").and_then(|x| x.as_str()).unwrap_or("");
+        let sha3 = it.get("sha3_512").and_then(|x| x.as_str()).unwrap_or("");
         let date = it.get("date").and_then(|x| x.as_str()).unwrap_or("");
         if key.is_empty() {
             errors.push(format!("{at}: \"key\" is missing"));
@@ -977,6 +998,11 @@ pub fn manifests_from_public(text: &str) -> Result<Vec<Manifest>, String> {
         if !hex64(sha) {
             errors.push(format!(
                 "{at}: \"sha256\" should be 64 lowercase hexadecimal characters"
+            ));
+        }
+        if !hex_of(sha3, 128) {
+            errors.push(format!(
+                "{at}: \"sha3_512\" should be 128 lowercase hexadecimal characters"
             ));
         }
         if dates::parse_day(date).is_none() {

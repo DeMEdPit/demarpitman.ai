@@ -2,6 +2,10 @@
 //! covers, its state, and what it waits on. When a release is proposed, the
 //! sheet lists that release's records first. For the owner's eyes; written to
 //! preview/, never committed, never published.
+//!
+//! Each record shows both of its fingerprints in full (0150, O9): the
+//! SHA-256, which is what an approval commits to, and the SHA3-512 of the
+//! same bytes, derived and published beside it, not separately approved.
 
 use crate::approval::{waiting_on, State, Unit};
 use crate::json::Value;
@@ -74,6 +78,8 @@ pub fn sheet(
         ));
         t.push_str("them changes afterwards, it comes off the site until a new release approves the new words.\n");
         t.push_str("Nothing else is approved by this merge.\n\n");
+        t.push_str("What the merge commits to is each record's SHA-256. Each record's SHA3-512 is shown as well: it is\n");
+        t.push_str("taken of the same bytes and published beside it, but it is derived, not separately approved.\n\n");
     } else {
         t.push_str(
             "Records are approved by merging a release proposed by a session (see releases/).\n\n",
@@ -125,7 +131,56 @@ pub fn sheet(
                 w.join(", ")
             ));
         }
-        t.push_str(&format!("\n   fingerprint: {}\n\n", u.sha));
+        t.push_str(&format!(
+            "\n   SHA-256 (the approval commitment): {}\n   SHA3-512 (derived from the same bytes, not separately approved): {}\n\n",
+            u.sha, u.sha3
+        ));
     }
     t
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::json::Value;
+
+    fn unit(key: &str, words: &str) -> Unit {
+        let form = Value::Obj(vec![
+            ("key".into(), Value::Str(key.into())),
+            ("words".into(), Value::Str(words.into())),
+        ]);
+        Unit {
+            key: key.into(),
+            title: words.into(),
+            sha: crate::approval::fingerprint(&form),
+            sha3: crate::approval::fingerprint_sha3(&form),
+            form,
+            refs: vec![],
+            blocked: None,
+            state: State::Waiting,
+        }
+    }
+
+    /// O9 (0150): both full fingerprints, each labelled: the SHA-256 as the
+    /// approval commitment, the SHA3-512 as derived and not separately
+    /// approved; and the proposal says which one the merge commits to.
+    #[test]
+    fn the_sheet_shows_both_fingerprints_and_which_is_approved() {
+        let units = [unit("work:zz-sheet", "Sample words")];
+        let u = &units[0];
+        let items = vec![(u.key.clone(), u.sha.clone())];
+        let t = sheet(&units, &BTreeSet::new(), Some((9, &items)), &[]);
+        assert!(t.contains(&format!("SHA-256 (the approval commitment): {}", u.sha)), "{t}");
+        assert!(
+            t.contains(&format!(
+                "SHA3-512 (derived from the same bytes, not separately approved): {}",
+                u.sha3
+            )),
+            "{t}"
+        );
+        assert_eq!(u.sha.len(), 64);
+        assert_eq!(u.sha3.len(), 128);
+        assert!(t.contains("What the merge commits to is each record's SHA-256."), "{t}");
+        assert!(!t.contains("   fingerprint: "), "{t}");
+    }
 }

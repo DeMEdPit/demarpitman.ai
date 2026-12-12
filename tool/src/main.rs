@@ -2,7 +2,8 @@
 //!
 //!   site build [--baseline REV]
 //!                         the publication package in public/: the approved site (docs/),
-//!                         the public dataset (data/), this tool's source (tool/), SHA256SUMS.
+//!                         the public dataset (data/), this tool's source (tool/),
+//!                         SHA256SUMS and SHA3-512SUMS.
 //!                         Runs every release check first; public/ is written only from
 //!                         the copy that passed them, and only from a commit on main
 //!   site rebuild DIR      rebuild a publication package's site from its data/ alone,
@@ -16,9 +17,13 @@
 //!                         and decision records must be unchanged (default origin/main)
 //!   site batch DIR        check a research batch (records.json, notes.md, sources.md,
 //!                         SHA256SUMS) against the current data; changes nothing
-//!   site verify URL [SUMS] download every published file from the live site at URL
+//!   site verify URL [SUMS [SUMS3]] [--legacy-sha256-only]
+//!                         download every published file from the live site at URL
 //!                         and compare it with SHA256SUMS (default: ./SHA256SUMS, or
-//!                         public/SHA256SUMS after a build)
+//!                         public/SHA256SUMS after a build) and SHA3-512SUMS (default:
+//!                         the one beside it). Both are required, and must name the same
+//!                         files; only --legacy-sha256-only, for a release from before
+//!                         Release 004, checks SHA-256 alone, and says so
 //!
 //! Run from the repository root (rebuild: from anywhere). Standard library only.
 
@@ -35,6 +40,7 @@ mod machine;
 mod package;
 mod review;
 mod sha256;
+mod sha3;
 mod verify;
 
 use std::fs;
@@ -50,10 +56,10 @@ fn main() -> ExitCode {
         Some("preview") => preview(root, args.get(1).map(String::as_str) == Some("--local")),
         Some("propose") => propose(root, &args[1..]),
         Some("check") => baseline(&args).and_then(|b| check(root, b)),
-        Some("verify") => verify_live(args.get(1), args.get(2)),
+        Some("verify") => verify_live(&args[1..]),
         Some("batch") => check_batch(root, args.get(1)),
         _ => {
-            eprintln!("usage: site build [--baseline REV] | site rebuild DIR | site preview [--local] | site propose [KEY...] | site check [--baseline REV] | site batch DIR | site verify URL [SHA256SUMS]");
+            eprintln!("usage: site build [--baseline REV] | site rebuild DIR | site preview [--local] | site propose [KEY...] | site check [--baseline REV] | site batch DIR | site verify URL [SHA256SUMS [SHA3-512SUMS]] [--legacy-sha256-only]");
             return ExitCode::from(2);
         }
     };
@@ -155,17 +161,31 @@ fn rebuild(dir: &Path) -> Result<(), String> {
     let (files, differences) = package::rebuild(dir)?;
     let out = files;
     package::write_tree(&dir.join("rebuilt"), &out)?;
+    // Both checksum lists must hold for the rebuilt site (G3 F3).
+    let lists = package::check_lists(dir, &out);
+    let mut problems = Vec::new();
     if differences.is_empty() {
         println!(
             "Rebuilt {} files into rebuilt/. They match docs/ exactly.",
             out.len()
         );
-        Ok(())
     } else {
-        Err(format!(
+        problems.push(format!(
             "The rebuild does not match docs/:\n  - {}",
             differences.join("\n  - ")
-        ))
+        ));
+    }
+    match lists {
+        Ok(ok) => ok.iter().for_each(|l| println!("{l}.")),
+        Err(e) => problems.push(format!(
+            "The checksum lists do not hold for the rebuilt site:\n  - {}",
+            e.join("\n  - ")
+        )),
+    }
+    if problems.is_empty() {
+        Ok(())
+    } else {
+        Err(problems.join("\n"))
     }
 }
 
@@ -329,34 +349,50 @@ fn check_batch(root: &Path, dir: Option<&String>) -> Result<(), String> {
     }
 }
 
-fn verify_live(url: Option<&String>, sums: Option<&String>) -> Result<(), String> {
-    let url =
-        url.ok_or("give the live site's address, for example: site verify https://demarpitman.ai")?;
+fn verify_live(args: &[String]) -> Result<(), String> {
+    let verify::Args {
+        url,
+        sums,
+        sums3,
+        legacy,
+    } = verify::parse_args(args)?;
+    let url = &url;
     let path = match sums {
-        Some(p) => p.clone(),
+        Some(p) => p,
         None if Path::new("SHA256SUMS").exists() => "SHA256SUMS".into(),
         None => "public/SHA256SUMS".into(),
     };
-    let text = fs::read_to_string(&path).map_err(|e| format!("cannot read {path}: {e}"))?;
-    let list = verify::parse_sums(&text)?;
-    println!("Checking {} files at {url} against {path} ...", list.len());
-    let o = verify::verify(url, &list)?;
+    let lists = verify::read_lists(&path, sums3.as_deref(), legacy)?;
+    let n = lists[0].1.len();
+    if legacy {
+        println!(
+            "LEGACY MODE (--legacy-sha256-only), for a release from before Release 004: \
+checking {n} files at {url} against {path} by SHA-256 alone."
+        );
+    } else {
+        let names: Vec<&str> = lists.iter().map(|(m, _)| m.list()).collect();
+        println!(
+            "Checking {n} files at {url} against both lists ({}) ...",
+            names.join(" and ")
+        );
+    }
+    let o = verify::verify(url, &lists)?;
     for p in &o.problems {
         println!("  FAIL  {p}");
     }
     if o.problems.is_empty() {
-        println!(
-            "All {} files match their approved fingerprints.",
-            o.matched.len()
-        );
+        if legacy {
+            println!("All {n} files match their approved SHA-256 fingerprints (legacy mode: SHA-256 only).");
+        } else {
+            println!("All {n} files match both of their approved fingerprints, SHA-256 and SHA3-512.");
+        }
         Ok(())
     } else {
-        let n = o.problems.len();
+        let bad = o.problems.len();
         Err(format!(
-            "{} of {} files match; {n} {}.",
+            "{} of {n} files match; {bad} {}.",
             o.matched.len(),
-            list.len(),
-            if n == 1 { "does not" } else { "do not" }
+            if bad == 1 { "does not" } else { "do not" }
         ))
     }
 }
