@@ -45,6 +45,63 @@ pub struct Data {
     pub how: How,
     pub about: Option<About>,
     pub ui: Interface,
+    /// Open questions (0165): internal, read only from the working data,
+    /// never published. Each concerns a record and has a disposition.
+    pub questions: Vec<Question>,
+}
+
+/// A question left open about a record (0165), kept as data so that every
+/// check lists it. Only a "blocking" one stops a release.
+pub struct Question {
+    pub id: String,
+    pub about: String,
+    pub question: String,
+    pub disposition: String,
+}
+
+/// A work's licence, as read in its licence files (0165): one of these.
+/// Internal: it never changes a record's published form or fingerprint.
+pub const LICENCE_STATES: [&str; 6] = [
+    "open",
+    "public-unlicensed",
+    "private",
+    "mixed",
+    "unchecked",
+    "not-applicable",
+];
+/// The kinds of work whose licence must be stated (0165); writing need not.
+fn needs_licence(kind: &str) -> bool {
+    !matches!(kind, "essay" | "paper")
+}
+
+/// What a licence's `checked` says (F4, F4a): a calendar date (YYYY-MM-DD),
+/// a comma, then what was read. It is read character by character, never
+/// cut at a byte position, so no text can stop the program: every fault is
+/// an ordinary validation error, given back as the reason. What was read is
+/// required but has no minimum length: a few words can say it.
+pub fn parse_checked(s: &str) -> Result<(When, &str), String> {
+    if let Some(c) = s.chars().find(|c| c.is_control() || *c == '\u{FFFD}') {
+        return Err(format!(
+            "contains U+{:04X}, a control or replacement character; write it as plain text",
+            c as u32
+        ));
+    }
+    let Some((day, what)) = s.split_once(',') else {
+        return Err(
+            "has no comma after the date: write the date, a comma, then what was read".into(),
+        );
+    };
+    let day = day.trim();
+    let Some(when) = dates::parse_day(day) else {
+        return Err(format!(
+            "does not start with a calendar date in the form YYYY-MM-DD (\"{day}\")"
+        ));
+    };
+    let what = what.trim();
+    if !what.chars().any(char::is_alphanumeric) {
+        return Err("says nothing after the date about what was read".into());
+    }
+    Ok((when, what))
 }
 
 pub struct Facet {
@@ -77,6 +134,8 @@ pub struct Person {
     pub email: Option<String>,
     pub linkedin: Option<String>,
     pub github: Option<String>,
+    /// The owner's X (formerly Twitter) profile (0164).
+    pub x: Option<String>,
 }
 
 /// Classifications: (facet, term ids), in the order given.
@@ -160,6 +219,30 @@ pub struct Event {
     /// "owner": a statement by the owner, approved as his own and shown as
     /// such, rather than an independently checkable event.
     pub attested_by: Option<String>,
+    /// The time of day, in UTC as "HH:MM", where the evidence gives it (as a
+    /// release's merge does). Only with a day's precision. It orders entries
+    /// of the same day; absent, a record's published form is unchanged (0163).
+    pub time: Option<String>,
+}
+
+/// Newest first, the one order of dated entries everywhere they are listed
+/// (0163): by date; on the same day, by time where it is known, entries with
+/// a time first; then by id. The id only makes the order fixed. It does not
+/// claim which of two entries of the same day happened first, and neither does
+/// the place an entry has in the data file.
+pub fn newest_first(a: &Event, b: &Event) -> std::cmp::Ordering {
+    (b.when, &b.time)
+        .cmp(&(a.when, &a.time))
+        .then_with(|| a.id.cmp(&b.id))
+}
+
+fn is_time(s: &str) -> bool {
+    let b = s.as_bytes();
+    b.len() == 5
+        && b[2] == b':'
+        && b[..2].iter().chain(&b[3..]).all(u8::is_ascii_digit)
+        && s[..2] < *"24"
+        && s[3..] < *"60"
 }
 
 pub struct Relation {
@@ -306,6 +389,7 @@ pub const INTERFACE_KEYS: &[&str] = &[
     "contact",
     "contact_linkedin",
     "contact_github",
+    "contact_x",
     "machines",
     "machines_note",
     "source",
@@ -619,6 +703,7 @@ pub fn read(root: &Value, mode: Mode) -> Result<Loaded, Vec<String>> {
                 "about",
                 "interface",
                 "placeholders",
+                "open_questions",
             ],
         )
         .ok_or_else(|| vec!["the file should be one JSON object".to_string()])?;
@@ -687,6 +772,7 @@ pub fn read(root: &Value, mode: Mode) -> Result<Loaded, Vec<String>> {
         email: None,
         linkedin: None,
         github: None,
+        x: None,
     };
     if let Some(o) = r.obj(
         "person",
@@ -714,11 +800,12 @@ pub fn read(root: &Value, mode: Mode) -> Result<Loaded, Vec<String>> {
             if let Some(c) = r.obj(
                 "person.contact",
                 get(&o, "contact"),
-                &["email", "linkedin", "github"],
+                &["email", "linkedin", "github", "x"],
             ) {
                 person.email = r.opt_str(&c, "email");
                 person.linkedin = r.opt_str(&c, "linkedin");
                 person.github = r.opt_str(&c, "github");
+                person.x = r.opt_str(&c, "x");
                 if let Some(e) = &person.email {
                     if !well_formed_url(&format!("mailto:{e}"), true) {
                         r.err(
@@ -729,6 +816,7 @@ pub fn read(root: &Value, mode: Mode) -> Result<Loaded, Vec<String>> {
                 }
                 r.url("person.contact.linkedin", &person.linkedin, false);
                 r.url("person.contact.github", &person.github, false);
+                r.url("person.contact.x", &person.x, false);
             }
         }
     }
@@ -904,6 +992,7 @@ pub fn read(root: &Value, mode: Mode) -> Result<Loaded, Vec<String>> {
                 "links",
                 "credits",
                 "count",
+                "licence",
             ],
         ) else {
             continue;
@@ -993,6 +1082,56 @@ pub fn read(root: &Value, mode: Mode) -> Result<Loaded, Vec<String>> {
         } else {
             r.err(&at, "a published work needs its summary");
         }
+        // Its licence (0165, 0167): stated for every work that is not writing,
+        // and for any work tagged Open source, whatever its kind (F5). A state
+        // that asserts something says what was read and when (F4); "unchecked"
+        // needs nothing more, and "not-applicable" only its reason, so no
+        // inspection date is ever invented. The tag follows the state. Internal.
+        let tagged = classes
+            .iter()
+            .any(|(f, ids)| f == "methodology" && ids.iter().any(|x| x == "open-source"));
+        match (mode, get(&o, "licence")) {
+            (Mode::Public, Some(_)) => r.err(&at, "\"licence\" is internal and never published"),
+            (Mode::Public, None) => {}
+            (Mode::Dev, None) if needs_licence(&kind) || tagged => r.err(
+                &at,
+                format!(
+                    "{} states its licence (0165): one of {}",
+                    if tagged { "a work tagged Open source".to_string() } else { format!("a work of kind \"{kind}\"") },
+                    LICENCE_STATES.join(", ")
+                ),
+            ),
+            (Mode::Dev, None) => {}
+            (Mode::Dev, Some(l)) => {
+                if let Some(lo) = r.obj(&format!("{at}.licence"), Some(l), &["state", "detail", "checked"]) {
+                    let state = r.req_str(&lo, "state");
+                    let detail = r.opt_str(&lo, "detail").filter(|x| !x.trim().is_empty());
+                    let checked = r.opt_str(&lo, "checked").filter(|x| !x.trim().is_empty());
+                    if !LICENCE_STATES.contains(&state.as_str()) {
+                        r.err(&at, format!("licence state \"{state}\": one of {}", LICENCE_STATES.join(", ")));
+                    } else if tagged && state != "open" {
+                        r.err(&at, format!("tagged Open source, but its licence is recorded as \"{state}\" (0164, 0165)"));
+                    } else if !tagged && state == "open" {
+                        r.err(&at, "its licence is recorded as open, but it is not tagged Open source (0164, 0165)");
+                    } else if state == "unchecked" {
+                        r.warnings.push(format!("work:{id}: its licence has not been checked yet"));
+                    } else if state == "not-applicable" {
+                        if detail.is_none() {
+                            r.err(&at, "a licence that does not apply says why, in \"detail\" (F4)");
+                        }
+                    } else {
+                        if detail.is_none() {
+                            r.err(&at, format!("a licence recorded as \"{state}\" says what was found, in \"detail\" (F4)"));
+                        }
+                        match checked.as_deref().map(parse_checked) {
+                            Some(Ok(_)) => {}
+                            Some(Err(why)) => r.err(&at, format!("a licence recorded as \"{state}\": its \"checked\" {why} (F4a)")),
+                            None => r.err(&at, format!("a licence recorded as \"{state}\" says when and what was read, in \"checked\": a date (YYYY-MM-DD), a comma, then the files or source (F4)")),
+                        }
+                    }
+                }
+            }
+        }
         works.push(Work {
             title: r.req_str(&o, "title"),
             summary,
@@ -1027,6 +1166,7 @@ pub fn read(root: &Value, mode: Mode) -> Result<Loaded, Vec<String>> {
                 "text",
                 "evidence",
                 "attested_by",
+                "time",
                 "source",
             ],
         ) else {
@@ -1206,7 +1346,17 @@ pub fn read(root: &Value, mode: Mode) -> Result<Loaded, Vec<String>> {
         if mode == Mode::Public && attested_by.is_none() && evidence.is_empty() {
             r.err(&at, "a published event needs public evidence, or the owner's own statement (attested_by)");
         }
+        let time = r.opt_str(&o, "time");
+        match (&time, precision) {
+            (None, _) => {}
+            (Some(x), Precision::Day) if is_time(x) => {}
+            (Some(x), Precision::Day) => {
+                r.err(&at, format!("time \"{x}\" should be HH:MM, in UTC"))
+            }
+            (Some(_), _) => r.err(&at, "a time needs a date with a day's precision"),
+        }
         events.push(Event {
+            time,
             attested_by,
             text: r.req_str(&o, "text"),
             id,
@@ -1397,6 +1547,86 @@ pub fn read(root: &Value, mode: Mode) -> Result<Loaded, Vec<String>> {
         }
     }
 
+    // Works with no dated entry (0165): listed, never blocking. A folder's
+    // date comes from its works' entries, so a work without one can make a
+    // folder look older than it is.
+    if mode == Mode::Dev {
+        for w in &works {
+            if !events
+                .iter()
+                .any(|e| e.work.as_deref() == Some(w.id.as_str()) && e.when.is_some())
+            {
+                r.warnings.push(format!("work:{} has no dated entry", w.id));
+            }
+        }
+    }
+    // Open questions (0165): internal, from the working data only.
+    let mut questions: Vec<Question> = Vec::new();
+    match (mode, get(&top, "open_questions")) {
+        (Mode::Public, Some(_)) => r.err("open_questions", "internal and never published"),
+        (Mode::Public, None) => {}
+        (Mode::Dev, None) => r.err(
+            "open_questions",
+            "the register of open questions is required, even when it is empty (F6)",
+        ),
+        (Mode::Dev, Some(v)) => {
+            for (i, q) in r.arr("open_questions", Some(v)).iter().enumerate() {
+                let at = format!("open_questions[{i}]");
+                let Some(o) = r.obj(
+                    &at,
+                    Some(q),
+                    &["id", "about", "question", "raised", "disposition", "answer", "evidence", "reason", "decision"],
+                ) else {
+                    continue;
+                };
+                let id = r.req_str(&o, "id");
+                let about = r.req_str(&o, "about");
+                let question = r.req_str(&o, "question");
+                r.req_str(&o, "raised");
+                let disposition = r.req_str(&o, "disposition");
+                let answer = r.opt_str(&o, "answer");
+                if questions.iter().any(|x| x.id == id) {
+                    r.err(&at, format!("id \"{id}\" is used twice"));
+                }
+                // The owner's decision that lifted a block (the G3 re-review):
+                // a decision number; `site check` finds its record.
+                if let Some(d) = r.opt_str(&o, "decision") {
+                    if d.len() != 4 || !d.bytes().all(|b| b.is_ascii_digit()) {
+                        r.err(&at, format!("decision \"{d}\": the number of a decision record, four digits, such as \"0168\""));
+                    }
+                }
+                match disposition.as_str() {
+                    "resolved" if answer.is_none() || r.opt_str(&o, "evidence").is_none() => r.err(
+                        &at,
+                        "a resolved question records its answer, and its evidence or decision (for example \"0161\") (F6)",
+                    ),
+                    "resolved" => {}
+                    "withdrawn" if r.opt_str(&o, "reason").is_none() => r.err(
+                        &at,
+                        "a withdrawn question says why, in \"reason\"; it stays in the register (F6)",
+                    ),
+                    "withdrawn" => {}
+                    "open" | "deferred" => r.warnings.push(format!(
+                        "question {id} ({disposition}), on {about}: {question}"
+                    )),
+                    "blocking" => r
+                        .warnings
+                        .push(format!("question {id} is BLOCKING, on {about}: {question}")),
+                    x => r.err(
+                        &at,
+                        format!("disposition \"{x}\": one of open, deferred, resolved, withdrawn, blocking"),
+                    ),
+                }
+                questions.push(Question {
+                    id,
+                    about,
+                    question,
+                    disposition,
+                });
+            }
+        }
+    }
+
     if r.errors.is_empty() {
         Ok(Loaded {
             data: Data {
@@ -1411,6 +1641,7 @@ pub fn read(root: &Value, mode: Mode) -> Result<Loaded, Vec<String>> {
                 how,
                 about,
                 ui,
+                questions,
             },
             warnings: r.warnings,
         })

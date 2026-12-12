@@ -175,7 +175,7 @@ impl<'a> View<'a> {
     /// Events with a date, newest first; equal dates keep the data file's order.
     pub fn dated(&self) -> Vec<&'a Event> {
         let mut v: Vec<&Event> = self.d.events.iter().filter(|e| e.when.is_some()).collect();
-        v.sort_by_key(|e| std::cmp::Reverse(e.when));
+        v.sort_by(|a, b| crate::data::newest_first(a, b));
         v
     }
 
@@ -186,7 +186,7 @@ impl<'a> View<'a> {
             .iter()
             .filter(|e| e.work.as_deref() == Some(id) && e.when.is_some())
             .collect();
-        dated.sort_by_key(|e| std::cmp::Reverse(e.when));
+        dated.sort_by(|a, b| crate::data::newest_first(a, b));
         let planned = self
             .d
             .events
@@ -226,10 +226,19 @@ impl<'a> View<'a> {
         }
     }
 
-    fn entry_date_short(e: &Event) -> String {
+    /// The year of the edition being shown (the newest release's date), so
+    /// that a short date can leave out only that year (0163).
+    fn edition_year(&self) -> Option<i32> {
+        self.updated
+            .as_deref()
+            .and_then(crate::dates::parse_day)
+            .map(|w| w.y)
+    }
+
+    fn entry_date_short(e: &Event, year: Option<i32>) -> String {
         match (&e.label, e.when) {
             (Some(l), _) => l.clone(),
-            (None, Some(w)) if w.d > 0 || w.m > 0 => w.short(),
+            (None, Some(w)) if w.d > 0 || w.m > 0 => w.short_in(year),
             (None, Some(w)) => w.y.to_string(),
             _ => String::new(),
         }
@@ -748,7 +757,7 @@ impl<'a> View<'a> {
         format!(
             "<div class=\"ghead\">{head}<p class=\"glatest\"><span class=\"lbl\" data-shimmer=\"label\">{} · {}</span> {what}{}</p></div>\n",
             self.ui("latest"),
-            esc(&e.when.map(|w| w.short()).unwrap_or_default()),
+            esc(&e.when.map(|w| w.short_in(self.edition_year())).unwrap_or_default()),
             self.att(e)
         )
     }
@@ -798,7 +807,7 @@ impl<'a> View<'a> {
             meta.push(self.count(works.len(), "work_one", "work_many"));
         }
         match (self.latest_in(cid), c) {
-            (Some(w), _) => meta.push(w.short()),
+            (Some(w), _) => meta.push(w.short_in(self.edition_year())),
             (None, Some(c)) => meta.push(format!("{} {}", self.ui("since"), c.since)),
             _ => {}
         }
@@ -843,7 +852,7 @@ impl<'a> View<'a> {
                 .iter()
                 .filter(|e| e.work.is_none() && e.collection.as_deref() == Some(c))
                 .collect();
-            own.sort_by_key(|e| std::cmp::Reverse(e.when));
+            own.sort_by(|a, b| crate::data::newest_first(a, b));
             if !own.is_empty() {
                 h.push_str("<ol class=\"rail mini\">\n");
                 for e in own {
@@ -1248,7 +1257,7 @@ impl<'a> View<'a> {
                         "<li class=\"rec entry\" id=\"e-{}\">{}</li>\n",
                         e.id,
                         Self::entry_lines(
-                            &esc(&Self::entry_date_short(e)),
+                            &esc(&Self::entry_date_short(e, self.edition_year())),
                             &format!("{who}<p>{}</p>", self.said(e, &e.text)),
                             ""
                         )
@@ -1313,7 +1322,7 @@ impl<'a> View<'a> {
             let meta = format!(
                 "{} · {}",
                 self.count(dated.len(), "entry_one", "entry_many"),
-                first.when.map(|w| w.short()).unwrap_or_default()
+                first.when.map(|w| w.short_in(self.edition_year())).unwrap_or_default()
             );
             rows.push_str(&self.doc_row("log", "history", &self.ui("log_heading"), &meta, &body));
         }
@@ -1427,11 +1436,17 @@ impl<'a> View<'a> {
         if let Some(g) = &p.github {
             c.push(self.link(g, "", &self.ui("contact_github")));
         }
+        if let Some(x) = &p.x {
+            c.push(self.link(x, "", &self.ui("contact_x")));
+        }
         if c.is_empty() {
             return String::new();
         }
+        // The label and a thin divider travel together, as a work's stage and
+        // its divider do; the links are a group of their own beside them, so a
+        // line that wraps starts under the first link, never under the label.
         format!(
-            "<p class=\"contact\"><span class=\"d\">{}</span> {}</p>\n",
+            "<p class=\"contact\"><span class=\"cgroup\"><span class=\"d\">{}</span><span class=\"stage-sep\" aria-hidden=\"true\"></span></span> <span class=\"clinks\">{}</span></p>\n",
             self.ui("contact"),
             c.join(" · ")
         )

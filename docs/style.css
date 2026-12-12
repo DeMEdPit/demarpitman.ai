@@ -118,9 +118,12 @@ summary::-webkit-details-marker{display:none}
 /* The Collections heading with Latest beside it (0089): one line, above the same rule; left out on phones; a title past about 40 characters shortened on screen */
 .ghead{display:flex;align-items:baseline;justify-content:space-between;column-gap:var(--s4);border-bottom:1.5px solid var(--strong);padding-bottom:var(--s2)}
 .ghead .glabel{flex:none;border-bottom:0;padding-bottom:0}
-.glatest{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--t-small);line-height:1.3;color:var(--muted)}
-.glatest .lbl{margin-right:6px}
-.gl-w{display:inline-block;max-width:21.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;color:var(--text)}
+/* Latest (0089, 0164): one line in which only the title shortens. The label and date and the
+   "Author's account" mark never shrink, so a longer date (one with its year) cannot push the mark off. */
+.glatest{display:flex;align-items:baseline;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;font-size:var(--t-small);line-height:1.3;color:var(--muted)}
+.glatest .lbl{flex:none;margin-right:10px}
+.glatest .att{flex:none;margin-left:8px}
+.gl-w{flex:0 1 auto;min-width:0;max-width:21.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
 a.gl-w{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
 @media (hover:hover){a.gl-w:hover{text-decoration-color:currentColor}}
 @media (max-width:719.98px){.ghead .glatest{display:none}}
@@ -284,8 +287,16 @@ main>.group>.row:last-child{border-bottom:0}
 .list li>a,.list .wt>a{padding-block:2px;margin-block:-2px}
 .pbody .open a{display:inline-block;padding-block:3px;margin-block:-3px}
 .para{font-size:var(--t-body);line-height:1.5;max-width:62ch}
-.contact{font-size:var(--t-body)}
-.contact .d{font-size:var(--t-meta);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:6px}
+/* Contact (0164): the label, then the folders' thin divider, then the links as a group of their
+   own, so a wrapped line starts under the first link, never under the label. Where the group has
+   less than 12rem beside the label (the email address's width; 320 px), it starts on the line below;
+   only a link wider than a whole line (text enlarged to 200%) may break, so nothing scrolls sideways. */
+.contact{font-size:var(--t-body);display:flex;flex-wrap:wrap;align-items:baseline;column-gap:0}
+.cgroup{display:inline-flex;align-items:center;white-space:nowrap}
+.contact .d{font-size:var(--t-meta);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.contact .stage-sep{margin:0 9px 0 8px}
+.clinks{flex:1 1 12rem;min-width:0}
+.clinks a{overflow-wrap:break-word}
 /* The page's end (0057): a closing mark of six lines thinning out from the
    strong shade into the page, evenly, in either theme; then the colophon,
    labelled rows for people; and last the files for programs. */

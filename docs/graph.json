@@ -186,6 +186,13 @@
    "url": "https://demarpitman.ai/w/foundation-models-nonlinear-mind/"
   },
   {
+   "id": "work:demarpitman-ai",
+   "type": "work",
+   "kind": "software",
+   "label": "demarpitman.ai",
+   "url": "https://demarpitman.ai/w/demarpitman-ai/"
+  },
+  {
    "id": "term:education",
    "type": "term",
    "facet": "domain",
@@ -751,6 +758,20 @@
    "facet": "concept",
    "label": "Algorithmic bias",
    "url": "https://demarpitman.ai/t/algorithmic-bias/"
+  },
+  {
+   "id": "term:rust",
+   "type": "term",
+   "facet": "technology",
+   "label": "Rust",
+   "url": "https://demarpitman.ai/t/rust/"
+  },
+  {
+   "id": "term:sha3-512",
+   "type": "term",
+   "facet": "technology",
+   "label": "SHA3-512",
+   "url": "https://demarpitman.ai/t/sha3-512/"
   }
  ],
  "edges": [
@@ -1571,6 +1592,12 @@
    "explicit": false
   },
   {
+   "source": "work:the-chamber",
+   "target": "term:open-source",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
    "source": "work:perception-chamber",
    "target": "collection:cypherdao",
    "type": "member-of",
@@ -1711,6 +1738,12 @@
   {
    "source": "work:openroms-pressing-1",
    "target": "term:ethereum",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:openroms-pressing-1",
+   "target": "term:open-source",
    "type": "classified-as",
    "explicit": false
   },
@@ -1981,6 +2014,72 @@
   {
    "source": "work:foundation-models-nonlinear-mind",
    "target": "term:multi-model-systems",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:demarpitman-ai",
+   "target": "term:computing",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:demarpitman-ai",
+   "target": "term:verification",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:demarpitman-ai",
+   "target": "term:provenance",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:demarpitman-ai",
+   "target": "term:cryptography",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:demarpitman-ai",
+   "target": "term:rust",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:demarpitman-ai",
+   "target": "term:sha-256",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:demarpitman-ai",
+   "target": "term:sha3-512",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:demarpitman-ai",
+   "target": "term:web",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:demarpitman-ai",
+   "target": "term:ai-assisted-development",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:demarpitman-ai",
+   "target": "term:cross-model-review",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:demarpitman-ai",
+   "target": "term:adversarial-testing",
    "type": "classified-as",
    "explicit": false
   },

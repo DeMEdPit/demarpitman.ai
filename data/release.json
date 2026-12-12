@@ -13,9 +13,9 @@
    "manifest_sha256": "a4bbed0ec1f624c68720e88ffa47ad2b7c484fa10ad40784f12f027bf560c4b2"
   },
   {
-   "release": 4,
+   "release": 5,
    "date": "2026-12-12",
-   "manifest_sha256": "115b0798fab95cada0a3532b76c406679756f915790502499ce23ed6187523ba"
+   "manifest_sha256": "bf443610caab681457bfe552756ade4ad6b87741f1e6a094e73ddf76cb6fec75"
   }
  ],
  "items": [
@@ -28,9 +28,9 @@
   },
   {
    "key": "section:interface",
-   "sha256": "2c532648a03e3842d41d2479970c14c614500c373b7f526ffa3d923209023630",
-   "sha3_512": "c195b5b5617735599aeed0d72c6e2a69e7f20eb465a7be5b6e291197ba49019b6b63a24936c1f0a5a0be142d1d30c42bab32bd3beaa9380f8df52382f65165f2",
-   "release": 4,
+   "sha256": "2e8701f50255186abb53678011a499ea5f40d4a4eadd315aa465ae4aaa379fc2",
+   "sha3_512": "816749230a1ac875563964eed152cb5874e3b8823dd7eebf3aedab84d464eceb02e9b3a56853e788a48f740f36c577230c82806a2a64ce608a82672582dec790",
+   "release": 5,
    "date": "2026-12-12"
   },
   {
@@ -42,10 +42,10 @@
   },
   {
    "key": "section:about",
-   "sha256": "a75156499a84a38f8c908b282676235aa391552efffe86f56e4ebd6e0e597b6e",
-   "sha3_512": "7c84637837098d0420730b1fa45b518fba1f66d2e4873b0478d89f4d54cb8860109932c15f3c150c23dc6664e9498eb05b8bfb72ed2f488ac698cc91815295eb",
-   "release": 1,
-   "date": "2026-12-11"
+   "sha256": "5fa7300ad3323bd730e63449b3ea0f13b7303f88a4f52a4ab714850f83cf939e",
+   "sha3_512": "54169b4b75c4111a5f14ebaf2efd6c843ccc6515fbfccd3d6761b4d9312db54495371d9592264c913899f0f21b91866ca169bc7897eae945d429c2d5abacaad5",
+   "release": 5,
+   "date": "2026-12-12"
   },
   {
    "key": "term:domain:art",
@@ -545,6 +545,20 @@
    "date": "2026-12-11"
   },
   {
+   "key": "term:technology:rust",
+   "sha256": "affb272dfd4239f009f2234373ce96d0f17b2ea2cf94087128166a28613b34d1",
+   "sha3_512": "b5b384128402af1a0ce6840c33b494695e339846fc2aa7a5e13f53cb88421c6d2cd4282a51f37790a0669aecaee31ac8be8db1a2fd599e08312cc0dc8d20f908",
+   "release": 5,
+   "date": "2026-12-12"
+  },
+  {
+   "key": "term:technology:sha3-512",
+   "sha256": "269e8bfece0c61aa029ecc647cb3b3d08b1c1869ef86ebd8a5e9db3af22454d5",
+   "sha3_512": "bac4ad07a09f6bafcdac850bd352183138bf0198cb237c54827a62bb02365fd5956f72c138f74596395aade7e33e20910fc0e384cecb452a5fc0b4276058b4ae",
+   "release": 5,
+   "date": "2026-12-12"
+  },
+  {
    "key": "term:platform:ethereum",
    "sha256": "811b1d9d120459f0914a6df6995b7a022202b6ce5e3649422c3520aba7793b3c",
    "sha3_512": "74f55abc89e036555172bbc421b7f1b2268f46aff1392157386bcf6dd4d691cf2a4358c2cace97c11789e38dc8166dc8c0e4334023f7127c11334c592de33679",
@@ -965,11 +979,46 @@
    "date": "2026-12-11"
   },
   {
+   "key": "event:discriminology-plus-begins",
+   "sha256": "ae909975883fabe80b05e606aafafaef8464c73b0344a0eaead535054318ce19",
+   "sha3_512": "88db3a1f84982adf8b1daa332f444e276a87b11e831b8cb63b7a8b59ed91bfe3e3163f18ba7d3e8ebf9686c6283fb96b0fd3b5fa6ce2308f3b69591444713063",
+   "release": 5,
+   "date": "2026-12-12"
+  },
+  {
+   "key": "event:discriminology-plus-rebuilt",
+   "sha256": "f4db33fabd3041c0f65d4cff84f32064ee71f07556d339a5b8d35a5cd8f60993",
+   "sha3_512": "dfde60b5509f83ab5d816ea719ff0149321313f578637f843f137eaf9026aa2d67abdc01dcf506468b49a76e1e8d80005a0997c7ff91a1b37d99cac812f5bd91",
+   "release": 5,
+   "date": "2026-12-12"
+  },
+  {
+   "key": "event:discriminology-plus-ai-interpretation",
+   "sha256": "66fba5eb2ee15304f1222c63bc2fb0287684bcb7ef4c67edf13cf63a57f7732c",
+   "sha3_512": "9b02e37779bc688d0caf0d655d5c05bb7bec7adda85195a047cdad1e8fe066a4b9c23822b2ea12fa133d4e8f6bf690014daa87403fd59fd00425f894f03eb792",
+   "release": 5,
+   "date": "2026-12-12"
+  },
+  {
    "key": "work:school-report-cards",
    "sha256": "175003c3098691cf9cecf746c67677d5def6633f2b01b407bdb2dfbb86ead4f7",
    "sha3_512": "c82379afffa268baffbf2c897db2ec47a04a7edda23c14f2560f660aa683d09a8b51b157807d350917876e9d0824af3ad74a17c39ef6e086df518f6ad9c245eb",
    "release": 1,
    "date": "2026-12-11"
+  },
+  {
+   "key": "event:school-report-cards-current-begins",
+   "sha256": "2d281660018810d695142480273e5cdc3494028612a4a761a19c51f77af6b716",
+   "sha3_512": "c484a566a1ec4369a7c58297a3f54522ca9db4f1f9019d224e45a00d678c11340ecf80e60a4daf4b538974937920a6d5ec15fb66c7b982f83e253255da996833",
+   "release": 5,
+   "date": "2026-12-12"
+  },
+  {
+   "key": "event:school-report-cards-in-service",
+   "sha256": "41475384d777ebea25cfc9c6d8988d41fe58799c9e1a8b3e239902f1d74c2e94",
+   "sha3_512": "c52063d4a2309d4fd4f7e0c8072dfaa99b12f4d7f2add92ea12ce94d1429cb8b3945caa1447596c91f0fd547b0ef32dc37676a34ec3219beb3032ef301096f84",
+   "release": 5,
+   "date": "2026-12-12"
   },
   {
    "key": "work:educational-equity-data-commons",
@@ -1225,10 +1274,10 @@
   },
   {
    "key": "work:the-chamber",
-   "sha256": "b3403cc12fed62c735e3213ad83716c64e6fb3108c9bda8af39cc1fa6796a293",
-   "sha3_512": "90d9c7e5ebef0ec539dc47da03acb1326908407035165a568c26d21256a96699bd98dd02ffa4cacf8a0cad31e0ed550075a7c27c0c77bb9b42592835cd794362",
-   "release": 2,
-   "date": "2026-12-11"
+   "sha256": "98d2dbb62c282bec12036e7d5c4d8c63b195fd7330b27fe0e87ff709077718fa",
+   "sha3_512": "678d15fbe05a2e0e9e3c0ed3d76872fe66bd6c4c280430b6771250a804bc88084e38d47efc9b6daf41c9b08bdcc648cbe603430c99b2614b0630a2b9253ad030",
+   "release": 5,
+   "date": "2026-12-12"
   },
   {
    "key": "event:chamber-deployed",
@@ -1288,10 +1337,10 @@
   },
   {
    "key": "work:openroms-pressing-1",
-   "sha256": "3e5d9eea4b9e2742ae37e4e12b920ffe1a46e2766965320c7c8449aec63138ed",
-   "sha3_512": "ec428a8f606e1a456d57067cb9cc48cc929dddfa7af517b9fa9267903bce6ca91d85c7e22833fab2c98f2b5471e24ac31bf3a995952b3336addcc95fccc63c10",
-   "release": 1,
-   "date": "2026-12-11"
+   "sha256": "fd93b728284efba16c2c9f69437ca5530dd7ccfe51f924f92346caf17288ffad",
+   "sha3_512": "be4bb899680366c90c3c241064e106cab4197e43efbaa5c99e1bdd1b419ea7ba4a25e955ed880c804fb5b7cfe2557541490096b0c96bfd28b2168a4e0752b596",
+   "release": 5,
+   "date": "2026-12-12"
   },
   {
    "key": "event:chamber-openroms-1",
@@ -1425,6 +1474,41 @@
    "sha3_512": "2772981d119a54d90bcb186b48fc3f8e797215dce28b15a936fc41e740c9d1404d54d4b8054502d38cb5cb5f65dd34577db11204af28c4a4ce4d789ac5f015e4",
    "release": 1,
    "date": "2026-12-11"
+  },
+  {
+   "key": "work:demarpitman-ai",
+   "sha256": "e9223c607be189a3106b1e4c82415acb61d31d93ac7cb142ba7050fe5c628144",
+   "sha3_512": "8d0929dbea305e3bc13891ee00c23c77f91d587d9b53745d8088f5516af8cbc343421e685e2cbaa406056ef35623a1aa44e0b459c27d6b0153ca1138ec39961d",
+   "release": 5,
+   "date": "2026-12-12"
+  },
+  {
+   "key": "event:demarpitman-ai-release-1",
+   "sha256": "9bdb67de109dc0d83d08c7cf2bd8f392a88610eca0bff58fee7dc6604f071a71",
+   "sha3_512": "67b6f13b632f86d2ab424ffd414855f68a0438c78a09d204c9ed6a1b8fa62cc51259649b1bcb598e0593c91f420e8817e674986192962185ac3d8fd8ba649768",
+   "release": 5,
+   "date": "2026-12-12"
+  },
+  {
+   "key": "event:demarpitman-ai-release-2",
+   "sha256": "c339f5d1b7ecd3337b1502f3618459698aad980957011988f848286ec207f750",
+   "sha3_512": "80c780a2fd6a2753babd1ecf0e87807dba1140fdb84bb02b646fc47eda5bafb886a8dc46501dc42bd5c4279c4ef8852d2d93d8fb496ab734fa0dedeaf9bad7f4",
+   "release": 5,
+   "date": "2026-12-12"
+  },
+  {
+   "key": "event:demarpitman-ai-release-3",
+   "sha256": "4c3366025505ae75b4810465702f7061c5e831ea4035c581f361568ce5abe01b",
+   "sha3_512": "50b1d5dfb2c187a7b87a9b93ced0a44c343cee237c99b39882527393353bf6fac89078b3cea3d9676f60b229738db2193b0c911b61fb4b3109a107f2ffc84392",
+   "release": 5,
+   "date": "2026-12-12"
+  },
+  {
+   "key": "event:demarpitman-ai-release-4",
+   "sha256": "0846e79f722e95bc72c5edd8f8fbd102a309374a4faca3a4b262fb890226ba22",
+   "sha3_512": "55895b4a7d0aa0e5f47765cfc02f3d5c8febd4218986aa3064a878f853a566a8ab11a484cf82885db9b840aa2ec642d22fc7f3525c08e8b29e936e7c8a5cc470",
+   "release": 5,
+   "date": "2026-12-12"
   },
   {
    "key": "event:discriminology-founded",

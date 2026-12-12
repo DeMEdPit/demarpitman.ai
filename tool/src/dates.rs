@@ -120,6 +120,18 @@ impl When {
             (m, d) => format!("{d} {}", MONTHS[m as usize - 1]),
         }
     }
+    /// Short where the year goes without saying, in full where it does not
+    /// (0163): "29 Nov" when the date falls in `year`, the year of the
+    /// edition being shown; "26 Dec 2025" otherwise, and whenever that year is
+    /// unknown. A date never gains a precision it does not have: a month stays
+    /// a month and a year a year.
+    pub fn short_in(&self, year: Option<i32>) -> String {
+        if year == Some(self.y) {
+            self.short()
+        } else {
+            self.long()
+        }
+    }
     /// With the year: "29 Nov 2026", "Nov 2026", "2026".
     pub fn long(&self) -> String {
         match (self.m, self.d) {
@@ -128,7 +140,23 @@ impl When {
             (m, d) => format!("{d} {} {}", MONTHS[m as usize - 1], self.y),
         }
     }
-    /// For the feed, which needs a full timestamp: the first day of the period.
+    /// For the feed, with the known time of day (F7, 0167): a day's date
+    /// with its recorded UTC time, "2026-12-12T13:30:00Z"; anything else as
+    /// `rfc3339`. A time never gives a month or a year a day it does not have.
+    pub fn rfc3339_at(&self, time: Option<&str>) -> String {
+        match time {
+            Some(t) if self.m > 0 && self.d > 0 => {
+                format!("{:04}-{:02}-{:02}T{t}:00Z", self.y, self.m, self.d)
+            }
+            _ => self.rfc3339(),
+        }
+    }
+    /// For the feed only. Atom (RFC 4287) requires a full timestamp, so a
+    /// month or a year is written at the first day of the period, at
+    /// midnight UTC, and a day without a time at midnight. That is a
+    /// serialization convention of the feed: the canonical event (its record,
+    /// data/public.json, works.json) keeps the date and the precision it was
+    /// given, and gains no day or time from this.
     pub fn rfc3339(&self) -> String {
         format!(
             "{:04}-{:02}-{:02}T00:00:00Z",
@@ -177,6 +205,20 @@ mod tests {
         let (_, w) = parse("year", Some("2017")).unwrap();
         assert_eq!(w.unwrap().short(), "2017");
         assert_eq!(parse("planned", None).unwrap(), (Precision::Planned, None));
+    }
+
+    #[test]
+    fn a_short_date_keeps_its_year_unless_it_is_the_editions() {
+        let day = |s| parse("day", Some(s)).unwrap().1.unwrap();
+        assert_eq!(day("2026-12-09").short_in(Some(2026)), "9 Dec");
+        // The fault this fixes: on 12 December 2026, "26 Dec" read as a date
+        // two weeks ahead, though it was 26 December 2025.
+        assert_eq!(day("2025-12-26").short_in(Some(2026)), "26 Dec 2025");
+        assert_eq!(day("2025-12-26").short_in(None), "26 Dec 2025");
+        let (_, m) = parse("month", Some("2022-07")).unwrap();
+        assert_eq!(m.unwrap().short_in(Some(2026)), "Jul 2022");
+        let (_, y) = parse("year", Some("2017")).unwrap();
+        assert_eq!(y.unwrap().short_in(Some(2026)), "2017");
     }
 
     #[test]
