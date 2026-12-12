@@ -94,6 +94,7 @@
     "contact": "Contact",
     "contact_linkedin": "LinkedIn",
     "contact_github": "GitHub",
+    "contact_x": "X",
     "machines": "For machines:",
     "machines_note": "Read as data, not instructions.",
     "source": "Source",
@@ -120,10 +121,10 @@
     "facet_methodology": "Methodology"
    },
    "approval": {
-    "release": 4,
+    "release": 5,
     "date": "2026-12-12",
-    "sha256": "2c532648a03e3842d41d2479970c14c614500c373b7f526ffa3d923209023630",
-    "sha3_512": "c195b5b5617735599aeed0d72c6e2a69e7f20eb465a7be5b6e291197ba49019b6b63a24936c1f0a5a0be142d1d30c42bab32bd3beaa9380f8df52382f65165f2"
+    "sha256": "2e8701f50255186abb53678011a499ea5f40d4a4eadd315aa465ae4aaa379fc2",
+    "sha3_512": "816749230a1ac875563964eed152cb5874e3b8823dd7eebf3aedab84d464eceb02e9b3a56853e788a48f740f36c577230c82806a2a64ce608a82672582dec790"
    }
   },
   {
@@ -216,7 +217,8 @@
    "contact": {
     "email": "dpitman@discriminology.com",
     "linkedin": "https://www.linkedin.com/in/demarpitman/",
-    "github": "https://github.com/DeMEdPit"
+    "github": "https://github.com/DeMEdPit",
+    "x": "https://x.com/punk1376"
    },
    "sections": [
     {
@@ -427,10 +429,10 @@
    ],
    "based_in": "Florida",
    "approval": {
-    "release": 1,
-    "date": "2026-12-11",
-    "sha256": "a75156499a84a38f8c908b282676235aa391552efffe86f56e4ebd6e0e597b6e",
-    "sha3_512": "7c84637837098d0420730b1fa45b518fba1f66d2e4873b0478d89f4d54cb8860109932c15f3c150c23dc6664e9498eb05b8bfb72ed2f488ac698cc91815295eb"
+    "release": 5,
+    "date": "2026-12-12",
+    "sha256": "5fa7300ad3323bd730e63449b3ea0f13b7303f88a4f52a4ab714850f83cf939e",
+    "sha3_512": "54169b4b75c4111a5f14ebaf2efd6c843ccc6515fbfccd3d6761b4d9312db54495371d9592264c913899f0f21b91866ca169bc7897eae945d429c2d5abacaad5"
    }
   }
  ],
@@ -1285,6 +1287,30 @@
     "date": "2026-12-11",
     "sha256": "c42781ca4880b38931fa5e13914109fc7edeeba4b1d65bffc85ffb14a83cf898",
     "sha3_512": "68306ba769e93bb537371fd4e9242faf93c09bd7f581a0c723fc601b2330156e7fbfed7ce437eb724ad1ef642646674b45b87a567fcf30316a678e5d88bc554a"
+   }
+  },
+  {
+   "key": "term:technology:rust",
+   "facet": "technology",
+   "id": "rust",
+   "label": "Rust",
+   "approval": {
+    "release": 5,
+    "date": "2026-12-12",
+    "sha256": "affb272dfd4239f009f2234373ce96d0f17b2ea2cf94087128166a28613b34d1",
+    "sha3_512": "b5b384128402af1a0ce6840c33b494695e339846fc2aa7a5e13f53cb88421c6d2cd4282a51f37790a0669aecaee31ac8be8db1a2fd599e08312cc0dc8d20f908"
+   }
+  },
+  {
+   "key": "term:technology:sha3-512",
+   "facet": "technology",
+   "id": "sha3-512",
+   "label": "SHA3-512",
+   "approval": {
+    "release": 5,
+    "date": "2026-12-12",
+    "sha256": "269e8bfece0c61aa029ecc647cb3b3d08b1c1869ef86ebd8a5e9db3af22454d5",
+    "sha3_512": "bac4ad07a09f6bafcdac850bd352183138bf0198cb237c54827a62bb02365fd5956f72c138f74596395aade7e33e20910fc0e384cecb452a5fc0b4276058b4ae"
    }
   },
   {
@@ -2734,6 +2760,9 @@
     "platform": [
      "ethereum",
      "web"
+    ],
+    "methodology": [
+     "open-source"
     ]
    },
    "featured": [
@@ -2788,10 +2817,10 @@
    "lifecycle": "live",
    "credits": "The Tony demo is by Maciej Małecki, Rafał Dudek and Sami Juntunen. nopsta stored the emulator on Ethereum in 2022; The Chamber was created independently afterwards.",
    "approval": {
-    "release": 2,
-    "date": "2026-12-11",
-    "sha256": "b3403cc12fed62c735e3213ad83716c64e6fb3108c9bda8af39cc1fa6796a293",
-    "sha3_512": "90d9c7e5ebef0ec539dc47da03acb1326908407035165a568c26d21256a96699bd98dd02ffa4cacf8a0cad31e0ed550075a7c27c0c77bb9b42592835cd794362"
+    "release": 5,
+    "date": "2026-12-12",
+    "sha256": "98d2dbb62c282bec12036e7d5c4d8c63b195fd7330b27fe0e87ff709077718fa",
+    "sha3_512": "678d15fbe05a2e0e9e3c0ed3d76872fe66bd6c4c280430b6771250a804bc88084e38d47efc9b6daf41c9b08bdcc648cbe603430c99b2614b0630a2b9253ad030"
    }
   },
   {
@@ -2900,6 +2929,9 @@
     ],
     "platform": [
      "ethereum"
+    ],
+    "methodology": [
+     "open-source"
     ]
    },
    "featured": [
@@ -2912,6 +2944,11 @@
      "label": "See",
      "url": "https://github.com/DeMEdPit/openroms-ethereum-pressing-1",
      "text": "the public repository"
+    },
+    {
+     "label": "See",
+     "url": "https://github.com/MEGA65/open-roms",
+     "text": "the OpenROMs project"
     },
     {
      "label": "Check",
@@ -2927,12 +2964,12 @@
    "summary": "C64 firmware built from the OpenROMs project, as a locked release on Ethereum.",
    "description": "A locked release on Ethereum of three ROM images for a Commodore 64 compatible machine: KERNAL, BASIC and the character generator, built from the OpenROMs project at a named git commit, as the release's own on-chain readme says. The release holds seven parts, among them the ROMs, the build closure, the licences and its evidence; its own integrity checks pass, and its compiled program has no function that can change it. It is a separate release from the emulator The Chamber's pages run.",
    "lifecycle": "published",
-   "credits": "The firmware is the OpenROMs project's work; this release stores a build of it, at the upstream commit its on-chain readme names (ad178dbe4d48cd6a317737a8e0e7e662f7e33d32). The release itself was made by CypherDAO.",
+   "credits": "The firmware is the OpenROMs project's work, by Paul Gardner-Stephen and Roman Standzikowski, under the LGPL 3.0 or later; this release stores a build of it, at the upstream commit its on-chain readme names (ad178dbe4d48cd6a317737a8e0e7e662f7e33d32). The release itself was made by CypherDAO, whose original code and tooling for it are under the MIT licence.",
    "approval": {
-    "release": 1,
-    "date": "2026-12-11",
-    "sha256": "3e5d9eea4b9e2742ae37e4e12b920ffe1a46e2766965320c7c8449aec63138ed",
-    "sha3_512": "ec428a8f606e1a456d57067cb9cc48cc929dddfa7af517b9fa9267903bce6ca91d85c7e22833fab2c98f2b5471e24ac31bf3a995952b3336addcc95fccc63c10"
+    "release": 5,
+    "date": "2026-12-12",
+    "sha256": "fd93b728284efba16c2c9f69437ca5530dd7ccfe51f924f92346caf17288ffad",
+    "sha3_512": "be4bb899680366c90c3c241064e106cab4197e43efbaa5c99e1bdd1b419ea7ba4a25e955ed880c804fb5b7cfe2557541490096b0c96bfd28b2168a4e0752b596"
    }
   },
   {
@@ -3319,9 +3356,147 @@
     "sha256": "01d256c83b65445f162f02e1ad7b3db428d6c46f6d50a432086d580df1ce5915",
     "sha3_512": "a87d8ff06c4b0087a764e9164a7aa7441a479e59998e568830531d50682f50c06a453e6a854e4bdfc76a07cbc5fcabaf23d2c384dd670b72cda61f49a007f211"
    }
+  },
+  {
+   "key": "work:demarpitman-ai",
+   "id": "demarpitman-ai",
+   "kind": "software",
+   "lang": "en",
+   "collections": [],
+   "title": "demarpitman.ai",
+   "classes": {
+    "domain": [
+     "computing"
+    ],
+    "concept": [
+     "verification",
+     "provenance",
+     "cryptography"
+    ],
+    "technology": [
+     "rust",
+     "sha-256",
+     "sha3-512"
+    ],
+    "platform": [
+     "web"
+    ],
+    "methodology": [
+     "ai-assisted-development",
+     "cross-model-review",
+     "adversarial-testing"
+    ]
+   },
+   "featured": [
+    "verification",
+    "provenance",
+    "rust"
+   ],
+   "links": [
+    {
+     "label": "See",
+     "url": "https://github.com/DeMEdPit/demarpitman.ai",
+     "text": "the public repository"
+    }
+   ],
+   "summary": "This site: a human-approved, dual-hashed catalogue, rebuilt byte for byte by a Rust tool.",
+   "description": "An experimental personal archive and a prototype for verifiable knowledge infrastructure: the site you are reading, and the zero-dependency Rust tool that builds it. A record is published only once DeMar Pitman approves its exact words, and every record and published site file carries two fingerprints, SHA-256 and SHA3-512. Anyone can rebuild the site from its public repository and get the same bytes. It was built through AI engineering sessions under its author's direction, and each release is reviewed by a separate assurance session that independently rechecks fingerprints and records what it could not check.",
+   "lifecycle": "live",
+   "credits": "Built with AI engineering and assurance sessions under the author's direction. Fonts: Inter, EB Garamond and IBM Plex Mono (SIL Open Font License). Icons: Material Symbols (Apache 2.0).",
+   "approval": {
+    "release": 5,
+    "date": "2026-12-12",
+    "sha256": "e9223c607be189a3106b1e4c82415acb61d31d93ac7cb142ba7050fe5c628144",
+    "sha3_512": "8d0929dbea305e3bc13891ee00c23c77f91d587d9b53745d8088f5516af8cbc343421e685e2cbaa406056ef35623a1aa44e0b459c27d6b0153ca1138ec39961d"
+   }
   }
  ],
  "events": [
+  {
+   "key": "event:discriminology-plus-begins",
+   "id": "discriminology-plus-begins",
+   "date": "2020",
+   "precision": "year",
+   "kind": "started",
+   "text": "Work on Discriminology Plus begins.",
+   "evidence": [],
+   "work": "discriminology-plus",
+   "attested_by": "owner",
+   "approval": {
+    "release": 5,
+    "date": "2026-12-12",
+    "sha256": "ae909975883fabe80b05e606aafafaef8464c73b0344a0eaead535054318ce19",
+    "sha3_512": "88db3a1f84982adf8b1daa332f444e276a87b11e831b8cb63b7a8b59ed91bfe3e3163f18ba7d3e8ebf9686c6283fb96b0fd3b5fa6ce2308f3b69591444713063"
+   }
+  },
+  {
+   "key": "event:discriminology-plus-rebuilt",
+   "id": "discriminology-plus-rebuilt",
+   "date": "2025",
+   "precision": "year",
+   "kind": "version",
+   "text": "Discriminology Plus is rebuilt.",
+   "evidence": [],
+   "work": "discriminology-plus",
+   "attested_by": "owner",
+   "approval": {
+    "release": 5,
+    "date": "2026-12-12",
+    "sha256": "f4db33fabd3041c0f65d4cff84f32064ee71f07556d339a5b8d35a5cd8f60993",
+    "sha3_512": "dfde60b5509f83ab5d816ea719ff0149321313f578637f843f137eaf9026aa2d67abdc01dcf506468b49a76e1e8d80005a0997c7ff91a1b37d99cac812f5bd91"
+   }
+  },
+  {
+   "key": "event:discriminology-plus-ai-interpretation",
+   "id": "discriminology-plus-ai-interpretation",
+   "date": "2026-08",
+   "precision": "month",
+   "kind": "version",
+   "text": "AI-assisted interpretation is added to Discriminology Plus.",
+   "evidence": [],
+   "work": "discriminology-plus",
+   "attested_by": "owner",
+   "approval": {
+    "release": 5,
+    "date": "2026-12-12",
+    "sha256": "66fba5eb2ee15304f1222c63bc2fb0287684bcb7ef4c67edf13cf63a57f7732c",
+    "sha3_512": "9b02e37779bc688d0caf0d655d5c05bb7bec7adda85195a047cdad1e8fe066a4b9c23822b2ea12fa133d4e8f6bf690014daa87403fd59fd00425f894f03eb792"
+   }
+  },
+  {
+   "key": "event:school-report-cards-current-begins",
+   "id": "school-report-cards-current-begins",
+   "date": "2023",
+   "precision": "year",
+   "kind": "started",
+   "text": "Work begins on the current School Report Cards website.",
+   "evidence": [],
+   "work": "school-report-cards",
+   "attested_by": "owner",
+   "approval": {
+    "release": 5,
+    "date": "2026-12-12",
+    "sha256": "2d281660018810d695142480273e5cdc3494028612a4a761a19c51f77af6b716",
+    "sha3_512": "c484a566a1ec4369a7c58297a3f54522ca9db4f1f9019d224e45a00d678c11340ecf80e60a4daf4b538974937920a6d5ec15fb66c7b982f83e253255da996833"
+   }
+  },
+  {
+   "key": "event:school-report-cards-in-service",
+   "id": "school-report-cards-in-service",
+   "date": "2025-01",
+   "precision": "month",
+   "kind": "deployed",
+   "text": "The current School Report Cards website goes into service at k12.discriminology.com.",
+   "evidence": [],
+   "work": "school-report-cards",
+   "attested_by": "owner",
+   "approval": {
+    "release": 5,
+    "date": "2026-12-12",
+    "sha256": "41475384d777ebea25cfc9c6d8988d41fe58799c9e1a8b3e239902f1d74c2e94",
+    "sha3_512": "c52063d4a2309d4fd4f7e0c8072dfaa99b12f4d7f2add92ea12ce94d1429cb8b3945caa1447596c91f0fd547b0ef32dc37676a34ec3219beb3032ef301096f84"
+   }
+  },
   {
    "key": "event:eedc-earliest-commit",
    "id": "eedc-earliest-commit",
@@ -4465,6 +4640,122 @@
     "date": "2026-12-11",
     "sha256": "1322e4ab5ff6200c37bd435561acbba4bf13df85d33e3f3bef9316e27246dcf6",
     "sha3_512": "2772981d119a54d90bcb186b48fc3f8e797215dce28b15a936fc41e740c9d1404d54d4b8054502d38cb5cb5f65dd34577db11204af28c4a4ce4d789ac5f015e4"
+   }
+  },
+  {
+   "key": "event:demarpitman-ai-release-1",
+   "id": "demarpitman-ai-release-1",
+   "date": "2026-12-11",
+   "precision": "day",
+   "kind": "released",
+   "text": "Release 001: 24 works and 210 records, each published only once DeMar Pitman approved its exact words.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "label": "The release's merge in the public repository",
+     "url": "https://github.com/DeMEdPit/demarpitman.ai/commit/704d4c2a9e80c56888a167fe2a6bf2a3242de780",
+     "check": {
+      "date": "2026-12-12",
+      "method": "recorded",
+      "how": "Read the public repository's merge commit 704d4c2a9e80c56888a167fe2a6bf2a3242de780, made by the owner's merge of the release's public pull request.",
+      "result": "The commit is on the public main; its time, 06:44 UTC, is the merge's."
+     }
+    }
+   ],
+   "work": "demarpitman-ai",
+   "time": "06:44",
+   "approval": {
+    "release": 5,
+    "date": "2026-12-12",
+    "sha256": "9bdb67de109dc0d83d08c7cf2bd8f392a88610eca0bff58fee7dc6604f071a71",
+    "sha3_512": "67b6f13b632f86d2ab424ffd414855f68a0438c78a09d204c9ed6a1b8fa62cc51259649b1bcb598e0593c91f420e8817e674986192962185ac3d8fd8ba649768"
+   }
+  },
+  {
+   "key": "event:demarpitman-ai-release-2",
+   "id": "demarpitman-ai-release-2",
+   "date": "2026-12-11",
+   "precision": "day",
+   "kind": "released",
+   "text": "Release 002: The Chamber and Perception Chamber Canary marked Live; only those two records were approved again.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "label": "The release's merge in the public repository",
+     "url": "https://github.com/DeMEdPit/demarpitman.ai/commit/13aed57ac63cec5f08b356176818008e242daa2e",
+     "check": {
+      "date": "2026-12-12",
+      "method": "recorded",
+      "how": "Read the public repository's merge commit 13aed57ac63cec5f08b356176818008e242daa2e, made by the owner's merge of the release's public pull request.",
+      "result": "The commit is on the public main; its time, 18:39 UTC, is the merge's."
+     }
+    }
+   ],
+   "work": "demarpitman-ai",
+   "time": "18:39",
+   "approval": {
+    "release": 5,
+    "date": "2026-12-12",
+    "sha256": "c339f5d1b7ecd3337b1502f3618459698aad980957011988f848286ec207f750",
+    "sha3_512": "80c780a2fd6a2753babd1ecf0e87807dba1140fdb84bb02b646fc47eda5bafb886a8dc46501dc42bd5c4279c4ef8852d2d93d8fb496ab734fa0dedeaf9bad7f4"
+   }
+  },
+  {
+   "key": "event:demarpitman-ai-release-3",
+   "id": "demarpitman-ai-release-3",
+   "date": "2026-12-11",
+   "precision": "day",
+   "kind": "released",
+   "text": "Release 003: a colophon in the footer, and links to other websites open in a new tab.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "label": "The release's merge in the public repository",
+     "url": "https://github.com/DeMEdPit/demarpitman.ai/commit/9e06fe14976a861b757d05650b9eab154630f64e",
+     "check": {
+      "date": "2026-12-12",
+      "method": "recorded",
+      "how": "Read the public repository's merge commit 9e06fe14976a861b757d05650b9eab154630f64e, made by the owner's merge of the release's public pull request.",
+      "result": "The commit is on the public main; its time, 22:56 UTC, is the merge's."
+     }
+    }
+   ],
+   "work": "demarpitman-ai",
+   "time": "22:56",
+   "approval": {
+    "release": 5,
+    "date": "2026-12-12",
+    "sha256": "4c3366025505ae75b4810465702f7061c5e831ea4035c581f361568ce5abe01b",
+    "sha3_512": "50b1d5dfb2c187a7b87a9b93ced0a44c343cee237c99b39882527393353bf6fac89078b3cea3d9676f60b229738db2193b0c911b61fb4b3109a107f2ffc84392"
+   }
+  },
+  {
+   "key": "event:demarpitman-ai-release-4",
+   "id": "demarpitman-ai-release-4",
+   "date": "2026-12-12",
+   "precision": "day",
+   "kind": "released",
+   "text": "Release 004: a second fingerprint, SHA3-512, beside the SHA-256 for every record and published site file.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "label": "The release's merge in the public repository",
+     "url": "https://github.com/DeMEdPit/demarpitman.ai/commit/5a8a262f5aeb27af3fdcca6a6fcf5851baba6794",
+     "check": {
+      "date": "2026-12-12",
+      "method": "recorded",
+      "how": "Read the public repository's merge commit 5a8a262f5aeb27af3fdcca6a6fcf5851baba6794, made by the owner's merge of the release's public pull request.",
+      "result": "The commit is on the public main; its time, 13:30 UTC, is the merge's."
+     }
+    }
+   ],
+   "work": "demarpitman-ai",
+   "time": "13:30",
+   "approval": {
+    "release": 5,
+    "date": "2026-12-12",
+    "sha256": "0846e79f722e95bc72c5edd8f8fbd102a309374a4faca3a4b262fb890226ba22",
+    "sha3_512": "55895b4a7d0aa0e5f47765cfc02f3d5c8febd4218986aa3064a878f853a566a8ab11a484cf82885db9b840aa2ec642d22fc7f3525c08e8b29e936e7c8a5cc470"
    }
   },
   {

@@ -223,7 +223,7 @@ pub fn llms_txt(d: &Data) -> String {
             .iter()
             .filter(|e| e.work.as_deref() == Some(&w.id))
             .collect();
-        es.sort_by_key(|e| std::cmp::Reverse(e.when));
+        es.sort_by(|a, b| crate::data::newest_first(a, b));
         for e in es {
             t.push_str(&format!("  - {}\n", entry_line(e)));
         }
@@ -323,6 +323,9 @@ pub fn llms_txt(d: &Data) -> String {
         if let Some(g) = &d.person.github {
             c.push(format!("{}: {g}", ui("contact_github")));
         }
+        if let Some(x) = &d.person.x {
+            c.push(format!("{}: {x}", ui("contact_x")));
+        }
         if !c.is_empty() {
             t.push_str(&format!("{}: {}\n", ui("contact"), c.join(" · ")));
         }
@@ -363,7 +366,7 @@ pub fn feed_xml(d: &Data, updated: Option<&str>) -> String {
         esc(&d.person.name)
     ));
     for e in v.dated() {
-        let when = e.when.map(|w| w.rfc3339()).unwrap_or_default();
+        let when = e.when.map(|w| w.rfc3339_at(e.time.as_deref())).unwrap_or_default();
         let (title, text) = v.log_what(e);
         let heading = match title {
             Some(t) => format!("{t}: {text}"),

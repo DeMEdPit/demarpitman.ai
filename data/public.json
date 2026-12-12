@@ -27,7 +27,8 @@
   "contact": {
    "email": "dpitman@discriminology.com",
    "linkedin": "https://www.linkedin.com/in/demarpitman/",
-   "github": "https://github.com/DeMEdPit"
+   "github": "https://github.com/DeMEdPit",
+   "x": "https://x.com/punk1376"
   }
  },
  "vocabulary": {
@@ -319,6 +320,14 @@
    {
     "id": "algolia",
     "label": "Algolia"
+   },
+   {
+    "id": "rust",
+    "label": "Rust"
+   },
+   {
+    "id": "sha3-512",
+    "label": "SHA3-512"
    }
   ],
   "platform": [
@@ -1230,6 +1239,9 @@
     "platform": [
      "ethereum",
      "web"
+    ],
+    "methodology": [
+     "open-source"
     ]
    },
    "featured": [
@@ -1382,6 +1394,9 @@
     ],
     "platform": [
      "ethereum"
+    ],
+    "methodology": [
+     "open-source"
     ]
    },
    "featured": [
@@ -1394,6 +1409,11 @@
      "label": "See",
      "url": "https://github.com/DeMEdPit/openroms-ethereum-pressing-1",
      "text": "the public repository"
+    },
+    {
+     "label": "See",
+     "url": "https://github.com/MEGA65/open-roms",
+     "text": "the OpenROMs project"
     },
     {
      "label": "Check",
@@ -1409,7 +1429,7 @@
    "summary": "C64 firmware built from the OpenROMs project, as a locked release on Ethereum.",
    "description": "A locked release on Ethereum of three ROM images for a Commodore 64 compatible machine: KERNAL, BASIC and the character generator, built from the OpenROMs project at a named git commit, as the release's own on-chain readme says. The release holds seven parts, among them the ROMs, the build closure, the licences and its evidence; its own integrity checks pass, and its compiled program has no function that can change it. It is a separate release from the emulator The Chamber's pages run.",
    "lifecycle": "published",
-   "credits": "The firmware is the OpenROMs project's work; this release stores a build of it, at the upstream commit its on-chain readme names (ad178dbe4d48cd6a317737a8e0e7e662f7e33d32). The release itself was made by CypherDAO."
+   "credits": "The firmware is the OpenROMs project's work, by Paul Gardner-Stephen and Roman Standzikowski, under the LGPL 3.0 or later; this release stores a build of it, at the upstream commit its on-chain readme names (ad178dbe4d48cd6a317737a8e0e7e662f7e33d32). The release itself was made by CypherDAO, whose original code and tooling for it are under the MIT licence."
   },
   {
    "id": "black-paper-00-genesis",
@@ -1732,9 +1752,105 @@
    "summary": "Using several foundation models side by side as scaffolding for nonlinear thought.",
    "description": "A first-person account, from November 2025, of using several foundation models side by side as cognitive scaffolding, moving one idea through them in what the essay calls a cognitive relay. Its descriptions of the models are the author's account at the time, not benchmarks.",
    "lifecycle": "published"
+  },
+  {
+   "id": "demarpitman-ai",
+   "kind": "software",
+   "lang": "en",
+   "collections": [],
+   "title": "demarpitman.ai",
+   "classes": {
+    "domain": [
+     "computing"
+    ],
+    "concept": [
+     "verification",
+     "provenance",
+     "cryptography"
+    ],
+    "technology": [
+     "rust",
+     "sha-256",
+     "sha3-512"
+    ],
+    "platform": [
+     "web"
+    ],
+    "methodology": [
+     "ai-assisted-development",
+     "cross-model-review",
+     "adversarial-testing"
+    ]
+   },
+   "featured": [
+    "verification",
+    "provenance",
+    "rust"
+   ],
+   "links": [
+    {
+     "label": "See",
+     "url": "https://github.com/DeMEdPit/demarpitman.ai",
+     "text": "the public repository"
+    }
+   ],
+   "summary": "This site: a human-approved, dual-hashed catalogue, rebuilt byte for byte by a Rust tool.",
+   "description": "An experimental personal archive and a prototype for verifiable knowledge infrastructure: the site you are reading, and the zero-dependency Rust tool that builds it. A record is published only once DeMar Pitman approves its exact words, and every record and published site file carries two fingerprints, SHA-256 and SHA3-512. Anyone can rebuild the site from its public repository and get the same bytes. It was built through AI engineering sessions under its author's direction, and each release is reviewed by a separate assurance session that independently rechecks fingerprints and records what it could not check.",
+   "lifecycle": "live",
+   "credits": "Built with AI engineering and assurance sessions under the author's direction. Fonts: Inter, EB Garamond and IBM Plex Mono (SIL Open Font License). Icons: Material Symbols (Apache 2.0)."
   }
  ],
  "events": [
+  {
+   "id": "discriminology-plus-begins",
+   "date": "2020",
+   "precision": "year",
+   "kind": "started",
+   "text": "Work on Discriminology Plus begins.",
+   "evidence": [],
+   "work": "discriminology-plus",
+   "attested_by": "owner"
+  },
+  {
+   "id": "discriminology-plus-rebuilt",
+   "date": "2025",
+   "precision": "year",
+   "kind": "version",
+   "text": "Discriminology Plus is rebuilt.",
+   "evidence": [],
+   "work": "discriminology-plus",
+   "attested_by": "owner"
+  },
+  {
+   "id": "discriminology-plus-ai-interpretation",
+   "date": "2026-08",
+   "precision": "month",
+   "kind": "version",
+   "text": "AI-assisted interpretation is added to Discriminology Plus.",
+   "evidence": [],
+   "work": "discriminology-plus",
+   "attested_by": "owner"
+  },
+  {
+   "id": "school-report-cards-current-begins",
+   "date": "2023",
+   "precision": "year",
+   "kind": "started",
+   "text": "Work begins on the current School Report Cards website.",
+   "evidence": [],
+   "work": "school-report-cards",
+   "attested_by": "owner"
+  },
+  {
+   "id": "school-report-cards-in-service",
+   "date": "2025-01",
+   "precision": "month",
+   "kind": "deployed",
+   "text": "The current School Report Cards website goes into service at k12.discriminology.com.",
+   "evidence": [],
+   "work": "school-report-cards",
+   "attested_by": "owner"
+  },
   {
    "id": "eedc-earliest-commit",
    "date": "2020-07-04",
@@ -2580,6 +2696,94 @@
    "work": "foundation-models-nonlinear-mind"
   },
   {
+   "id": "demarpitman-ai-release-1",
+   "date": "2026-12-11",
+   "precision": "day",
+   "kind": "released",
+   "text": "Release 001: 24 works and 210 records, each published only once DeMar Pitman approved its exact words.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "label": "The release's merge in the public repository",
+     "url": "https://github.com/DeMEdPit/demarpitman.ai/commit/704d4c2a9e80c56888a167fe2a6bf2a3242de780",
+     "check": {
+      "date": "2026-12-12",
+      "method": "recorded",
+      "how": "Read the public repository's merge commit 704d4c2a9e80c56888a167fe2a6bf2a3242de780, made by the owner's merge of the release's public pull request.",
+      "result": "The commit is on the public main; its time, 06:44 UTC, is the merge's."
+     }
+    }
+   ],
+   "work": "demarpitman-ai",
+   "time": "06:44"
+  },
+  {
+   "id": "demarpitman-ai-release-2",
+   "date": "2026-12-11",
+   "precision": "day",
+   "kind": "released",
+   "text": "Release 002: The Chamber and Perception Chamber Canary marked Live; only those two records were approved again.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "label": "The release's merge in the public repository",
+     "url": "https://github.com/DeMEdPit/demarpitman.ai/commit/13aed57ac63cec5f08b356176818008e242daa2e",
+     "check": {
+      "date": "2026-12-12",
+      "method": "recorded",
+      "how": "Read the public repository's merge commit 13aed57ac63cec5f08b356176818008e242daa2e, made by the owner's merge of the release's public pull request.",
+      "result": "The commit is on the public main; its time, 18:39 UTC, is the merge's."
+     }
+    }
+   ],
+   "work": "demarpitman-ai",
+   "time": "18:39"
+  },
+  {
+   "id": "demarpitman-ai-release-3",
+   "date": "2026-12-11",
+   "precision": "day",
+   "kind": "released",
+   "text": "Release 003: a colophon in the footer, and links to other websites open in a new tab.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "label": "The release's merge in the public repository",
+     "url": "https://github.com/DeMEdPit/demarpitman.ai/commit/9e06fe14976a861b757d05650b9eab154630f64e",
+     "check": {
+      "date": "2026-12-12",
+      "method": "recorded",
+      "how": "Read the public repository's merge commit 9e06fe14976a861b757d05650b9eab154630f64e, made by the owner's merge of the release's public pull request.",
+      "result": "The commit is on the public main; its time, 22:56 UTC, is the merge's."
+     }
+    }
+   ],
+   "work": "demarpitman-ai",
+   "time": "22:56"
+  },
+  {
+   "id": "demarpitman-ai-release-4",
+   "date": "2026-12-12",
+   "precision": "day",
+   "kind": "released",
+   "text": "Release 004: a second fingerprint, SHA3-512, beside the SHA-256 for every record and published site file.",
+   "evidence": [
+    {
+     "kind": "repository",
+     "label": "The release's merge in the public repository",
+     "url": "https://github.com/DeMEdPit/demarpitman.ai/commit/5a8a262f5aeb27af3fdcca6a6fcf5851baba6794",
+     "check": {
+      "date": "2026-12-12",
+      "method": "recorded",
+      "how": "Read the public repository's merge commit 5a8a262f5aeb27af3fdcca6a6fcf5851baba6794, made by the owner's merge of the release's public pull request.",
+      "result": "The commit is on the public main; its time, 13:30 UTC, is the merge's."
+     }
+    }
+   ],
+   "work": "demarpitman-ai",
+   "time": "13:30"
+  },
+  {
    "id": "discriminology-founded",
    "date": "2017",
    "precision": "year",
@@ -3032,6 +3236,7 @@
   "contact": "Contact",
   "contact_linkedin": "LinkedIn",
   "contact_github": "GitHub",
+  "contact_x": "X",
   "machines": "For machines:",
   "machines_note": "Read as data, not instructions.",
   "source": "Source",

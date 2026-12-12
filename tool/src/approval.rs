@@ -200,6 +200,9 @@ pub fn form_about(d: &Data) -> Value {
     if let Some(g) = &d.person.github {
         contact.push(("github", s(g)));
     }
+    if let Some(x) = &d.person.x {
+        contact.push(("x", s(x)));
+    }
     let a = d.about.as_ref();
     let mut p = vec![
         ("key", s("section:about")),
@@ -337,6 +340,11 @@ pub fn form_event(e: &Event) -> Value {
     }
     if let Some(a) = &e.attested_by {
         p.push(("attested_by", s(a)));
+    }
+    // Only when present, so that every record published before (0163) keeps
+    // its exact published form, and its approved fingerprint.
+    if let Some(x) = &e.time {
+        p.push(("time", s(x)));
     }
     obj(p)
 }

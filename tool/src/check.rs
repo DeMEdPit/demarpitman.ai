@@ -68,9 +68,22 @@ pub fn release(
     };
     // 0. The checkout and its history
     check_checkout(root, baseline, export, &mut r);
+    questions_kept(root, baseline, &mut r);
 
     let dev = package::load_dev(root)?;
     r.notes.extend(dev.warnings.iter().cloned());
+    // A blocking question stops the release until it is answered (0165).
+    for q in dev
+        .data
+        .questions
+        .iter()
+        .filter(|q| q.disposition == "blocking")
+    {
+        r.failed.push(format!(
+            "question {} is blocking, on {}: {}",
+            q.id, q.about, q.question
+        ));
+    }
     let a = package::assemble(root, &dev)?;
     let b = package::build_package(root)?;
 
@@ -908,6 +921,181 @@ fn git(root: &Path, args: &[&str]) -> Result<String, String> {
     } else {
         Err(text(&o.stderr).trim().to_string())
     }
+}
+
+/// The question register across releases (F6 and the G3 re-review, 0167).
+/// The register at the baseline is read from the baseline's own
+/// data/site.json; if it cannot be read or parsed, that is a failure, never
+/// a quiet skip. A baseline with no register means this release establishes
+/// it: that is said, and there is nothing to preserve. Otherwise every
+/// question there is still here, by its id (answered, withdrawn with its
+/// reason, deferred or open); each change of disposition is reported; and a
+/// question that was blocking becomes non-blocking only with its "reason"
+/// and the owner's decision record, in "decision", which must exist in
+/// decisions/. Nothing else about a question needs approval.
+fn questions_kept(root: &Path, baseline: Option<&str>, r: &mut Report) {
+    let name = baseline.unwrap_or("origin/main");
+    let cannot = |r: &mut Report, why: String| {
+        r.failed.push(format!(
+            "the question register cannot be compared with the baseline {name}: {why}"
+        ))
+    };
+    let Ok(base) = git(
+        root,
+        &[
+            "rev-parse",
+            "--verify",
+            "--quiet",
+            &format!("{name}^{{commit}}"),
+        ],
+    ) else {
+        return cannot(r, "that revision is not here".into());
+    };
+    let old = match git(root, &["show", &format!("{base}:data/site.json")]) {
+        Ok(t) => t,
+        Err(e) => return cannot(r, format!("its data/site.json cannot be read ({e})")),
+    };
+    let old = match crate::json::parse(&old) {
+        Ok(v) => v,
+        Err(e) => return cannot(r, format!("its data/site.json cannot be parsed ({e})")),
+    };
+    let new = match std::fs::read_to_string(root.join("data/site.json")) {
+        Ok(t) => t,
+        Err(e) => {
+            return cannot(
+                r,
+                format!("this checkout's data/site.json cannot be read ({e})"),
+            )
+        }
+    };
+    let new = match crate::json::parse(&new) {
+        Ok(v) => v,
+        Err(e) => {
+            return cannot(
+                r,
+                format!("this checkout's data/site.json cannot be parsed ({e})"),
+            )
+        }
+    };
+    let old = match register(&old) {
+        Ok(Some(q)) => q,
+        Ok(None) => {
+            let n = register(&new).ok().flatten().unwrap_or_default();
+            r.passed.push(format!(
+                "the question register is established in this release: the baseline {name} had none, so no earlier question could be lost ({} recorded now)",
+                n.len()
+            ));
+            r.notes.extend(
+                n.iter()
+                    .map(|q| format!("question {}: new, {}", q.id, q.disposition)),
+            );
+            return;
+        }
+        Err(e) => return cannot(r, format!("its register is not readable: {e}")),
+    };
+    let new = match register(&new) {
+        Ok(Some(q)) => q,
+        Ok(None) => {
+            return r.failed.push(format!(
+                "the question register at the baseline {name} has been removed; it stays, even when empty"
+            ))
+        }
+        Err(e) => return cannot(r, format!("this checkout's register is not readable: {e}")),
+    };
+    let gone: Vec<&str> = old
+        .iter()
+        .filter(|q| !new.iter().any(|n| n.id == q.id))
+        .map(|q| q.id.as_str())
+        .collect();
+    if gone.is_empty() {
+        r.passed.push(format!(
+            "every question in the register at the baseline {name} is still there ({}), answered, withdrawn, deferred or open",
+            old.len()
+        ));
+    } else {
+        r.failed.push(format!(
+            "questions in the register at the baseline {name} were removed instead of answered or withdrawn: {}",
+            gone.join(", ")
+        ));
+    }
+    let decisions: Vec<String> = std::fs::read_dir(root.join("decisions"))
+        .map(|d| {
+            d.filter_map(|e| e.ok()?.file_name().into_string().ok())
+                .collect()
+        })
+        .unwrap_or_default();
+    for q in &new {
+        let Some(was) = old.iter().find(|o| o.id == q.id) else {
+            r.notes
+                .push(format!("question {}: new, {}", q.id, q.disposition));
+            continue;
+        };
+        if was.disposition == q.disposition {
+            continue;
+        }
+        r.notes.push(format!(
+            "question {}: {} \u{2192} {}",
+            q.id, was.disposition, q.disposition
+        ));
+        if was.disposition == "blocking" && q.disposition != "blocking" {
+            let recorded = q.decision.as_deref().filter(|d| {
+                d.len() == 4
+                    && d.bytes().all(|b| b.is_ascii_digit())
+                    && decisions
+                        .iter()
+                        .any(|f| f.starts_with(&format!("{d}-")) && f.ends_with(".md"))
+            });
+            match (q.reason.as_deref(), recorded) {
+                (Some(why), Some(d)) => r.passed.push(format!(
+                    "question {}: no longer blocking, by the owner's decision {d}: {why}",
+                    q.id
+                )),
+                _ => r.failed.push(format!(
+                    "question {} was blocking at the baseline {name} and is now {}: a block is lifted only with its \"reason\" and the owner's decision record in \"decision\" (for example \"0168\", a record in decisions/)",
+                    q.id, q.disposition
+                )),
+            }
+        }
+    }
+}
+
+/// One question as the register comparison reads it.
+#[derive(Default)]
+struct Asked {
+    id: String,
+    disposition: String,
+    reason: Option<String>,
+    decision: Option<String>,
+}
+
+/// The register in one data file: absent (None), or every question with an
+/// id. A register that is not a list, or a question with no id, is an error.
+fn register(v: &crate::json::Value) -> Result<Option<Vec<Asked>>, String> {
+    let Some(q) = v.get("open_questions") else {
+        return Ok(None);
+    };
+    let Some(a) = q.as_arr() else {
+        return Err("\"open_questions\" is not a list".into());
+    };
+    let text = |q: &crate::json::Value, k: &str| {
+        q.get(k)
+            .and_then(|x| x.as_str())
+            .map(str::trim)
+            .filter(|x| !x.is_empty())
+            .map(String::from)
+    };
+    a.iter()
+        .enumerate()
+        .map(|(i, q)| {
+            Ok(Asked {
+                id: text(q, "id").ok_or(format!("question {i} has no id"))?,
+                disposition: text(q, "disposition").unwrap_or_else(|| "(none)".into()),
+                reason: text(q, "reason"),
+                decision: text(q, "decision"),
+            })
+        })
+        .collect::<Result<Vec<_>, String>>()
+        .map(Some)
 }
 
 /// Check 0, the release checkout (Assurance review 01, F03). Its commit is named;

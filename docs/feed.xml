@@ -8,6 +8,34 @@
 <updated>2026-12-12T00:00:00Z</updated>
 <author><name>DeMar Pitman</name></author>
 <entry>
+<title>demarpitman.ai: Release 004: a second fingerprint, SHA3-512, beside the SHA-256 for every record and published site file.</title>
+<id>https://demarpitman.ai/#e-demarpitman-ai-release-4</id>
+<link rel="alternate" href="https://demarpitman.ai/w/demarpitman-ai/"/>
+<updated>2026-12-12T13:30:00Z</updated>
+<content type="text">Release 004: a second fingerprint, SHA3-512, beside the SHA-256 for every record and published site file. (12 Dec 2026)</content>
+</entry>
+<entry>
+<title>demarpitman.ai: Release 003: a colophon in the footer, and links to other websites open in a new tab.</title>
+<id>https://demarpitman.ai/#e-demarpitman-ai-release-3</id>
+<link rel="alternate" href="https://demarpitman.ai/w/demarpitman-ai/"/>
+<updated>2026-12-11T22:56:00Z</updated>
+<content type="text">Release 003: a colophon in the footer, and links to other websites open in a new tab. (11 Dec 2026)</content>
+</entry>
+<entry>
+<title>demarpitman.ai: Release 002: The Chamber and Perception Chamber Canary marked Live; only those two records were approved again.</title>
+<id>https://demarpitman.ai/#e-demarpitman-ai-release-2</id>
+<link rel="alternate" href="https://demarpitman.ai/w/demarpitman-ai/"/>
+<updated>2026-12-11T18:39:00Z</updated>
+<content type="text">Release 002: The Chamber and Perception Chamber Canary marked Live; only those two records were approved again. (11 Dec 2026)</content>
+</entry>
+<entry>
+<title>demarpitman.ai: Release 001: 24 works and 210 records, each published only once DeMar Pitman approved its exact words.</title>
+<id>https://demarpitman.ai/#e-demarpitman-ai-release-1</id>
+<link rel="alternate" href="https://demarpitman.ai/w/demarpitman-ai/"/>
+<updated>2026-12-11T06:44:00Z</updated>
+<content type="text">Release 001: 24 works and 210 records, each published only once DeMar Pitman approved its exact words. (11 Dec 2026)</content>
+</entry>
+<entry>
 <title>Record contract and checker: Public preview Release 1 of the AEIIEA record contract 0.3.0, offline checker 0.7.0 and 231 conformance cases.</title>
 <id>https://demarpitman.ai/#e-record-contract-public-release-1</id>
 <link rel="alternate" href="https://demarpitman.ai/w/record-contract/"/>
@@ -183,6 +211,14 @@
 <content type="text">The Tony: Born for Adventure demo token was deployed to Ethereum on 28 August 2026 (UTC). (28 Aug 2026)</content>
 </entry>
 <entry>
+<title>Discriminology Plus: AI-assisted interpretation is added to Discriminology Plus.</title>
+<id>https://demarpitman.ai/#e-discriminology-plus-ai-interpretation</id>
+<link rel="alternate" href="https://demarpitman.ai/w/discriminology-plus/"/>
+<updated>2026-08-01T00:00:00Z</updated>
+<category term="Discriminology"/>
+<content type="text">AI-assisted interpretation is added to Discriminology Plus. (Aug 2026)</content>
+</entry>
+<entry>
 <title>Toward a Shared Language for On-Chain Art: The supplied working draft carries version 0.1 and an August 2026 date.</title>
 <id>https://demarpitman.ai/#e-taxonomy-v0-1</id>
 <link rel="alternate" href="https://demarpitman.ai/w/taxonomy/"/>
@@ -199,17 +235,17 @@
 <content type="text">The earliest record in the public archive carries this date. (20 Mar 2026)</content>
 </entry>
 <entry>
-<title>Epistemic Engine: The essay&#39;s page on aeiiea.org was last changed on this day, by the page&#39;s own data.</title>
-<id>https://demarpitman.ai/#e-epistemic-engine-page-dated</id>
-<link rel="alternate" href="https://demarpitman.ai/w/epistemic-engine/"/>
+<title>Chaos Engineering: The essay&#39;s page on aeiiea.org was last changed on this day, by the page&#39;s own data.</title>
+<id>https://demarpitman.ai/#e-chaos-engineering-page-dated</id>
+<link rel="alternate" href="https://demarpitman.ai/w/chaos-engineering/"/>
 <updated>2026-02-28T00:00:00Z</updated>
 <category term="AEIIEA"/>
 <content type="text">The essay&#39;s page on aeiiea.org was last changed on this day, by the page&#39;s own data. (28 Feb 2026)</content>
 </entry>
 <entry>
-<title>Chaos Engineering: The essay&#39;s page on aeiiea.org was last changed on this day, by the page&#39;s own data.</title>
-<id>https://demarpitman.ai/#e-chaos-engineering-page-dated</id>
-<link rel="alternate" href="https://demarpitman.ai/w/chaos-engineering/"/>
+<title>Epistemic Engine: The essay&#39;s page on aeiiea.org was last changed on this day, by the page&#39;s own data.</title>
+<id>https://demarpitman.ai/#e-epistemic-engine-page-dated</id>
+<link rel="alternate" href="https://demarpitman.ai/w/epistemic-engine/"/>
 <updated>2026-02-28T00:00:00Z</updated>
 <category term="AEIIEA"/>
 <content type="text">The essay&#39;s page on aeiiea.org was last changed on this day, by the page&#39;s own data. (28 Feb 2026)</content>
@@ -278,12 +314,28 @@
 <content type="text">Published on LinkedIn. (25 Nov 2025)</content>
 </entry>
 <entry>
+<title>School Report Cards: The current School Report Cards website goes into service at k12.discriminology.com.</title>
+<id>https://demarpitman.ai/#e-school-report-cards-in-service</id>
+<link rel="alternate" href="https://demarpitman.ai/w/school-report-cards/"/>
+<updated>2025-01-01T00:00:00Z</updated>
+<category term="Discriminology"/>
+<content type="text">The current School Report Cards website goes into service at k12.discriminology.com. (Jan 2025)</content>
+</entry>
+<entry>
 <title>AEIIEA begins, as a Discriminology research initiative.</title>
 <id>https://demarpitman.ai/#e-aeiiea-begins</id>
 <link rel="alternate" href="https://demarpitman.ai/#e-aeiiea-begins"/>
 <updated>2025-01-01T00:00:00Z</updated>
 <category term="AEIIEA"/>
 <content type="text">AEIIEA begins, as a Discriminology research initiative. (2025)</content>
+</entry>
+<entry>
+<title>Discriminology Plus is rebuilt.</title>
+<id>https://demarpitman.ai/#e-discriminology-plus-rebuilt</id>
+<link rel="alternate" href="https://demarpitman.ai/w/discriminology-plus/"/>
+<updated>2025-01-01T00:00:00Z</updated>
+<category term="Discriminology"/>
+<content type="text">Discriminology Plus is rebuilt. (2025)</content>
 </entry>
 <entry>
 <title>Accelerationism, Racial Equity, and the Need for Thoughtful Technological Progress: Published on LinkedIn.</title>
@@ -306,6 +358,14 @@
 <link rel="alternate" href="https://demarpitman.ai/w/unseen-rhythms/"/>
 <updated>2023-10-28T00:00:00Z</updated>
 <content type="text">Published on LinkedIn. (28 Oct 2023)</content>
+</entry>
+<entry>
+<title>School Report Cards: Work begins on the current School Report Cards website.</title>
+<id>https://demarpitman.ai/#e-school-report-cards-current-begins</id>
+<link rel="alternate" href="https://demarpitman.ai/w/school-report-cards/"/>
+<updated>2023-01-01T00:00:00Z</updated>
+<category term="Discriminology"/>
+<content type="text">Work begins on the current School Report Cards website. (2023)</content>
 </entry>
 <entry>
 <title>Educational Equity Data Commons: The latest change in the public repository carries this date.</title>
@@ -354,6 +414,14 @@
 <updated>2020-01-01T00:00:00Z</updated>
 <category term="CypherDAO"/>
 <content type="text">CypherDAO begins. (2020)</content>
+</entry>
+<entry>
+<title>Discriminology Plus: Work on Discriminology Plus begins.</title>
+<id>https://demarpitman.ai/#e-discriminology-plus-begins</id>
+<link rel="alternate" href="https://demarpitman.ai/w/discriminology-plus/"/>
+<updated>2020-01-01T00:00:00Z</updated>
+<category term="Discriminology"/>
+<content type="text">Work on Discriminology Plus begins. (2020)</content>
 </entry>
 <entry>
 <title>Mic publishes a profile of Discriminology, describing a site in beta for looking up school discipline rates by race and gender.</title>
