@@ -31,6 +31,7 @@ pub fn works_json(d: &Data, units: &[Unit], updated: Option<&str>) -> String {
                             ("release", Value::int(*release)),
                             ("date", s(date)),
                             ("sha256", s(&u.sha)),
+                            ("sha3_512", s(&u.sha3)),
                         ]),
                         _ => Value::Null,
                     };
@@ -41,7 +42,7 @@ pub fn works_json(d: &Data, units: &[Unit], updated: Option<&str>) -> String {
         )
     };
     let top = obj(vec![
-        ("format", s("demarpitman.ai works.json, version 2")),
+        ("format", s("demarpitman.ai works.json, version 3")),
         ("note", s(d.ui.get("machines_note"))),
         ("site", s(&d.site.url)),
         ("source", s(&d.site.source)),
@@ -52,7 +53,8 @@ pub fn works_json(d: &Data, units: &[Unit], updated: Option<&str>) -> String {
             s("Each record's approval.sha256 is the SHA-256 of that record with its approval field removed \
 (keeping key and every other field, and facet for a term), written as JSON with no spaces or line breaks, \
 object keys sorted by their UTF-8 bytes, and only quotation marks, backslashes and control characters escaped. \
-The rule and the build tool that applies it are in the source repository."),
+Its approval.sha3_512 is the SHA3-512 of the same bytes: a second fingerprint, from another family. \
+The owner's approval is of the sha256. The rule and the build tool that applies it are in the source repository."),
         ),
         ("sections", group("section:")),
         ("vocabulary", group("term:")),

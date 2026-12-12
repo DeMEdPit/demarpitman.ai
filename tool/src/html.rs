@@ -1763,8 +1763,9 @@ impl<'a> View<'a> {
     }
 
     /// Where the work's record came from: the release that approved it, its
-    /// date and the record's full SHA-256 fingerprint, with the record itself
-    /// beside the page (`record.json`, whose SHA-256 is that fingerprint).
+    /// date and the record's two full fingerprints, SHA-256 and then SHA3-512
+    /// (0148), with the record itself beside the page (`record.json`, whose
+    /// SHA-256 and SHA3-512 are those fingerprints).
     /// The history entries are records of their own, with their fingerprints
     /// in works.json. `here` is the path from the page to the work's folder.
     fn provenance(&self, w: &Work, p: &str, here: &str) -> String {
@@ -1784,21 +1785,25 @@ impl<'a> View<'a> {
             State::Waiting if self.preview => "<p class=\"wh\">[draft: not approved yet. The fingerprint is of the words as they stand now]</p>\n".to_string(),
             _ => return String::new(),
         };
-        // A line may break only between groups of 16 characters, so the
-        // fingerprint shows as two rows of 32 (or four of 16 where the column
-        // is narrower), never with one stray character. <wbr> adds nothing to
-        // the text: a copy is still the 64 characters, and a screen reader
-        // reads it as one.
-        let sha = u
-            .sha
-            .as_bytes()
-            .chunks(16)
-            .map(|c| esc(&String::from_utf8_lossy(c)))
-            .collect::<Vec<_>>()
-            .join("<wbr>");
+        // A line may break only between groups of 16 characters, so a
+        // fingerprint shows in rows of 32 (or 16 where the column is
+        // narrower), never with one stray character: two rows for the
+        // SHA-256, four for the SHA3-512 (0087, 0148). <wbr> adds nothing to
+        // the text: a copy is still the whole fingerprint, and a screen
+        // reader reads it as one.
+        let rows = |hex: &str, label: &str| {
+            let groups = hex
+                .as_bytes()
+                .chunks(16)
+                .map(|c| esc(&String::from_utf8_lossy(c)))
+                .collect::<Vec<_>>()
+                .join("<wbr>");
+            format!("<p class=\"fp\"><span class=\"fl\">{label}</span> <code>{groups}</code></p>\n")
+        };
         let body = format!(
-            "{status}<p class=\"fp\"><span class=\"fl\">{}</span> <code>{sha}</code></p>\n<p class=\"files\"><a href=\"{here}record.json\">{}</a> · <a href=\"{p}works.json\">{}</a></p>\n",
-            self.ui("fingerprint"),
+            "{status}{}{}<p class=\"files\"><a href=\"{here}record.json\">{}</a> · <a href=\"{p}works.json\">{}</a></p>\n",
+            rows(&u.sha, &self.ui("fingerprint")),
+            rows(&u.sha3, &self.ui("fingerprint_sha3")),
             self.ui("record_file"),
             self.ui("all_records")
         );

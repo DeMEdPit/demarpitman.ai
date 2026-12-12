@@ -291,6 +291,7 @@ pub const INTERFACE_KEYS: &[&str] = &[
     "provenance",
     "approved_in",
     "fingerprint",
+    "fingerprint_sha3",
     "record_file",
     "all_records",
     "open_work",

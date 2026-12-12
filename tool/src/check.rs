@@ -6,9 +6,10 @@
 //!      An export must also be built from a commit on main.
 //!   1. Two builds are byte-identical.
 //!   2. Rebuilding from the public dataset alone reproduces docs/ exactly.
-//!   3. SHA256SUMS lists every published file exactly once, with its
-//!      fingerprint (and agrees with the system's sha256sum, when it is
-//!      installed).
+//!   3. SHA256SUMS and SHA3-512SUMS (0148) each list every published file
+//!      exactly once, with its fingerprint (and agree with an independent
+//!      implementation when one is installed: the system's sha256sum, and
+//!      Python's hashlib for SHA3-512).
 //!   4. Nothing loads from another site, and the security policy is intact.
 //!   5. Every link is well formed; every internal link and anchor resolves.
 //!   6. The package holds exactly the files on the export allow-list.
@@ -37,6 +38,7 @@
 use crate::html::CSP;
 use crate::package::{self, Dev, Package};
 use crate::sha256;
+use crate::verify::Method;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -303,10 +305,11 @@ pub(crate) fn private_terms(root: &Path) -> Result<Vec<String>, String> {
 /// 01, F04): the fixed files and every file on the tool's export list must
 /// be there, and nothing else but the site's own pages and files in docs/.
 fn check_boundary(a: &Package, r: &mut Report) {
-    const EXACT: [&str; 8] = [
+    const EXACT: [&str; 9] = [
         "README.md",
         ".gitignore",
         "SHA256SUMS",
+        "SHA3-512SUMS",
         "rust-toolchain.toml",
         "data/public.json",
         "data/release.json",
@@ -503,46 +506,50 @@ fn has_word(hay: &str, w: &str) -> bool {
     false
 }
 
-/// SHA256SUMS must name every published file exactly once, with its
-/// fingerprint, and nothing else (Assurance review 01, F05). It is read by
-/// the same strict reader as `site verify`: a duplicate, a malformed line or
-/// an unexpected path fails.
+/// Each checksum list, SHA256SUMS and SHA3-512SUMS (0148), must name every
+/// published file exactly once, with its fingerprint, and nothing else
+/// (Assurance review 01, F05). Each is read by the same strict reader as
+/// `site verify`: a duplicate, a malformed line or an unexpected path fails.
 fn check_sums(a: &Package, dir: &Path, r: &mut Report) {
-    let Some((_, sums)) = a.files.iter().find(|(p, _)| p == "SHA256SUMS") else {
-        r.failed.push("SHA256SUMS is missing".into());
-        return;
-    };
     let docs: Vec<(&str, &[u8])> = a
         .files
         .iter()
         .filter_map(|(p, b)| p.strip_prefix("docs/").map(|q| (q, b.as_slice())))
         .collect();
-    match crate::verify::parse_sums(&text(sums)) {
-        Err(e) => r.failed.push(e),
-        Ok(list) => {
-            let mut problems = Vec::new();
-            for (h, p) in &list {
-                match docs.iter().find(|(q, _)| q == p) {
-                    Some((_, b)) if sha256::hex(b) == *h => {}
-                    Some(_) => problems.push(format!("{p}: the fingerprint does not match")),
-                    None => problems.push(format!("{p}: listed, but not a published file")),
-                }
-            }
-            for (q, _) in &docs {
-                if !list.iter().any(|(_, p)| p == q) {
-                    problems.push(format!("{q}: published, but not listed"));
-                }
-            }
-            if problems.is_empty() {
-                r.passed.push(format!(
-                    "SHA256SUMS lists every published file exactly once, with its fingerprint ({} files)",
-                    list.len()
-                ));
-            } else {
-                r.failed
-                    .push(format!("SHA256SUMS: {}", problems.join("; ")));
-            }
+    for m in Method::ALL {
+        let name = m.list();
+        let Some((_, sums)) = a.files.iter().find(|(p, _)| p == name) else {
+            r.failed.push(format!("{name} is missing"));
+            continue;
+        };
+        // One rule for the package here and the rebuilt site in `site
+        // rebuild` (G3 F3): crate::verify::judge.
+        match crate::verify::judge(m, &text(sums), &docs) {
+            Ok(n) => r.passed.push(format!(
+                "{name} lists every published file exactly once, with its fingerprint ({n} files)"
+            )),
+            Err(e) => r.failed.push(e),
         }
+    }
+    // An independent cross-check of SHA3-512SUMS: Python's hashlib, not this
+    // tool's own SHA3-512.
+    const SHA3_CHECK: &str = "import hashlib\nbad=[]\nfor l in open('../SHA3-512SUMS'):\n h,p=l.rstrip('\\n').split('  ',1)\n if hashlib.sha3_512(open(p,'rb').read()).hexdigest()!=h: bad.append(p)\nprint(' '.join(bad))\nraise SystemExit(1 if bad else 0)\n";
+    match Command::new("python3")
+        .args(["-I", "-c", SHA3_CHECK])
+        .current_dir(dir.join("docs"))
+        .output()
+    {
+        Ok(o) if o.status.success() => r
+            .passed
+            .push("Python's hashlib agrees with every SHA3-512 fingerprint".into()),
+        Ok(o) => r.failed.push(format!(
+            "Python's hashlib disagrees with SHA3-512SUMS: {}{}",
+            text(&o.stdout).trim(),
+            text(&o.stderr).trim()
+        )),
+        Err(_) => r
+            .notes
+            .push("python3 is not installed here; the SHA3-512 cross-check was skipped".into()),
     }
     match Command::new("sha256sum")
         .arg("-c")

@@ -10,6 +10,7 @@ use crate::html::{File, View};
 use crate::json;
 use crate::machine;
 use crate::sha256;
+use crate::verify::Method;
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -100,6 +101,7 @@ pub const TOOL_FILES: &[(&str, Option<&str>)] = &[
     ("src/package.rs", None),
     ("src/review.rs", None),
     ("src/sha256.rs", None),
+    ("src/sha3.rs", None),
     ("src/verify.rs", None),
 ];
 
@@ -340,6 +342,13 @@ pub fn from_public(public_json: &str, release_json: &str) -> Result<Vec<Bytes>, 
         ));
     }
     let published = approval::published(&units);
+    // Every fingerprint the manifest gives, the SHA3-512 included (0148),
+    // must be the one its record gives now: the manifest must be exactly
+    // what the records and their releases produce.
+    let expected = json::pretty(&approval::release_public(&units, &published, &manifests));
+    if expected != release_json {
+        return Err("data/release.json is not exactly what the records and their releases give: a fingerprint, a release or a date differs".into());
+    }
     let unpublished: Vec<&str> = units
         .iter()
         .filter(|u| !published.contains(&u.key))
@@ -506,8 +515,21 @@ working repository; nothing here is edited by hand.
 | `data/release.json` | Which release approved each record, with each record's fingerprint |
 | `tool/` | The build tool: Rust, standard library only, no outside libraries. Here it rebuilds and verifies; its own tests stay with the private working repository |
 | `SHA256SUMS` | The SHA-256 fingerprint of every file in `docs/` |
+| `SHA3-512SUMS` | The SHA3-512 fingerprint of every file in `docs/`: a second fingerprint, from a different construction |
 
-Git's own identifiers here are SHA-1; the site's checks use SHA-256 and do not depend on them.
+Git's own identifiers here are SHA-1; the site's checks use SHA-256 and SHA3-512 and do not depend on them.
+
+Every published record, and every file of the site in `docs/`, has two fingerprints: SHA-256 (from the
+SHA-2 family, a chain of compressed blocks) and SHA3-512 (from the SHA-3 family, a sponge over the Keccak
+permutation). The two checksum lists cover exactly the files in `docs/`. They do not list themselves, or
+the rest of this repository: the tool, the data and this README. The release's complete file inventory,
+the SHA-256 of every file here, is a separate record, checked before each publication.
+
+Different constructions reduce the risk of a weakness shared by design. Neither removes shared risks in
+how the tool is written, in how a record is written out before it is fingerprinted, in knowing who
+published it, or in trusting the approval. The owner's approval of each record is of its SHA-256; its
+SHA3-512 is taken of exactly the same bytes and published beside it, derived rather than separately
+approved.
 
 ## Rebuild it yourself
 
@@ -518,8 +540,21 @@ cargo run --release --manifest-path tool/Cargo.toml -- rebuild .
 cd rebuilt && sha256sum -c ../SHA256SUMS
 ```
 
-The first command builds the site again from `data/` into `rebuilt/` and says whether it matches `docs/`.
-The second checks every file against the published fingerprints. Every line should end in `OK`.
+The first command builds the site again from `data/` into `rebuilt/`, says whether it matches `docs/`,
+and checks that `SHA256SUMS` and `SHA3-512SUMS` each list every rebuilt file exactly once, with its
+fingerprint. It ends with an error if anything differs, or if either list is missing or wrong.
+The second checks every file against the SHA-256 list with a separate tool. Every line should end in `OK`.
+
+Then, still in `rebuilt/`, check the SHA3-512 list with Python's own SHA3-512 (or `openssl dgst -sha3-512`
+on each file):
+
+```
+python3 -c \"import hashlib,sys; bad=[p for h,p in (l.rstrip('\\n').split('  ',1) for l in open('../SHA3-512SUMS')) if hashlib.sha3_512(open(p,'rb').read()).hexdigest()!=h]; print('\\n'.join(bad) or 'All OK'); sys.exit(1 if bad else 0)\"
+```
+
+It prints `All OK`, or the files that differ and then ends with an error status. It checks each line of
+the list against its file; it is a cross-check, not the complete check. That both lists name exactly the
+same files, and every file of the site, is checked by the rebuild above and by `verify` below.
 
 ## Check the live site
 
@@ -527,10 +562,12 @@ The second checks every file against the published fingerprints. Every line shou
 cargo run --release --manifest-path tool/Cargo.toml -- verify {URL}
 ```
 
-This downloads every file listed in `SHA256SUMS` from the live site and compares each with its
-fingerprint. It needs `curl`. Every file should match. It checks the files the list names; it
-cannot find other files a host may also serve. Use the `SHA256SUMS` in this repository, never
-one downloaded from the site being checked.
+This downloads every file listed in `SHA256SUMS` from the live site and compares each with both of
+its fingerprints, from `SHA256SUMS` and `SHA3-512SUMS`. Both lists are required, and must name the same
+files. It needs `curl`. Every file should match. It checks the files the lists name; it cannot find
+other files a host may also serve. Use the lists in this repository, never ones downloaded from the
+site being checked. A release from before the second fingerprint has only `SHA256SUMS`: check it with
+that release's own tool, or add `--legacy-sha256-only`, which checks SHA-256 alone and says so.
 
 ## Check a single record
 
@@ -547,12 +584,15 @@ How I build and About). To recompute a record's fingerprint:
    character is written as itself, in UTF-8.
 4. Take the SHA-256 of those bytes. It should equal the record's `approval.sha256`, and its
    `sha256` in `data/release.json`.
+5. Take the SHA3-512 of the same bytes. It should equal the record's `approval.sha3_512`, and its
+   `sha3_512` in `data/release.json`.
 
 Each work's record is also served in exactly that form beside its page, as `w/<id>/record.json`.
-Its SHA-256 is the fingerprint shown on the page:
+Its SHA-256 and SHA3-512 are the two fingerprints shown on the page:
 
 ```
 sha256sum docs/w/an-example-work/record.json
+openssl dgst -sha3-512 docs/w/an-example-work/record.json
 ```
 
 This shows that the published records agree with the fingerprints published with them. It does
@@ -585,12 +625,14 @@ pub fn assemble(root: &Path, dev: &Dev) -> Result<Package, String> {
     let site = from_public(&public_json, &release_json)?;
 
     let mut files: Vec<(String, Vec<u8>)> = Vec::new();
-    let mut sums = String::new();
     for (p, body) in &site {
-        sums.push_str(&format!("{}  {p}\n", sha256::hex(body)));
         files.push((format!("docs/{p}"), body.clone()));
     }
-    files.push(("SHA256SUMS".into(), sums.into_bytes()));
+    // One checksum list per fingerprint method (decision 0148), each in the
+    // form `sha256sum` writes.
+    for m in Method::ALL {
+        files.push((m.list().into(), sums(m, &site).into_bytes()));
+    }
     files.push(("data/public.json".into(), public_json.into_bytes()));
     files.push(("data/release.json".into(), release_json.into_bytes()));
     files.push(("README.md".into(), readme(&dev.data.site.url).into_bytes()));
@@ -612,6 +654,13 @@ pub fn assemble(root: &Path, dev: &Dev) -> Result<Package, String> {
         published: published.len(),
         total: dev.units.len(),
     })
+}
+
+/// A checksum list of the site's files, one "fingerprint  path" per line.
+pub fn sums(m: Method, site: &[Bytes]) -> String {
+    site.iter()
+        .map(|(p, body)| format!("{}  {p}\n", m.hex(body)))
+        .collect()
 }
 
 fn read(root: &Path, rel: &str) -> Result<Vec<u8>, String> {
@@ -772,6 +821,35 @@ pub fn promote(staged: &Path, dest: &Path, files: &[Bytes]) -> Result<(), String
             dest.display()
         )
     })
+}
+
+/// Both checksum lists of a package, judged against the rebuilt site (G3
+/// F3): each must be there, well formed, and name every rebuilt file
+/// exactly once with its fingerprint, and nothing else. The same rule as
+/// `site check` (crate::verify::judge). Returns what each list covers, or
+/// every problem.
+pub fn check_lists(pkg: &Path, site: &[Bytes]) -> Result<Vec<String>, Vec<String>> {
+    let files: Vec<(&str, &[u8])> = site.iter().map(|(p, b)| (p.as_str(), b.as_slice())).collect();
+    let mut ok = Vec::new();
+    let mut problems = Vec::new();
+    for m in Method::ALL {
+        let name = m.list();
+        match fs::read_to_string(pkg.join(name)) {
+            Err(_) => problems.push(format!("{name} is missing")),
+            Ok(text) => match crate::verify::judge(m, &text, &files) {
+                Ok(n) => ok.push(format!(
+                    "{name} lists every rebuilt file exactly once, with its {} fingerprint ({n} files)",
+                    m.name()
+                )),
+                Err(e) => problems.push(e),
+            },
+        }
+    }
+    if problems.is_empty() {
+        Ok(ok)
+    } else {
+        Err(problems)
+    }
 }
 
 /// Rebuilds the site from a publication package and compares it with docs/.
