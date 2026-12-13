@@ -342,8 +342,39 @@ fn check_boundary(a: &Package, r: &mut Report) {
         .chain(package::TOOL_FILES.iter().map(|(p, _)| format!("tool/{p}")))
         .chain(package::IDENTITY.iter().map(|(n, _)| format!("docs/{n}")))
         .collect();
+    // From release 6 (the approval rules, version 2): the original manifests,
+    // releases/NNNN.json, and the rules themselves, APPROVAL-RULES.md.
+    // A package is under version 2 only if it holds a manifest numbered 6 or
+    // more; a manifest planted in an earlier edition's package is refused.
+    let v2 = a.files.iter().any(|(p, _)| {
+        p.strip_prefix("releases/")
+            .and_then(crate::rules::manifest_number)
+            .is_some_and(|n| n >= crate::rules::CUTOVER)
+    });
+    // And the verification folder: its own list and exactly the files it names.
+    let verification: Vec<String> = if v2 {
+        let list = a
+            .files
+            .iter()
+            .find(|(p, _)| p == "verification/SHA256SUMS")
+            .map(|(_, b)| String::from_utf8_lossy(b).to_string())
+            .unwrap_or_default();
+        std::iter::once("verification/SHA256SUMS".to_string())
+            .chain(list.lines().filter_map(|l| l.split_once("  ").map(|(_, p)| format!("verification/{p}"))))
+            .collect()
+    } else {
+        Vec::new()
+    };
+    let required: Vec<String> = required
+        .into_iter()
+        .chain(v2.then(|| "APPROVAL-RULES.md".to_string()))
+        .chain(verification)
+        .collect();
     let allowed = |p: &str| {
         if required.iter().any(|q| q == p) || SITE_EXTRA.contains(&p) {
+            return true;
+        }
+        if v2 && p.strip_prefix("releases/").is_some_and(|n| crate::rules::manifest_number(n).is_some()) {
             return true;
         }
         if p.split('/')

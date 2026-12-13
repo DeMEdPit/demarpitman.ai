@@ -1,0 +1,71 @@
+{
+ "release": 5,
+ "date": "2026-12-12",
+ "note": "Proposed by a session. Merging this file into main is the owner's approval of exactly these records, at exactly these fingerprints. Any later change to a record's words needs a new release.",
+ "items": [
+  {
+   "key": "section:interface",
+   "sha256": "2e8701f50255186abb53678011a499ea5f40d4a4eadd315aa465ae4aaa379fc2"
+  },
+  {
+   "key": "section:about",
+   "sha256": "5fa7300ad3323bd730e63449b3ea0f13b7303f88a4f52a4ab714850f83cf939e"
+  },
+  {
+   "key": "term:technology:rust",
+   "sha256": "affb272dfd4239f009f2234373ce96d0f17b2ea2cf94087128166a28613b34d1"
+  },
+  {
+   "key": "term:technology:sha3-512",
+   "sha256": "269e8bfece0c61aa029ecc647cb3b3d08b1c1869ef86ebd8a5e9db3af22454d5"
+  },
+  {
+   "key": "event:discriminology-plus-begins",
+   "sha256": "ae909975883fabe80b05e606aafafaef8464c73b0344a0eaead535054318ce19"
+  },
+  {
+   "key": "event:discriminology-plus-rebuilt",
+   "sha256": "f4db33fabd3041c0f65d4cff84f32064ee71f07556d339a5b8d35a5cd8f60993"
+  },
+  {
+   "key": "event:discriminology-plus-ai-interpretation",
+   "sha256": "66fba5eb2ee15304f1222c63bc2fb0287684bcb7ef4c67edf13cf63a57f7732c"
+  },
+  {
+   "key": "event:school-report-cards-current-begins",
+   "sha256": "2d281660018810d695142480273e5cdc3494028612a4a761a19c51f77af6b716"
+  },
+  {
+   "key": "event:school-report-cards-in-service",
+   "sha256": "41475384d777ebea25cfc9c6d8988d41fe58799c9e1a8b3e239902f1d74c2e94"
+  },
+  {
+   "key": "work:the-chamber",
+   "sha256": "98d2dbb62c282bec12036e7d5c4d8c63b195fd7330b27fe0e87ff709077718fa"
+  },
+  {
+   "key": "work:openroms-pressing-1",
+   "sha256": "fd93b728284efba16c2c9f69437ca5530dd7ccfe51f924f92346caf17288ffad"
+  },
+  {
+   "key": "work:demarpitman-ai",
+   "sha256": "e9223c607be189a3106b1e4c82415acb61d31d93ac7cb142ba7050fe5c628144"
+  },
+  {
+   "key": "event:demarpitman-ai-release-1",
+   "sha256": "9bdb67de109dc0d83d08c7cf2bd8f392a88610eca0bff58fee7dc6604f071a71"
+  },
+  {
+   "key": "event:demarpitman-ai-release-2",
+   "sha256": "c339f5d1b7ecd3337b1502f3618459698aad980957011988f848286ec207f750"
+  },
+  {
+   "key": "event:demarpitman-ai-release-3",
+   "sha256": "4c3366025505ae75b4810465702f7061c5e831ea4035c581f361568ce5abe01b"
+  },
+  {
+   "key": "event:demarpitman-ai-release-4",
+   "sha256": "0846e79f722e95bc72c5edd8f8fbd102a309374a4faca3a4b262fb890226ba22"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "release": 2,
+ "date": "2026-12-11",
+ "note": "Proposed by a session. Merging this file into main is the owner's approval of exactly these records, at exactly these fingerprints. Any later change to a record's words needs a new release.",
+ "items": [
+  {
+   "key": "work:the-chamber",
+   "sha256": "b3403cc12fed62c735e3213ad83716c64e6fb3108c9bda8af39cc1fa6796a293"
+  },
+  {
+   "key": "work:perception-chamber",
+   "sha256": "621d442254df63123cecb971d96e815e776bea4ebcf00116bac38fcd8d08b6f9"
+  }
+ ]
+}

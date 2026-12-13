@@ -81,7 +81,19 @@ impl fmt::Display for ParseError {
     }
 }
 
+/// The deepest nesting read: 128 objects or arrays, the top-level one at
+/// depth 1. The approval rules adopt the same limit (clarification 1).
 const MAX_DEPTH: usize = 128;
+
+/// The one parse error that is a limit, not a defect of the text.
+pub const TOO_DEEP: &str = "nested too deeply";
+
+impl ParseError {
+    /// Whether reading stopped at the nesting limit, before any defect.
+    pub fn too_deep(&self) -> bool {
+        self.msg == TOO_DEEP
+    }
+}
 
 struct Parser<'a> {
     src: &'a str,
@@ -163,7 +175,7 @@ impl<'a> Parser<'a> {
     fn enter(&mut self) -> Result<(), ParseError> {
         self.depth += 1;
         if self.depth > MAX_DEPTH {
-            return Err(self.err("nested too deeply"));
+            return Err(self.err(TOO_DEEP));
         }
         Ok(())
     }
