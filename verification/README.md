@@ -12,16 +12,16 @@ programs were judged by; and how the two compared.
 | `NOTES-check-and-suite-b.md` | Its author's notes on the first version of the checker and on suite B, written for draft 2.2 of the rules |
 | `run-suite.py` | Runs any checker on every case of a suite and compares each whole report with the expected one |
 | `tests/suite-a/`, `suite-b/`, `suite-c/`, `regressions-1/` | Each suite's generator, the inventory of every file it writes (`CASES-SHA256SUMS`), and its notes where there are any |
-| `comparison.json` | The order of events; both programs' results on every case, first and final, on the two early probes and on this package; and each question found, and how it was settled |
+| `comparison.json` | The order of events; both programs' results on every case, first and final, on the two early probes and on the Release 006 package, where the experiment was run; and each question found, and how it was settled. It is kept as it was: later packages were not part of it |
 | `LICENSE-Apache-2.0.txt` | The licence of `check.py`, this README and the notes on it |
 | `SHA256SUMS` | The SHA-256 of every other file in this folder |
 
 ## Check this package
 
-From the package's top folder, with the edition it claims (the highest number in `releases/`):
+From the package's top folder, with the edition it claims in place of `N` (the highest number in `releases/`; for `releases/0007.json`, 7):
 
 ```
-python3 -I verification/check.py --package . --edition 6
+python3 -I verification/check.py --package . --edition N
 ```
 
 It writes one JSON report to standard output and a short summary to standard error, and ends with
@@ -29,7 +29,7 @@ status 0 if every check passes, 1 if any fails, and 2 if it could not run. Add
 `--trusted-manifests FILE` to name the SHA-256 of approval lists obtained elsewhere; the file's exact
 form is in the rules (§12).
 
-The build tool gives the same report, as a JSON value; only the layout of its text differs: `cargo run --release --manifest-path tool/Cargo.toml -- approvals --package . --edition 6`.
+The build tool gives the same report, as a JSON value; only the layout of its text differs: `cargo run --release --manifest-path tool/Cargo.toml -- approvals --package . --edition N`.
 
 To check that this folder's files match its supplied checksum list, before running any of them:
 
@@ -97,9 +97,10 @@ an AI session under his direction:
 7. **Corrected and run again.** SITE-BUILD corrected the build tool's evaluator and wrote
    regressions 1 to test the clarification, frozen together. The Gemini session corrected `check.py`
    from a brief that held the clarification and none of SITE-BUILD's code or tests; it was not shown
-   regressions 1. Each corrected program conforms on all 229 cases. On this package, all four programs,
+   regressions 1. Each corrected program conforms on all 229 cases. On the Release 006 package, all four programs,
    first and corrected, pass, with reports equal as JSON values. SITE-COORD/03 reproduced all 458
-   corrected runs independently.
+   corrected runs independently. The four programs were not run again for later releases: each later
+   package is checked by the build tool and by `check.py`, as above.
 
 ## Limits
 

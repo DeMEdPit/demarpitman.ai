@@ -139,7 +139,7 @@
   {
    "id": "work:taxonomy",
    "type": "work",
-   "kind": "essay",
+   "kind": "paper",
    "label": "Toward a Shared Language for On-Chain Art",
    "url": "https://demarpitman.ai/w/taxonomy/"
   },

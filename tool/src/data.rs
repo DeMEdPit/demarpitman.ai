@@ -392,6 +392,9 @@ pub const INTERFACE_KEYS: &[&str] = &[
     "contact_x",
     "machines",
     "machines_note",
+    // The title a link preview shows for the homepage (0194), in place of the
+    // name, which the sharing image and the site name already show.
+    "share_title",
     "source",
     "edition",
     "edition_value",

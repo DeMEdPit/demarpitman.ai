@@ -1,0 +1,18 @@
+{
+ "release": 7,
+ "date": "2026-12-13",
+ "rule": "sha256 and sha3-512",
+ "note": "Proposed by a session. Merging this file into main is the owner's approval of exactly these records, at exactly these fingerprints, SHA-256 and SHA3-512 together. Any later change to a record's words needs a new release.",
+ "items": [
+  {
+   "key": "section:interface",
+   "sha256": "649efdd8e8eafc2240f9ab919b48fcf4846340ad6731e3b0a0b92c957b4cb3d2",
+   "sha3_512": "534fbbd1c1d4f90779a9da8ce7e179c0f919fbb3e4b88e550e6d577848d81e7fb8269f3384d32bb24e7b9879258693b6ee6802fa59ab8fcd56b52f85c48de4af"
+  },
+  {
+   "key": "work:taxonomy",
+   "sha256": "d9d6d4a4f5c9a89cdf3a538529f5faa0b525efdbae888f04433c25cb36f4267c",
+   "sha3_512": "ff0ac4118baed90a14546dfff3c4837f9106ce1699b704aac91329b9315753d53087879786ba9204eece77604f49cf4adc34c9f5111904c901d52d205c959124"
+  }
+ ]
+}
