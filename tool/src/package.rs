@@ -69,16 +69,16 @@ pub const TOOL_FILES: &[(&str, Option<&str>)] = &[
     ("assets/icons/sell.svg", None),
     (
         "assets/identity/apple-touch-icon.png",
-        Some("c5d6952bbf3c206f5644eb326e5595d3e563ac9244cd1c95853f25a5adff5e7d"),
+        Some("5a37f16da6e63c70cc8ec283a93698a84dc264631828f1f03acdd36d906c01a9"),
     ),
     (
         "assets/identity/favicon.ico",
-        Some("3d12f96ff435ec00b8ba2b376ee998a3d4ab9d22f259985ce0f645615c68e41d"),
+        Some("59ce0424018e08f1726031cbce920e33b76a8699f8bbd95f3ecb2c4c9bf14263"),
     ),
     ("assets/identity/favicon.svg", None),
     (
         "assets/identity/share.png",
-        Some("812817d7c72ba039deb2280a20b3ed3a96c6f8e4431c48c8fb80f9b9a952d45e"),
+        Some("dcc67960822317447909701218921ca1399f52546ad7a615811e59536a4b664a"),
     ),
     ("assets/licenses/SOURCES.md", None),
     ("assets/licenses/eb-garamond-OFL.txt", None),

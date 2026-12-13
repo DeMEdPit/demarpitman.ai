@@ -927,7 +927,7 @@ fn emails(t: &str) -> Vec<String> {
 
 /// What a release is made from. A file here that is not committed is not
 /// approved, whatever it says.
-const RELEASE_INPUTS: [&str; 10] = [
+const RELEASE_INPUTS: [&str; 11] = [
     "data/site.json",
     "data/private-terms.txt",
     "data/working-repository.txt",
@@ -938,6 +938,10 @@ const RELEASE_INPUTS: [&str; 10] = [
     "Cargo.toml",
     "Cargo.lock",
     "rust-toolchain.toml",
+    // The verification package the export copies (0185): its own SHA256SUMS
+    // checks it, but a file and its line changed together and not committed
+    // would pass that, so it is a release input too (O19, 0193).
+    "verification",
 ];
 
 fn git(root: &Path, args: &[&str]) -> Result<String, String> {

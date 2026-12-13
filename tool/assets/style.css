@@ -170,7 +170,7 @@ main>.group>.row:last-child{border-bottom:0}
 /* Every tag on the site is the same small size. Rows of tags that are links
    keep 8px between rows, so each stays easy to tap. */
 .chips{display:flex;flex-wrap:wrap;gap:8px 4px}
-.chip{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-tag);line-height:1.2;color:var(--text);background:var(--chipfill);border:1px solid transparent;border-radius:var(--radius-chip);padding:1px 5px;text-decoration:none;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-tag);line-height:1.2;color:var(--text);background:var(--chipfill);border:1px solid transparent;border-radius:var(--radius-chip);padding:1px 5px;text-decoration:none;max-width:100%;overflow-wrap:anywhere} /* a tag moves to the next line as one piece, and breaks inside only when it is wider than a whole line, as at 200% text in a folder's Writing row on a phone (0194); before, nowrap let such a tag push the page sideways */
 @media (hover:hover){a.chip:hover{background:var(--chiphover);color:var(--strong)}}
 .chip .n{color:var(--muted)}
 /* Exact vertical centring: where the browser supports it, a tag's box is measured
@@ -205,6 +205,11 @@ main>.group>.row:last-child{border-bottom:0}
 .prev[open]>.pbody>:is(.entry,.open){position:relative}
 .prev[open]>.pbody>:is(.entry,.open)::before{content:'';position:absolute;left:calc(var(--line-x) - var(--mark-col) + 1px);top:calc(var(--branch-at) - .5px);width:calc(var(--mark-col) - var(--line-x) - 5px);border-top:1px solid var(--rule);pointer-events:none}
 .prev[open]>.pbody>:is(.entry,.open):last-child::after{content:'';position:absolute;left:calc(var(--line-x) - var(--mark-col) - 1px);top:calc(var(--branch-at) + .5px);bottom:-2px;width:3px;background:var(--bg);pointer-events:none}
+/* An open row that holds a list of link rows (a folder's Writing row, 0194) branches to each of
+   them from the same line, at the middle of each title's first line, and ends in the same L. */
+.prev[open]>.pbody>.wl-list>li{position:relative}
+.prev[open]>.pbody>.wl-list>li::before{content:'';position:absolute;left:calc(var(--line-x) - var(--mark-col) + 1px);top:var(--branch-y);width:calc(var(--mark-col) - var(--line-x) - 5px);border-top:1px solid var(--rule);pointer-events:none}
+.prev[open]>.pbody>.wl-list:last-child>li:last-child::after{content:'';position:absolute;left:calc(var(--line-x) - var(--mark-col) - 1px);top:calc(var(--branch-y) + 1px);bottom:-2px;width:3px;background:var(--bg);pointer-events:none}
 .ptitle{font:600 var(--t-work-compact)/1.3 var(--sans);color:var(--strong)}
 /* A closed name is a shade softer than an open one (0055), so the words too
    say what is open. Shade only: size and weight stay, so nothing moves. */
@@ -380,12 +385,13 @@ main>.group>.row:last-child{border-bottom:0}
 .wp-hist .rail.plan{margin-top:var(--s4)}
 /* A work as a row that leads to its page (related works, tag pages). Only the
    title is a link; it stretches over the whole row, so the row is the tap area. */
-.wl{position:relative;display:grid;gap:5px;padding:var(--s3) 0;border-bottom:1px solid var(--rule)}
+.wl{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:var(--s3) 0;border-bottom:1px solid var(--rule)} /* its one column is as wide as its place, never its longest word, so a long word breaks instead of pushing the page sideways (0194) */
 .wl:last-child{border-bottom:0}
 .wl-list.terms{border-top:1px solid var(--rule);margin-top:var(--s5)}
 .wl .rt{font:400 var(--t-tag)/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .wl .ptitle{text-decoration:none}
 .wl .ptitle::after{content:"";position:absolute;inset:0}
+.wl-open .ptitle::after{content:none} /* a link row with its own "Open work" link (0194) is not one tap area: its title and that link stay two links */
 @media (hover:hover){.wl:hover .ptitle{text-decoration:underline;text-underline-offset:3px}}
 .wl .psum,.wl .prow{grid-column:auto}
 .wl .rnote{font-size:var(--t-small);color:var(--muted)}
@@ -429,6 +435,7 @@ main>.group>.row:last-child{border-bottom:0}
 @media (hover:hover){.sign:hover{color:var(--text)}}
 @media (hover:hover){.sign[aria-pressed=true]:hover{color:var(--strong)}}
 .sign svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:4;stroke-linejoin:round}
+.sign[data-theme-to="dark"] svg{overflow:visible} /* the moon drawn whole: its line runs about one unit past its box at the top and bottom, so the box no longer trims it; same size and place, and only the moon (0174, 0176, 0194) */
 .sign svg .f{fill:currentColor;stroke:none}
 @media (prefers-reduced-motion:reduce){.sign{transition:none}}
 :root[data-motion=off] .sign{transition:none}

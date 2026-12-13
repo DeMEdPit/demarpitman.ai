@@ -149,6 +149,16 @@ pub fn shorten(text: &str) -> String {
 /// The sharing image, its size, and the description's length limit for a
 /// classification page, whose description lists its works (0102).
 pub const SHARE_IMAGE: &str = "share.png";
+
+/// Whether a work belongs in its folder's Writing row (0194): essays do; every
+/// other kind, papers included, stays among the folder's main works.
+pub fn in_writing_row(w: &Work) -> bool {
+    w.kind == "essay"
+}
+
+/// The stage every piece in a Writing row is expected to have, and so the one
+/// its rows leave out (0194). Any other stage is shown.
+pub const WRITING_STAGE: &str = "published";
 pub const SHARE_SIZE: (u32, u32) = (1200, 630);
 pub const DESCRIPTION_MAX: usize = 160;
 
@@ -694,9 +704,12 @@ impl<'a> View<'a> {
 
     fn home(&self) -> String {
         let mut h = String::new();
+        // The browser's tab keeps the name; a link preview's title line says
+        // what the site is (0194), since its picture and site name already
+        // show the name.
         let meta = Meta {
             path: String::new(),
-            title: self.d.person.name.clone(),
+            title: self.d.ui.get("share_title").to_string(),
             description: self.d.person.statement.first().cloned().unwrap_or_default(),
         };
         self.head(&mut h, &self.d.person.name, "", Some(&meta));
@@ -837,9 +850,17 @@ impl<'a> View<'a> {
         if let Some(c) = c {
             h.push_str(&format!("<p class=\"cline\">{}</p>\n", esc(&c.line)));
         }
+        // The folder's main works first; its essays gathered in one Writing
+        // row at the end, which opens like the others (0194). The grouping
+        // follows each work's kind, so a new essay finds its place by itself.
+        let (writing, main): (Vec<&Work>, Vec<&Work>) =
+            works.iter().copied().partition(|w| in_writing_row(w));
         h.push_str("<ul class=\"items works\">\n");
-        for w in &works {
+        for w in &main {
             h.push_str(&format!("<li>{}</li>\n", self.preview_row(w, Some(&id))));
+        }
+        if !writing.is_empty() {
+            h.push_str(&format!("<li>{}</li>\n", self.writing_row(&writing, &id)));
         }
         h.push_str("</ul>\n");
         if let Some(c) = cid {
@@ -937,12 +958,7 @@ impl<'a> View<'a> {
     /// in its first folder; in another, the id names that folder too, so each
     /// id is used once on the page and a link to the work opens one row (0103).
     fn preview_row(&self, w: &Work, folder: Option<&str>) -> String {
-        let row_id = match folder {
-            Some(f) if w.collections.first().is_some_and(|c| c != f) => {
-                format!("p-{}-in-{f}", w.id)
-            }
-            _ => format!("p-{}", w.id),
-        };
+        let row_id = Self::row_id(w, folder);
         let summary = w
             .summary
             .as_deref()
@@ -973,10 +989,61 @@ impl<'a> View<'a> {
         h
     }
 
+    /// A work's id on the homepage: `p-{id}`, or `p-{id}-in-{folder}` in a
+    /// folder that is not its first (0103). Kept wherever the work is shown in
+    /// a folder, its own row or the Writing row, so links to it keep working.
+    fn row_id(w: &Work, folder: Option<&str>) -> String {
+        match folder {
+            Some(f) if w.collections.first().is_some_and(|c| c != f) => {
+                format!("p-{}-in-{f}", w.id)
+            }
+            _ => format!("p-{}", w.id),
+        }
+    }
+
+    /// A folder's Writing row (0194): one row, closed, holding the folder's
+    /// essays, which opens like every other row. Inside, each essay is a link
+    /// row, the component the tag pages use: its title, its one line and its
+    /// labels, then the way to its page. There is no [+]: nothing opens in
+    /// between. Its stage is left out when it is the stage every piece here
+    /// has (WRITING_STAGE), so any other stage still shows. Only approved
+    /// words: the Writing heading, the count's nouns, "Open work".
+    fn writing_row(&self, pieces: &[&Work], folder: &str) -> String {
+        let mut h = format!(
+            "<details class=\"prev wrow\"><summary><span class=\"ptitle\" data-shimmer=\"title\">{}</span><span class=\"psum\">{}</span></summary>\n<div class=\"pbody\">\n<ul class=\"wl-list\">\n",
+            self.ui("writing_heading"),
+            self.count(pieces.len(), "piece_one", "piece_many")
+        );
+        for w in pieces {
+            let summary = w
+                .summary
+                .as_deref()
+                .map(|x| format!("<span class=\"psum\">{}</span>", esc(x)))
+                .unwrap_or_default();
+            h.push_str(&format!(
+                "<li class=\"wl wl-open\" id=\"{}\"><a class=\"ptitle\" data-shimmer=\"title\" href=\"w/{}/\">{}</a>{summary}{}<p class=\"open\"><a href=\"w/{}/\">{} →</a></p></li>\n",
+                esc(&Self::row_id(w, Some(folder))),
+                esc(&w.id),
+                esc(&w.title),
+                self.meta_row_shown(w, w.lifecycle.as_deref() != Some(WRITING_STAGE)),
+                esc(&w.id),
+                self.ui("open_work")
+            ));
+        }
+        h.push_str("</ul>\n</div>\n</details>");
+        h
+    }
+
     /// A work's metadata row, shared by the homepage rows, related works and
     /// tag pages: the stage first, then the featured tags after a thin
     /// divider. The tags are plain text here, never links.
     fn meta_row(&self, w: &Work) -> String {
+        self.meta_row_shown(w, true)
+    }
+
+    /// The metadata row, with or without the stage. Without it, the tags run
+    /// across the whole row, wrapping where they must.
+    fn meta_row_shown(&self, w: &Work, with_stage: bool) -> String {
         let tags: Vec<String> = w
             .featured
             .iter()
@@ -991,6 +1058,7 @@ impl<'a> View<'a> {
         let stage = w
             .lifecycle
             .as_deref()
+            .filter(|_| with_stage)
             .map(|l| {
                 let sep = if tags.is_empty() {
                     ""

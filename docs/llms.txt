@@ -244,7 +244,7 @@ Exploring computation as an artistic medium, with roots in supporting and preser
   Read: https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/black-paper-01/paper.md
   - 2026: Published. Evidence: https://github.com/DeMEdPit/the-chamber/blob/982899ec14f445cc2efb84e3e66245f7ad6eb6bd/black-paper-01/paper.md
   Documents Perception Chamber Canary: https://demarpitman.ai/w/perception-chamber/
-- Toward a Shared Language for On-Chain Art (Essay, Published): https://demarpitman.ai/w/taxonomy/
+- Toward a Shared Language for On-Chain Art (Paper, Published): https://demarpitman.ai/w/taxonomy/
   A non-hierarchical taxonomy of how art relates to Ethereum.
   A working draft, version 0.1, proposing six descriptive, non-hierarchical axes for how a work of art relates to Ethereum, and class labels for common regions of that space. Written by DeMar Pitman and published through CypherDAO, it benefited from community critique, feedback and suggestions.
   Domain: Art, Culture
