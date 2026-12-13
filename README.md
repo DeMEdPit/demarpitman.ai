@@ -8,7 +8,10 @@ working repository; nothing here is edited by hand.
 |---|---|
 | `docs/` | The site, exactly as served |
 | `data/public.json` | The approved records the site is built from |
-| `data/release.json` | Which release approved each record, with each record's fingerprint |
+| `data/release.json` | Which release approved each record, with each record's fingerprints: a summary, derived from `releases/` and checked |
+| `releases/` | The owner's approval lists, one per release, exactly as he approved them by merging each |
+| `APPROVAL-RULES.md` | The approval rules, version 2: how a record is approved and published, written to be checked independently |
+| `verification/` | An independent checker of those rules, written apart from the tool, in Python; the test suites both programs were judged by; and how they compared (`verification/README.md`) |
 | `tool/` | The build tool: Rust, standard library only, no outside libraries. Here it rebuilds and verifies; its own tests stay with the private working repository |
 | `SHA256SUMS` | The SHA-256 fingerprint of every file in `docs/` |
 | `SHA3-512SUMS` | The SHA3-512 fingerprint of every file in `docs/`: a second fingerprint, from a different construction |
@@ -23,9 +26,9 @@ the SHA-256 of every file here, is a separate record, checked before each public
 
 Different constructions reduce the risk of a weakness shared by design. Neither removes shared risks in
 how the tool is written, in how a record is written out before it is fingerprinted, in knowing who
-published it, or in trusting the approval. The owner's approval of each record is of its SHA-256; its
-SHA3-512 is taken of exactly the same bytes and published beside it, derived rather than separately
-approved.
+published it, or in trusting the approval. From release 6, the owner's approval of each record covers
+both its SHA-256 and its SHA3-512, under the approval rules, version 2 (`APPROVAL-RULES.md`). Releases
+1 to 5 approved the SHA-256 alone; their approval lists are kept unchanged in `releases/`.
 
 ## Rebuild it yourself
 
@@ -100,3 +103,32 @@ Every record was approved by the owner, in the release named in `data/release.js
 address appears only with a note saying how it was checked on chain. Links between works are
 shown only where the relationship itself was approved; works that merely share a tag are not
 claimed to be related.
+
+## Check the approvals
+
+`APPROVAL-RULES.md` says exactly how the lists in `releases/` approve the records in `docs/works.json`.
+To check this package against them, with the edition it claims (here, the highest number in `releases/`):
+
+```
+cargo run --release --manifest-path tool/Cargo.toml -- approvals --package . --edition N
+```
+
+It prints a JSON report, and ends with status 0 only if every check passes. Give it, with
+`--trusted-manifests FILE`, the SHA-256 of any list obtained from elsewhere, so that a changed list is caught.
+
+The same check, by a program written separately, in Python (standard library only, no network):
+
+```
+python3 -I verification/check.py --package . --edition N
+```
+
+It takes the same arguments and gives the same report, as a JSON value; only the layout of its text
+differs. `verification/README.md` says who wrote it, how the two programs were tested against each
+other, in order, and its limits.
+
+What it shows, and what it does not: it checks each current record against the latest list naming it,
+with both fingerprints; that release 6 carried forward exactly the SHA-256 values releases 1 to 5 last
+gave; and that the summary in `data/release.json` is the one the lists and records give. Earlier versions
+of a record are not in this package, so their approvals cannot be checked from it; their lists are kept
+byte for byte. A trusted fingerprint shows that a list is the one you trust, not who wrote it, nor that
+this package is the newest.

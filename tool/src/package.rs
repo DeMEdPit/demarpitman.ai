@@ -100,6 +100,7 @@ pub const TOOL_FILES: &[(&str, Option<&str>)] = &[
     ("src/main.rs", None),
     ("src/package.rs", None),
     ("src/review.rs", None),
+    ("src/rules.rs", None),
     ("src/sha256.rs", None),
     ("src/sha3.rs", None),
     ("src/verify.rs", None),
@@ -391,6 +392,89 @@ pub struct Dev {
     pub units: Vec<Unit>,
     pub manifests: Vec<Manifest>,
     pub warnings: Vec<String>,
+    /// From release 6: the manifests as the approval rules read them.
+    pub v2: Option<V2>,
+}
+
+/// From release 6 (rules §6): the manifests as the approval rules read them,
+/// and their exact bytes, which the package publishes unchanged.
+pub struct V2 {
+    pub manifests: Vec<crate::rules::Manifest>,
+    pub files: Vec<(String, Vec<u8>)>,
+}
+
+/// The highest manifest number among the names in `releases/` (0 if none).
+pub fn highest_manifest(dir: &Path) -> i64 {
+    fs::read_dir(dir)
+        .map(|rd| {
+            rd.filter_map(|e| e.ok())
+                .filter_map(|e| e.file_name().into_string().ok())
+                .filter_map(|n| crate::rules::manifest_number(&n))
+                .max()
+                .unwrap_or(0)
+        })
+        .unwrap_or(0)
+}
+
+/// The rules the repository's history is under: version 2 once a manifest
+/// numbered 6 or more exists; before that, Release 005's (decision 0180 §5).
+pub fn is_v2(dir: &Path) -> bool {
+    highest_manifest(dir) >= crate::rules::CUTOVER
+}
+
+/// Reads every manifest through the approval rules' evaluator. Each must be
+/// a regular file named NNNN.json, and valid; the whole set is judged again,
+/// with the records, when the package is assembled.
+pub fn load_v2(dir: &Path) -> Result<V2, String> {
+    let mut files = Vec::new();
+    let mut errors = Vec::new();
+    let mut entries: Vec<_> = fs::read_dir(dir)
+        .map_err(|e| format!("cannot read releases/: {e}"))?
+        .filter_map(|e| e.ok())
+        .collect();
+    entries.sort_by_key(|e| e.file_name());
+    for e in entries {
+        let name = e.file_name().to_string_lossy().to_string();
+        let kind = e.file_type().map_err(|err| format!("cannot read releases/{name}: {err}"))?;
+        // The private folder's own README describes it; it is never exported.
+        if name == "README.md" && kind.is_file() {
+            continue;
+        }
+        if !kind.is_file() || crate::rules::manifest_number(&name).is_none() {
+            errors.push(format!("releases/{name} is not a manifest (a regular file named NNNN.json)"));
+            continue;
+        }
+        files.push((name.clone(), fs::read(e.path()).map_err(|err| format!("cannot read releases/{name}: {err}"))?));
+    }
+    let mut manifests = Vec::new();
+    for (name, bytes) in &files {
+        let n = crate::rules::manifest_number(name).expect("checked");
+        match crate::rules::read_manifest(name, n, bytes, None) {
+            Ok(m) if m.valid() => manifests.push(m),
+            Ok(m) => errors.push(format!(
+                "releases/{name} is not a valid manifest under the approval rules, version 2: {}",
+                m.codes.iter().copied().collect::<Vec<_>>().join(", ")
+            )),
+            Err(_) => errors.push(format!("releases/{name} is nested too deeply to be read")),
+        }
+    }
+    if errors.is_empty() {
+        Ok(V2 { manifests, files })
+    } else {
+        Err(errors.join("\n"))
+    }
+}
+
+/// A version 2 manifest in the form the rest of the tool reads (its items'
+/// SHA-256 values; the evaluator keeps both).
+fn legacy_view(m: &crate::rules::Manifest) -> Manifest {
+    Manifest {
+        file: format!("releases/{}", m.file),
+        release: m.number,
+        date: m.date.clone().unwrap_or_default(),
+        items: m.items.iter().map(|i| (i.key.clone(), i.sha256.clone())).collect(),
+        sha: m.sha256.clone(),
+    }
 }
 
 /// Reads the private data file and every release manifest.
@@ -405,8 +489,16 @@ pub fn load_dev(root: &Path) -> Result<Dev, String> {
             errs.join("\n  - ")
         )
     })?;
-    let manifests = load_manifests(&root.join("releases"))?;
-    let units = approval::units(&loaded.data, &manifests);
+    let rdir = root.join("releases");
+    let v2 = if is_v2(&rdir) { Some(load_v2(&rdir)?) } else { None };
+    let manifests = match &v2 {
+        Some(v) => v.manifests.iter().map(legacy_view).collect(),
+        None => load_manifests(&rdir)?,
+    };
+    let units = match &v2 {
+        Some(v) => approval::units_v2(&loaded.data, &v.manifests),
+        None => approval::units(&loaded.data, &manifests),
+    };
     let mut warnings = loaded.warnings;
     for m in &manifests {
         for (k, _) in &m.items {
@@ -431,6 +523,7 @@ pub fn load_dev(root: &Path) -> Result<Dev, String> {
         units,
         manifests,
         warnings,
+        v2,
     })
 }
 
@@ -500,6 +593,67 @@ pub(crate) fn custom_domain(url: &str) -> Option<&str> {
     let bare = !host.is_empty() && !host.contains(['/', '?', '#', ':', '@']);
     let github = lower == "github.io" || lower.ends_with(".github.io");
     (bare && !github).then_some(host)
+}
+
+/// The public README from release 6: README, with the approval described as
+/// covering both fingerprints, and how to check the approvals themselves.
+pub(crate) fn readme_v2(url: &str) -> String {
+    let base = readme(url);
+    let old = "Different constructions reduce the risk of a weakness shared by design. Neither removes shared risks in
+how the tool is written, in how a record is written out before it is fingerprinted, in knowing who
+published it, or in trusting the approval. The owner's approval of each record is of its SHA-256; its
+SHA3-512 is taken of exactly the same bytes and published beside it, derived rather than separately
+approved.";
+    let new = "Different constructions reduce the risk of a weakness shared by design. Neither removes shared risks in
+how the tool is written, in how a record is written out before it is fingerprinted, in knowing who
+published it, or in trusting the approval. From release 6, the owner's approval of each record covers
+both its SHA-256 and its SHA3-512, under the approval rules, version 2 (`APPROVAL-RULES.md`). Releases
+1 to 5 approved the SHA-256 alone; their approval lists are kept unchanged in `releases/`.";
+    assert!(base.contains(old), "the README's approval paragraph");
+    let mut out = base.replacen(old, new, 1);
+    let table_row = "| `data/release.json` | Which release approved each record, with each record's fingerprint |";
+    assert!(out.contains(table_row), "the README's table");
+    out = out.replacen(
+        table_row,
+        "| `data/release.json` | Which release approved each record, with each record's fingerprints: a summary, derived from `releases/` and checked |
+| `releases/` | The owner's approval lists, one per release, exactly as he approved them by merging each |
+| `APPROVAL-RULES.md` | The approval rules, version 2: how a record is approved and published, written to be checked independently |
+| `verification/` | An independent checker of those rules, written apart from the tool, in Python; the test suites both programs were judged by; and how they compared (`verification/README.md`) |",
+        1,
+    );
+    out.push_str(
+        "
+## Check the approvals
+
+`APPROVAL-RULES.md` says exactly how the lists in `releases/` approve the records in `docs/works.json`.
+To check this package against them, with the edition it claims (here, the highest number in `releases/`):
+
+```
+cargo run --release --manifest-path tool/Cargo.toml -- approvals --package . --edition N
+```
+
+It prints a JSON report, and ends with status 0 only if every check passes. Give it, with
+`--trusted-manifests FILE`, the SHA-256 of any list obtained from elsewhere, so that a changed list is caught.
+
+The same check, by a program written separately, in Python (standard library only, no network):
+
+```
+python3 -I verification/check.py --package . --edition N
+```
+
+It takes the same arguments and gives the same report, as a JSON value; only the layout of its text
+differs. `verification/README.md` says who wrote it, how the two programs were tested against each
+other, in order, and its limits.
+
+What it shows, and what it does not: it checks each current record against the latest list naming it,
+with both fingerprints; that release 6 carried forward exactly the SHA-256 values releases 1 to 5 last
+gave; and that the summary in `data/release.json` is the one the lists and records give. Earlier versions
+of a record are not in this package, so their approvals cannot be checked from it; their lists are kept
+byte for byte. A trusted fingerprint shows that a list is the one you trust, not who wrote it, nor that
+this package is the newest.
+",
+    );
+    out
 }
 
 const README: &str = "# {NAME}
@@ -614,6 +768,9 @@ pub fn build_package(root: &Path) -> Result<Package, String> {
 /// Assembles the package from data already loaded (the tool's source and
 /// assets are read from `root`).
 pub fn assemble(root: &Path, dev: &Dev) -> Result<Package, String> {
+    if let Some(v2) = &dev.v2 {
+        return assemble_v2(root, dev, v2);
+    }
     let published = approval::published(&dev.units);
     let projection = approval::projection(&dev.data, &dev.units, &published)?;
     let public_json = json::pretty(&projection);
@@ -654,6 +811,187 @@ pub fn assemble(root: &Path, dev: &Dev) -> Result<Package, String> {
         published: published.len(),
         total: dev.units.len(),
     })
+}
+
+/// The published text of the approval rules: exactly the reviewed contract,
+/// pinned by its SHA-256 so that any change to it is deliberate.
+pub const RULES_DOC: &str = "verification/APPROVAL-RULES.md";
+/// The published text (decision 0183): draft 2.3 (`0d1b71a2…`, the tested
+/// contract) with only its title, status line and one qualification in §14
+/// changed for publication.
+pub const RULES_DOC_SHA256: &str = "ce92b5a8a34cec3f20a91453468ef4d9d10e3e752004a4715114053a6a8ae58a";
+
+/// The `fingerprints` note of data/release.json, version 3.
+const RELEASE_NOTE_V2: &str = "Each record's sha256 and sha3_512 are the SHA-256 and SHA3-512 of its published form: the record as \
+it appears in docs/works.json without its \"approval\" field, written as JSON with no spaces or line breaks, object keys sorted \
+by their UTF-8 bytes, and only quotation marks, backslashes and control characters escaped. From release 6 the owner's approval \
+covers both. The approval lists themselves are in releases/, unchanged; APPROVAL-RULES.md says how to check them.";
+
+/// Assembles a version 2 package (from release 6). The approvals, the
+/// published set and the summary all come from the approval rules'
+/// evaluator, and the assembled package must pass it whole.
+fn assemble_v2(root: &Path, dev: &Dev, v2: &V2) -> Result<Package, String> {
+    let published = approval::published(&dev.units);
+    let projection = approval::projection(&dev.data, &dev.units, &published)?;
+    let public_json = json::pretty(&projection);
+    let items: Vec<crate::rules::SummaryItem> = dev
+        .units
+        .iter()
+        .filter(|u| published.contains(&u.key))
+        .filter_map(|u| match &u.state {
+            State::Approved { release, date } => Some(crate::rules::SummaryItem {
+                key: u.key.clone(),
+                sha256: u.sha.clone(),
+                sha3_512: u.sha3.clone(),
+                approval: crate::rules::Approval {
+                    release: *release,
+                    date: date.clone(),
+                    rule: crate::rules::rule_of(*release),
+                },
+            }),
+            _ => None,
+        })
+        .collect();
+    let release_json = json::pretty(&crate::rules::summary(&v2.manifests, &items, RELEASE_NOTE_V2));
+    let site = from_public_v2(&public_json, &release_json, &v2.files)?;
+
+    let rules_doc = read(root, RULES_DOC)?;
+    if sha256::hex(&rules_doc) != RULES_DOC_SHA256 {
+        return Err(format!(
+            "{RULES_DOC} is not the reviewed contract (its SHA-256 should be {RULES_DOC_SHA256}); change the pin only on purpose"
+        ));
+    }
+    let mut files: Vec<(String, Vec<u8>)> = Vec::new();
+    for (p, body) in &site {
+        files.push((format!("docs/{p}"), body.clone()));
+    }
+    for m in Method::ALL {
+        files.push((m.list().into(), sums(m, &site).into_bytes()));
+    }
+    files.push(("data/public.json".into(), public_json.into_bytes()));
+    files.push(("data/release.json".into(), release_json.into_bytes()));
+    for (name, bytes) in &v2.files {
+        files.push((format!("releases/{name}"), bytes.clone()));
+    }
+    files.push(("APPROVAL-RULES.md".into(), rules_doc));
+    for (p, b) in verification_files(root)? {
+        files.push((format!("verification/{p}"), b));
+    }
+    files.push(("README.md".into(), readme_v2(&dev.data.site.url).into_bytes()));
+    files.push((".gitignore".into(), b"/rebuilt\n/tool/target\n".to_vec()));
+    for f in ["Cargo.toml", "Cargo.lock"] {
+        files.push((format!("tool/{f}"), read(root, f)?));
+    }
+    files.push(("rust-toolchain.toml".into(), read(root, "rust-toolchain.toml")?));
+    for (p, b) in tool_files(root)? {
+        files.push((format!("tool/{p}"), b));
+    }
+    files.sort_by(|a, b| a.0.cmp(&b.0));
+    Ok(Package {
+        files,
+        published: published.len(),
+        total: dev.units.len(),
+    })
+}
+
+/// The public verification folder (specification §4): every file under the
+/// private `verification/publish/`, which must match that folder's own
+/// `SHA256SUMS` exactly: each listed file present with its fingerprint, and
+/// no other file. Nothing is read through a link. Returned as (path inside
+/// `verification/`, bytes), the list itself included.
+pub fn verification_files(root: &Path) -> Result<Vec<Bytes>, String> {
+    let base = root.join("verification/publish");
+    let list = read(root, "verification/publish/SHA256SUMS")?;
+    let text = String::from_utf8(list.clone()).map_err(|_| "verification/publish/SHA256SUMS is not UTF-8".to_string())?;
+    let mut listed: Vec<(String, String)> = Vec::new();
+    for line in text.lines() {
+        let (h, p) = line
+            .split_once("  ")
+            .ok_or_else(|| format!("verification/publish/SHA256SUMS: malformed line {line:?}"))?;
+        listed.push((p.to_string(), h.to_string()));
+    }
+    let found = read_tree(&base)?;
+    let mut out = Vec::new();
+    let mut problems = Vec::new();
+    for (p, h) in &listed {
+        match found.iter().find(|(q, _)| q == p) {
+            Some((_, b)) if sha256::hex(b) == *h => out.push((p.clone(), b.clone())),
+            Some(_) => problems.push(format!("{p} differs from its fingerprint")),
+            None => problems.push(format!("{p} is listed but missing")),
+        }
+    }
+    for (q, _) in &found {
+        if q != "SHA256SUMS" && !listed.iter().any(|(p, _)| p == q) {
+            problems.push(format!("{q} is not in the list"));
+        }
+    }
+    if !problems.is_empty() {
+        return Err(format!("verification/publish/ does not match its SHA256SUMS: {}", problems.join("; ")));
+    }
+    out.push(("SHA256SUMS".into(), list));
+    out.sort_by(|a, b| a.0.cmp(&b.0));
+    Ok(out)
+}
+
+/// Builds the site of a version 2 package from its public data and its
+/// original manifests, then judges the whole package with the approval
+/// rules' evaluator: it must pass, or nothing is built. The build, `site
+/// check` and `site rebuild` all come through here (specification §4).
+pub fn from_public_v2(
+    public_json: &str,
+    release_json: &str,
+    releases: &[(String, Vec<u8>)],
+) -> Result<Vec<Bytes>, String> {
+    let value = json::parse(public_json).map_err(|e| format!("data/public.json, {e}"))?;
+    let d = data::read(&value, Mode::Public)
+        .map_err(|e| format!("data/public.json has {} problem(s):\n  - {}", e.len(), e.join("\n  - ")))?
+        .data;
+    let mut manifests = Vec::new();
+    for (name, bytes) in releases {
+        let n = crate::rules::manifest_number(name).ok_or_else(|| format!("releases/{name} is not a manifest"))?;
+        manifests.push(
+            crate::rules::read_manifest(name, n, bytes, None)
+                .map_err(|_| format!("releases/{name} is nested too deeply to be read"))?,
+        );
+    }
+    let units = approval::units_v2(&d, &manifests);
+    let site = site_files(&d, &units, false, latest(&units));
+    let works = site
+        .iter()
+        .find(|(p, _)| p == "works.json")
+        .map(|(_, b)| b.clone())
+        .ok_or("the site has no works.json")?;
+    let edition = manifests.iter().map(|m| m.number).max().unwrap_or(0);
+    let report = crate::rules::evaluate(&crate::rules::Input {
+        works,
+        release: release_json.as_bytes().to_vec(),
+        entries: releases
+            .iter()
+            .map(|(n, b)| crate::rules::Entry::File(n.clone(), b.clone()))
+            .collect(),
+        trusted: Default::default(),
+        edition,
+    })?;
+    if !report.pass() {
+        let mut codes: Vec<String> = Vec::new();
+        for m in &report.manifests {
+            for c in &m.codes {
+                codes.push(format!("{} {c}", m.file));
+            }
+        }
+        codes.extend(report.set_codes.iter().map(|c| format!("set {c}")));
+        for r in &report.records {
+            for c in &r.codes {
+                codes.push(format!("{} {c}", r.key.as_deref().unwrap_or("(no key)")));
+            }
+        }
+        codes.extend(report.summary_codes.iter().map(|c| format!("summary {c}")));
+        return Err(format!(
+            "the package does not pass the approval rules, version 2, for edition {edition}: {}",
+            codes.join("; ")
+        ));
+    }
+    Ok(site)
 }
 
 /// A checksum list of the site's files, one "fingerprint  path" per line.
@@ -852,13 +1190,91 @@ pub fn check_lists(pkg: &Path, site: &[Bytes]) -> Result<Vec<String>, Vec<String
     }
 }
 
+/// Before a received package's own files are opened (G3-F1): every path the
+/// rebuild reads is checked as it is, never through a link. The data files
+/// and the checksum lists must be regular files; `data/`, `docs/` and
+/// `releases/` real folders; every entry under `docs/` a regular file or a
+/// folder. Nothing else is opened: a named pipe or a link is refused here,
+/// before it could block the rebuild or lead it outside the package. The
+/// entries of `releases/` are checked the same way by the approval rules'
+/// own reader (rules::read_package), before any is read.
+pub fn check_package_paths(pkg: &Path) -> Result<(), String> {
+    let kind = |rel: &str| fs::symlink_metadata(pkg.join(rel)).map(|m| m.file_type());
+    let not_followed = |rel: &str| format!("{rel} is a symbolic link; a package's own paths are not followed");
+    for rel in ["data", "docs", "releases"] {
+        if let Ok(k) = kind(rel) {
+            if k.is_symlink() {
+                return Err(not_followed(rel));
+            }
+            if !k.is_dir() {
+                return Err(format!("{rel} is not a folder"));
+            }
+        }
+    }
+    for (rel, required) in [
+        ("data/public.json", true),
+        ("data/release.json", true),
+        ("SHA256SUMS", false),
+        ("SHA3-512SUMS", false),
+    ] {
+        match kind(rel) {
+            Ok(k) if k.is_symlink() => return Err(not_followed(rel)),
+            Ok(k) if !k.is_file() => {
+                return Err(format!("{rel} is not a regular file; it is not opened"))
+            }
+            Ok(_) => {}
+            Err(_) if required => return Err(format!("{rel} is missing")),
+            Err(_) => {}
+        }
+    }
+    fn walk(dir: &Path, rel: &str) -> Result<(), String> {
+        let mut entries: Vec<_> = fs::read_dir(dir)
+            .map_err(|e| format!("cannot read {rel}/: {e}"))?
+            .filter_map(|e| e.ok())
+            .collect();
+        entries.sort_by_key(|e| e.file_name());
+        for e in entries {
+            let here = format!("{rel}/{}", e.file_name().to_string_lossy());
+            let k = e.file_type().map_err(|err| format!("cannot read {here}: {err}"))?;
+            if k.is_symlink() {
+                return Err(format!("{here} is a symbolic link; a package's own paths are not followed"));
+            } else if k.is_dir() {
+                walk(&e.path(), &here)?;
+            } else if !k.is_file() {
+                return Err(format!("{here} is neither a regular file nor a folder; it is not opened"));
+            }
+        }
+        Ok(())
+    }
+    if kind("docs").is_ok_and(|k| k.is_dir()) {
+        walk(&pkg.join("docs"), "docs")?;
+    }
+    Ok(())
+}
+
 /// Rebuilds the site from a publication package and compares it with docs/.
+/// From release 6, the package's own `releases/` is the authority: read as
+/// the approval rules read it (never through a link), and the whole package
+/// judged by the evaluator.
 pub fn rebuild(pkg: &Path) -> Result<(Vec<Bytes>, Vec<String>), String> {
+    check_package_paths(pkg)?;
     let public_json = fs::read_to_string(pkg.join("data/public.json"))
         .map_err(|e| format!("cannot read data/public.json: {e}"))?;
     let release_json = fs::read_to_string(pkg.join("data/release.json"))
         .map_err(|e| format!("cannot read data/release.json: {e}"))?;
-    let files = from_public(&public_json, &release_json)?;
+    let files = if is_v2(&pkg.join("releases")) {
+        let (_, _, entries) = crate::rules::read_package(pkg)?;
+        let mut releases = Vec::new();
+        for e in entries {
+            match e {
+                crate::rules::Entry::File(n, b) => releases.push((n, b)),
+                crate::rules::Entry::Folder(n) => return Err(format!("releases/{n} is a folder, not a manifest")),
+            }
+        }
+        from_public_v2(&public_json, &release_json, &releases)?
+    } else {
+        from_public(&public_json, &release_json)?
+    };
     let changed = differences(&pkg.join("docs"), &files, "docs/")?;
     Ok((files, changed))
 }

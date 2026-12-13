@@ -1,0 +1,8 @@
+fifo  r1-20-fifo-in-releases/package/releases/extra-pipe
+symlink  r1-21-link-in-releases/package/releases/extra.json -> 0001.json
+symlink  r1-22-link-named-like-a-manifest/package/releases/0006.json -> ../elsewhere/0006.json
+symlink  r1-23-link-works-json/package/docs/works.json -> works-real.json
+symlink  r1-24-link-releases-folder/package/releases -> releases-real
+symlink  r1-25-link-data-folder/package/data -> data-real
+symlink  r1-26-broken-link-in-releases/package/releases/0007.json -> nowhere.json
+symlink  r1-33-package-reached-through-a-link/package -> package-real

@@ -439,6 +439,73 @@ pub fn parse_manifest(file: &str, text: &str) -> Result<Manifest, Vec<String>> {
     }
 }
 
+/// A rule-2 manifest (rules §5): from release 6, each item gives both
+/// fingerprints, and the manifest carries the rule's marker.
+pub fn manifest_text_v2(release: i64, date: &str, items: &[(String, String, String)]) -> String {
+    let items = Value::Arr(
+        items
+            .iter()
+            .map(|(k, h2, h3)| obj(vec![("key", s(k)), ("sha256", s(h2)), ("sha3_512", s(h3))]))
+            .collect(),
+    );
+    json::pretty(&obj(vec![
+        ("release", Value::int(release)),
+        ("date", s(date)),
+        ("rule", s(crate::rules::RULE2_MARKER)),
+        (
+            "note",
+            s("Proposed by a session. Merging this file into main is the owner's approval of exactly these records, \
+at exactly these fingerprints, SHA-256 and SHA3-512 together. Any later change to a record's words needs a new release."),
+        ),
+        ("items", items),
+    ]))
+}
+
+/// A rule-2 manifest item: key, SHA-256 and SHA3-512.
+pub type BothItem = (String, String, String);
+
+/// Release 6, the migration (rules §8): exactly the keys manifests 1 to 5
+/// named, each with the SHA-256 the latest of them gave it, and both of its
+/// fingerprints now. Refused if a key is no longer a record, or a record's
+/// bytes have changed since; records never approved before are left out
+/// (they can join in release 7).
+pub fn propose_migration(
+    units: &[Unit],
+    manifests: &[Manifest],
+) -> Result<(Vec<BothItem>, Vec<String>), Vec<String>> {
+    let mut sorted: Vec<&Manifest> = manifests.iter().filter(|m| m.release < crate::rules::CUTOVER).collect();
+    sorted.sort_by_key(|m| m.release);
+    let mut latest: BTreeMap<&str, &str> = BTreeMap::new();
+    for m in sorted {
+        for (k, h) in &m.items {
+            latest.insert(k, h);
+        }
+    }
+    let mut errors = Vec::new();
+    for k in latest.keys() {
+        if !units.iter().any(|u| u.key == *k) {
+            errors.push(format!("{k} was approved before release 6 but is no longer a record: version 2 cannot withdraw it"));
+        }
+    }
+    let mut items = Vec::new();
+    let mut left_out = Vec::new();
+    for u in units {
+        match latest.get(u.key.as_str()) {
+            Some(h) if *h == u.sha => items.push((u.key.clone(), u.sha.clone(), u.sha3.clone())),
+            Some(_) => errors.push(format!(
+                "{} has changed since it was last approved: release 6 re-approves records unchanged",
+                u.key
+            )),
+            None => left_out.push(format!("{}: never approved before release 6; it can join in release 7", u.key)),
+        }
+    }
+    if errors.is_empty() {
+        Ok((items, left_out))
+    } else {
+        Err(errors)
+    }
+}
+
 pub fn manifest_text(release: i64, date: &str, items: &[(String, String)]) -> String {
     let items = Value::Arr(
         items
@@ -465,8 +532,12 @@ fn term_ref(facet: &str, id: &str) -> String {
     format!("term:{facet}:{id}")
 }
 
-pub fn units(d: &Data, manifests: &[Manifest]) -> Vec<Unit> {
-    let mut raw: Vec<(String, Value, Vec<String>, Option<String>)> = vec![
+/// One record before approval: its title, published form, internal
+/// references and, if it cannot go into a release yet, why.
+type Raw = (String, Value, Vec<String>, Option<String>);
+
+fn raw_units(d: &Data) -> Vec<Raw> {
+    let mut raw: Vec<Raw> = vec![
         (
             "The header: name and statement".into(),
             form_header(d),
@@ -604,7 +675,15 @@ pub fn units(d: &Data, manifests: &[Manifest]) -> Vec<Unit> {
         ));
     }
 
-    raw.into_iter()
+    raw
+}
+
+/// Release 005's rules (approval of the SHA-256, by the latest manifest
+/// that matches): used only while the manifests end before the cutover, to
+/// build and check the live edition (decision 0180 §5).
+pub fn units(d: &Data, manifests: &[Manifest]) -> Vec<Unit> {
+    raw_units(d)
+        .into_iter()
         .map(|(title, form, refs, blocked)| {
             let key = form
                 .get("key")
@@ -646,8 +725,78 @@ pub fn units(d: &Data, manifests: &[Manifest]) -> Vec<Unit> {
         .collect()
 }
 
-/// The published set: approved records whose references are all published.
+/// From release 6, the approval rules, version 2: every record's
+/// fingerprints, references and approval come from the one evaluator
+/// (src/rules.rs), and nothing here decides them (specification §4).
+pub fn units_v2(d: &Data, manifests: &[crate::rules::Manifest]) -> Vec<Unit> {
+    raw_units(d)
+        .into_iter()
+        .map(|(title, form, _internal_refs, blocked)| {
+            let key = form.get("key").and_then(|k| k.as_str()).unwrap_or("").to_string();
+            let (sha, sha3) = crate::rules::fingerprints(&form);
+            let refs = crate::rules::references(&form);
+            let state = match crate::rules::approve(&key, &sha, &sha3, manifests) {
+                Ok(a) => State::Approved {
+                    release: a.release,
+                    date: a.date,
+                },
+                Err("R3") => {
+                    let m = manifests
+                        .iter()
+                        .filter(|m| m.names(&key).is_some())
+                        .max_by_key(|m| m.number)
+                        .expect("R3 means a manifest names it");
+                    State::Cleared {
+                        release: m.number,
+                        date: m.date.clone().unwrap_or_default(),
+                    }
+                }
+                Err(_) => State::Waiting,
+            };
+            Unit {
+                key,
+                title,
+                form,
+                sha,
+                sha3,
+                refs,
+                blocked,
+                state,
+            }
+        })
+        .collect()
+}
+
+/// Each record's references as the tool derived them before version 2,
+/// from its internal data: kept for the test that the published-form
+/// derivation (rules §10) agrees with them on the real records.
+#[cfg(test)]
+pub fn internal_refs(d: &Data) -> Vec<(String, Vec<String>)> {
+    raw_units(d)
+        .into_iter()
+        .map(|(_, form, refs, _)| {
+            let key = form.get("key").and_then(|k| k.as_str()).unwrap_or("").to_string();
+            (key, refs)
+        })
+        .collect()
+}
+
+/// The published set: approved records whose references are all published,
+/// worked out in rounds by the approval rules' evaluator (rules §10). The
+/// set is the same as the earlier loop's: the least fixed point.
 pub fn published(units: &[Unit]) -> BTreeSet<String> {
+    let candidates: Vec<(String, Vec<String>)> = units
+        .iter()
+        .filter(|u| matches!(u.state, State::Approved { .. }))
+        .map(|u| (u.key.clone(), u.refs.clone()))
+        .collect();
+    crate::rules::publish(&candidates)
+}
+
+/// The loop used before version 2, kept to test that the evaluator's rounds
+/// give the same set.
+#[cfg(test)]
+pub fn published_by_the_earlier_loop(units: &[Unit]) -> BTreeSet<String> {
     let approved: BTreeSet<&str> = units
         .iter()
         .filter(|u| matches!(u.state, State::Approved { .. }))

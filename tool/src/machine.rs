@@ -16,6 +16,11 @@ fn obj(pairs: Vec<(&str, Value)>) -> Value {
 /// Every published record in its published form, with the release that
 /// approved it and its fingerprint, grouped by kind.
 pub fn works_json(d: &Data, units: &[Unit], updated: Option<&str>) -> String {
+    // From release 6 (the approval rules, version 2): version 4, and each
+    // approval as the rules' evaluator writes it, with its rule.
+    let v2 = units
+        .iter()
+        .any(|u| matches!(u.state, State::Approved { release, .. } if release >= crate::rules::CUTOVER));
     let group = |prefix: &str| -> Value {
         Value::Arr(
             units
@@ -27,6 +32,15 @@ pub fn works_json(d: &Data, units: &[Unit], updated: Option<&str>) -> String {
                         other => return other.clone(),
                     };
                     let approval = match &u.state {
+                        State::Approved { release, date } if v2 => crate::rules::approval_member(
+                            &crate::rules::Approval {
+                                release: *release,
+                                date: date.clone(),
+                                rule: crate::rules::rule_of(*release),
+                            },
+                            &u.sha,
+                            &u.sha3,
+                        ),
                         State::Approved { release, date } => obj(vec![
                             ("release", Value::int(*release)),
                             ("date", s(date)),
@@ -41,21 +55,28 @@ pub fn works_json(d: &Data, units: &[Unit], updated: Option<&str>) -> String {
                 .collect(),
         )
     };
+    let format = if v2 { crate::rules::WORKS_FORMAT } else { "demarpitman.ai works.json, version 3" };
+    let fingerprints = if v2 {
+        "Each record's approval.sha256 and approval.sha3_512 are the SHA-256 and SHA3-512 of that record with its approval \
+field removed (keeping key and every other field, and facet for a term), written as JSON with no spaces or line breaks, \
+object keys sorted by their UTF-8 bytes, and only quotation marks, backslashes and control characters escaped. \
+From release 6 the owner's approval covers both (approval.rule 2). The approval rules, version 2, are in APPROVAL-RULES.md \
+in the source repository, with the original approval lists."
+    } else {
+        "Each record's approval.sha256 is the SHA-256 of that record with its approval field removed \
+(keeping key and every other field, and facet for a term), written as JSON with no spaces or line breaks, \
+object keys sorted by their UTF-8 bytes, and only quotation marks, backslashes and control characters escaped. \
+Its approval.sha3_512 is the SHA3-512 of the same bytes: a second fingerprint, from another family. \
+The owner's approval is of the sha256. The rule and the build tool that applies it are in the source repository."
+    };
     let top = obj(vec![
-        ("format", s("demarpitman.ai works.json, version 3")),
+        ("format", s(format)),
         ("note", s(d.ui.get("machines_note"))),
         ("site", s(&d.site.url)),
         ("source", s(&d.site.source)),
         ("lang", s(&d.lang)),
         ("updated", updated.map(s).unwrap_or(Value::Null)),
-        (
-            "fingerprints",
-            s("Each record's approval.sha256 is the SHA-256 of that record with its approval field removed \
-(keeping key and every other field, and facet for a term), written as JSON with no spaces or line breaks, \
-object keys sorted by their UTF-8 bytes, and only quotation marks, backslashes and control characters escaped. \
-Its approval.sha3_512 is the SHA3-512 of the same bytes: a second fingerprint, from another family. \
-The owner's approval is of the sha256. The rule and the build tool that applies it are in the source repository."),
-        ),
+        ("fingerprints", s(fingerprints)),
         ("sections", group("section:")),
         ("vocabulary", group("term:")),
         ("collections", group("collection:")),

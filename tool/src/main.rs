@@ -39,6 +39,7 @@ mod json;
 mod machine;
 mod package;
 mod review;
+mod rules;
 mod sha256;
 mod sha3;
 mod verify;
@@ -50,6 +51,9 @@ use std::process::ExitCode;
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let root = Path::new(".");
+    if args.first().map(String::as_str) == Some("approvals") {
+        return ExitCode::from(rules::command(&args[1..]));
+    }
     let result = match args.first().map(String::as_str) {
         Some("build") => baseline(&args).and_then(|b| build(root, b)),
         Some("rebuild") => rebuild(Path::new(args.get(1).map(String::as_str).unwrap_or("."))),
@@ -59,7 +63,7 @@ fn main() -> ExitCode {
         Some("verify") => verify_live(&args[1..]),
         Some("batch") => check_batch(root, args.get(1)),
         _ => {
-            eprintln!("usage: site build [--baseline REV] | site rebuild DIR | site preview [--local] | site propose [KEY...] | site check [--baseline REV] | site batch DIR | site verify URL [SHA256SUMS [SHA3-512SUMS]] [--legacy-sha256-only]");
+            eprintln!("usage: site build [--baseline REV] | site rebuild DIR | site preview [--local] | site propose [KEY...] | site check [--baseline REV] | site approvals --package DIR --edition N [--trusted-manifests FILE] | site batch DIR | site verify URL [SHA256SUMS [SHA3-512SUMS]] [--legacy-sha256-only]");
             return ExitCode::from(2);
         }
     };
@@ -230,20 +234,44 @@ fn preview(root: &Path, local: bool) -> Result<(), String> {
 fn propose(root: &Path, keys: &[String]) -> Result<(), String> {
     need_root(root)?;
     let dev = package::load_dev(root)?;
+    let next = dev.manifests.iter().map(|m| m.release).max().unwrap_or(0) + 1;
     let requested = if keys.is_empty() { None } else { Some(keys) };
-    let (items, skipped) = approval::propose(&dev.units, requested);
+    // Release 6 is the migration (rules §8): exactly what 1 to 5 last
+    // approved, unchanged, under both fingerprints; no key may be chosen.
+    let (items, both, skipped) = if next == rules::CUTOVER {
+        if requested.is_some() {
+            return Err("release 6 re-approves exactly what releases 1 to 5 last approved: no keys may be given".into());
+        }
+        let (both, left_out) = approval::propose_migration(&dev.units, &dev.manifests)
+            .map_err(|e| format!("release 6 cannot be proposed:\n  - {}", e.join("\n  - ")))?;
+        let items: Vec<(String, String)> = both.iter().map(|(k, h, _)| (k.clone(), h.clone())).collect();
+        (items, both, left_out)
+    } else {
+        let (items, skipped) = approval::propose(&dev.units, requested);
+        let both = items
+            .iter()
+            .map(|(k, h)| {
+                let u = dev.units.iter().find(|u| &u.key == k).expect("proposed from the units");
+                (k.clone(), h.clone(), u.sha3.clone())
+            })
+            .collect();
+        (items, both, skipped)
+    };
     for s in &skipped {
         println!("  left out: {s}");
     }
     if items.is_empty() {
         return Err("nothing to propose: every requested record is approved already, or cannot go into a release yet".into());
     }
-    let next = dev.manifests.iter().map(|m| m.release).max().unwrap_or(0) + 1;
     let date = dates::today();
     let path = root.join(format!("releases/{next:04}.json"));
     fs::create_dir_all(root.join("releases")).map_err(|e| e.to_string())?;
-    fs::write(&path, approval::manifest_text(next, &date, &items))
-        .map_err(|e| format!("cannot write {}: {e}", path.display()))?;
+    let text = if next >= rules::CUTOVER {
+        approval::manifest_text_v2(next, &date, &both)
+    } else {
+        approval::manifest_text(next, &date, &items)
+    };
+    fs::write(&path, text).map_err(|e| format!("cannot write {}: {e}", path.display()))?;
     let published = approval::published(&dev.units);
     let sheet = review::sheet(&dev.units, &published, Some((next, &items)), &dev.warnings);
     fs::create_dir_all(root.join("preview")).map_err(|e| e.to_string())?;

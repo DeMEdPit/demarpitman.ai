@@ -1,0 +1,11 @@
+{
+ "release": 3,
+ "date": "2026-12-11",
+ "note": "Proposed by a session. Merging this file into main is the owner's approval of exactly these records, at exactly these fingerprints. Any later change to a record's words needs a new release.",
+ "items": [
+  {
+   "key": "section:interface",
+   "sha256": "b4e26ad091177f7988e86c1271856a2a904b5fc40751007d6d07cfdec187a44c"
+  }
+ ]
+}
