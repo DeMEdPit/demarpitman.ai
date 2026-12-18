@@ -4,7 +4,7 @@
  "site": "https://demarpitman.ai",
  "source": "https://github.com/DeMEdPit/demarpitman.ai",
  "lang": "en",
- "updated": "2026-12-13",
+ "updated": "2026-12-18",
  "fingerprints": "Each record's approval.sha256 and approval.sha3_512 are the SHA-256 and SHA3-512 of that record with its approval field removed (keeping key and every other field, and facet for a term), written as JSON with no spaces or line breaks, object keys sorted by their UTF-8 bytes, and only quotation marks, backslashes and control characters escaped. From release 6 the owner's approval covers both (approval.rule 2). The approval rules, version 2, are in APPROVAL-RULES.md in the source repository, with the original approval lists.",
  "sections": [
   {
@@ -2042,6 +2042,19 @@
    }
   },
   {
+   "key": "term:relation:informs",
+   "facet": "relation",
+   "id": "informs",
+   "label": "Informs",
+   "approval": {
+    "release": 8,
+    "date": "2026-12-18",
+    "rule": 2,
+    "sha256": "6e04e2b8f7a30e792b51ca7df14140dcb83ba823647b763732448386730a1db5",
+    "sha3_512": "dba13608a8d3e7e2273817584f34eff44ee008261b654b009d0eea936da3be415609afb6987344d67c8d45863e91732376aa259fd09f2bf96f00741b872f001d"
+   }
+  },
+  {
    "key": "term:check_method:executed",
    "facet": "check_method",
    "id": "executed",
@@ -2278,15 +2291,15 @@
     }
    ],
    "summary": "Structured survey measurement, analytics and AI-assisted interpretation.",
-   "description": "Discriminology Plus is designed for schools and community leaders. It separates survey administration from measurement and interpretation: structured survey data is used for analytical measures, visualization and AI-assisted insights. By DeMar Pitman's account, it is in operation and accessible to partners, and it is being refactored from the Culturally Affirming Climate Survey toward multiple instruments.",
+   "description": "Discriminology Plus is designed for schools and community leaders. It separates survey administration from measurement and interpretation: structured survey data is used for analytical measures, visualization and AI-assisted insights. It is in operation and accessible to partners, and it is being refactored from the Culturally Affirming Climate Survey toward multiple instruments.",
    "lifecycle": "maintained",
-   "credits": "Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. By his account, it was developed in close partnership with Village of Wisdom and its Culturally Affirming Climate Survey.",
+   "credits": "Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. It was developed in close partnership with Village of Wisdom and its Culturally Affirming Climate Survey.",
    "approval": {
-    "release": 6,
-    "date": "2026-12-13",
+    "release": 8,
+    "date": "2026-12-18",
     "rule": 2,
-    "sha256": "f3ff0cf4eccbcf4856dcb9662f14bd04b32c3a1c15859aee94360e5a210b957d",
-    "sha3_512": "f51c7819ca24686c7c8c5a1f9a1f7843dfc08153eac4dbe13742ce877a7953aff7506d62389a13f4bc91c56eae7ee6e855589cb6c617bda5fe1f4348e258e409"
+    "sha256": "0864c8edbcd6787c155befdecf67e2c7233135c7524137293be3267d32e341c8",
+    "sha3_512": "464ea47b94e8dbae54b11807fcdfbf1e74ac0ae79c5315cc7ba834ca23371522dbff84e935fbbedea1bb95a2a60a5b509b0edf3966dd29c40d241cc98d0a4320"
    }
   },
   {
@@ -2358,15 +2371,73 @@
     }
    ],
    "summary": "School-level reporting on educational opportunity, discipline and disparities.",
-   "description": "Discriminology describes School Report Cards as a national public measurement platform that translates publicly available education data into consistent, comparable indicators across schools and communities. By DeMar Pitman's account, it is one continuing work, built in several generations since Discriminology's beta site, which a 2019 profile in Mic described as letting people look up schools and districts and see rates of disciplinary action by race and gender.",
+   "description": "School Report Cards is designed as a national public measurement platform that translates publicly available education data into consistent, comparable indicators across schools and communities. It is one continuing work, built in several generations since Discriminology's beta site, which a 2019 profile in Mic described as letting people look up schools and districts and see rates of disciplinary action by race and gender.",
    "lifecycle": "live",
-   "credits": "Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. By his account, School Report Cards and related Discriminology work have involved community-based organizations, the Schott Foundation and organizations in its Opportunity to Learn network.",
+   "credits": "Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. School Report Cards and related Discriminology work have involved community-based organizations, the Schott Foundation and organizations in its Opportunity to Learn network.",
    "approval": {
-    "release": 6,
-    "date": "2026-12-13",
+    "release": 8,
+    "date": "2026-12-18",
     "rule": 2,
-    "sha256": "175003c3098691cf9cecf746c67677d5def6633f2b01b407bdb2dfbb86ead4f7",
-    "sha3_512": "c82379afffa268baffbf2c897db2ec47a04a7edda23c14f2560f660aa683d09a8b51b157807d350917876e9d0824af3ad74a17c39ef6e086df518f6ad9c245eb"
+    "sha256": "ca9de5ba5a0a699325d6f3962894016d5af8a0c00553224f9913f854b0c45de7",
+    "sha3_512": "23621f7e438d105fe4044e309a4a0131ebb8fc060bc3aba489c698a7df661481d79293c57db1ff5a64d0f4bbe7e13ad8594a2d5510e20dac87dbe09da9ef200a"
+   }
+  },
+  {
+   "key": "work:community-knowledge-mapping",
+   "id": "community-knowledge-mapping",
+   "kind": "software",
+   "lang": "en",
+   "collections": [
+    "discriminology"
+   ],
+   "title": "Community Knowledge Mapping",
+   "classes": {
+    "domain": [
+     "education",
+     "civic-systems"
+    ],
+    "concept": [
+     "racial-equity",
+     "school-discipline",
+     "education-data"
+    ],
+    "technology": [
+     "react",
+     "nodejs",
+     "javascript",
+     "python",
+     "postgresql"
+    ],
+    "platform": [
+     "web",
+     "aws"
+    ],
+    "methodology": [
+     "instrument-design"
+    ]
+   },
+   "featured": [
+    "racial-equity",
+    "school-discipline",
+    "education-data"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://discriminologydocs.readthedocs.io/en/latest/",
+     "text": "the prototype's documentation (December 2022)"
+    }
+   ],
+   "summary": "A web app for community members to report racial inequity at their schools.",
+   "description": "A mobile-friendly web app for community members to report experiences of racial inequity at their schools, so those accounts could be seen by school and district alongside the numbers. It grew from seven focus groups Discriminology held with community organisations. In 2022, a Tech for Social Good design team at the Harvard Computer Society designed the prototype. A Tech for Social Good engineering team completed it and handed over its code in January 2023. Testing included community organisers and people from the focus groups. Lessons from the prototype informed later work on Discriminology Plus and School Report Cards.",
+   "lifecycle": "archived",
+   "credits": "Realized through DeMar Pitman's vision and technical and product direction, with research and design by a Tech for Social Good design team and software engineering by a Tech for Social Good engineering team, both at the Harvard Computer Society, and with community organisers and focus-group participants who contributed to the design and testing.",
+   "approval": {
+    "release": 8,
+    "date": "2026-12-18",
+    "rule": 2,
+    "sha256": "0585ec803c64e37c95a13e9fe26d031926a1e2c5d2de811c8892fdd00bea8d29",
+    "sha3_512": "2150a59847aed0a969cc59b4ca5eece9c1c197567219b9289e63bfab05f3906224e3bc0132cc6ce7bc8830948133637b84672377637183022fd1baaf2909cc5f"
    }
   },
   {
@@ -2473,13 +2544,13 @@
    "summary": "A research-informed framework assessing institutional commitments to educational equity.",
    "description": "The Racial Equity Matrix is a framework developed in 2018 by Discriminology, Village of Wisdom and we are, with eight community development financial institutions (CDFIs). It is organized around ten equity focus areas and four lenses on an institution's commitments, with structured assessment and conversation materials meant to inform discussions about investing in schools. Its published overview names Resources among the four lenses; its screening tool names Incentives in that place. Participating lenders have since described piloting it with school borrowers and adapting elements of it. These accounts show collaboration, piloting and adaptation; they do not show validated measurement or effects on students.",
    "lifecycle": "published",
-   "credits": "Developed by Discriminology, Village of Wisdom and we are, with eight CDFIs, among them Reinvestment Fund and the Low Income Investment Fund. DeMar Pitman's contributions, by his account, included research, conceptual development, indicator and instrument design, technical prototyping, implementation, and demonstrations during workshops.",
+   "credits": "Developed by Discriminology, Village of Wisdom and we are, with eight CDFIs, among them Reinvestment Fund and the Low Income Investment Fund. DeMar Pitman's contributions included research, conceptual development, indicator and instrument design, technical prototyping, implementation, and demonstrations during workshops.",
    "approval": {
-    "release": 6,
-    "date": "2026-12-13",
+    "release": 8,
+    "date": "2026-12-18",
     "rule": 2,
-    "sha256": "befcee74ee7649b9ffd187689a7066e4cf822b421bac792224acce63aa9db229",
-    "sha3_512": "80e525d5a184f0fbbb327ad6448e4e746862f5e26a6e0157c4f6e5d5f79fd0e2c0ebb07ad57efa13fda8b33d13208106ee732da2852785aad94d566ce5ffa83a"
+    "sha256": "de268b2a116f3a4dd612d7c000bff165db6769d7e6543735139b244b47f5afa4",
+    "sha3_512": "f6f8dd5fe371b31928229a2762f2b8bd6cc12547c2688f22702f5754059fcb4a4d6de52db69a95f97d151ae9452b086ee575e71a7c1a52bb79a058ff04b3e38c"
    }
   },
   {
@@ -3358,15 +3429,15 @@
     }
    ],
    "summary": "An interactive simulation exploring attention, opportunity and agency.",
-   "description": "Agenticity is a single-page simulation that runs in the browser. An explorer acts in a small world while three quantities change: attention, opportunity and pressure; the page's own equations define agency as attention multiplied by effective opportunity. Its author describes it as a cognitive playground, made as a way to think.",
+   "description": "Agenticity is a single-page simulation that runs in the browser. An explorer acts in a small world while three quantities change: attention, opportunity and pressure; the page's own equations define agency as attention multiplied by effective opportunity. It is a cognitive playground, made as a way to think.",
    "lifecycle": "live",
    "credits": "Uses three.js and KaTeX. Its noise function is based on simplex-noise by Jonas Wagner. Its pressure model draws on the Yerkes–Dodson law (1908).",
    "approval": {
-    "release": 6,
-    "date": "2026-12-13",
+    "release": 8,
+    "date": "2026-12-18",
     "rule": 2,
-    "sha256": "42c09150f7e682c5c6b354c967335783030f14ffd04340032ce8851379df67ac",
-    "sha3_512": "d40fac60422f568541502050df849a481cc31314e3448528201b8d1503ee0fda0d3e3025382926abe603a8d2798ee3730d97fad2289195ad1df1a2368b5311eb"
+    "sha256": "3c56d8a4794ff71e8663ed848d16d8895344a896e0eb1691a4d9ca92f9da77a8",
+    "sha3_512": "6ed23cb68ee09fed464ed36b816e99e94df7cffff2b75931c320cf103ef4895d8d79519d7f93692c10fbe52bcb6882ef6a66188f6538e5be3bae5433aa423b40"
    }
   },
   {
@@ -3508,14 +3579,14 @@
     }
    ],
    "summary": "Using several foundation models side by side as scaffolding for nonlinear thought.",
-   "description": "A first-person account, from November 2025, of using several foundation models side by side as cognitive scaffolding, moving one idea through them in what the essay calls a cognitive relay. Its descriptions of the models are the author's account at the time, not benchmarks.",
+   "description": "A first-person account, from November 2025, of using several foundation models side by side as cognitive scaffolding, moving one idea through them in what the essay calls a cognitive relay. Its descriptions of the models reflect his experience at the time; they are not benchmarks.",
    "lifecycle": "published",
    "approval": {
-    "release": 6,
-    "date": "2026-12-13",
+    "release": 8,
+    "date": "2026-12-18",
     "rule": 2,
-    "sha256": "01d256c83b65445f162f02e1ad7b3db428d6c46f6d50a432086d580df1ce5915",
-    "sha3_512": "a87d8ff06c4b0087a764e9164a7aa7441a479e59998e568830531d50682f50c06a453e6a854e4bdfc76a07cbc5fcabaf23d2c384dd670b72cda61f49a007f211"
+    "sha256": "eea4493f0763cea40109a56b8d9e6b54acfdcf355864b04acd1b03e279e996ca",
+    "sha3_512": "2a08a8c984e9eb78958b1732c7b91dbce02283ce0910e25aad4b8e28daced8d372574248d30b55503e864305acc178a6dfa02001183b28c8c799affb79f85cb7"
    }
   },
   {
@@ -3662,6 +3733,42 @@
     "rule": 2,
     "sha256": "41475384d777ebea25cfc9c6d8988d41fe58799c9e1a8b3e239902f1d74c2e94",
     "sha3_512": "c52063d4a2309d4fd4f7e0c8072dfaa99b12f4d7f2add92ea12ce94d1429cb8b3945caa1447596c91f0fd547b0ef32dc37676a34ec3219beb3032ef301096f84"
+   }
+  },
+  {
+   "key": "event:community-knowledge-mapping-designed",
+   "id": "community-knowledge-mapping-designed",
+   "date": "2022",
+   "precision": "year",
+   "kind": "started",
+   "text": "A Tech for Social Good design team designs it with community organisers.",
+   "evidence": [],
+   "work": "community-knowledge-mapping",
+   "attested_by": "owner",
+   "approval": {
+    "release": 8,
+    "date": "2026-12-18",
+    "rule": 2,
+    "sha256": "0feb516be4476435bdb882e268bc834e9d15b69df6968a9497e5649889380fb7",
+    "sha3_512": "e3302c8ebdcf2412179d0eb2f3adcd63e61244040b0f3ca9e5115800441ebaaa76abb99d6f02109ce134f4f34acdc38a96fa2a4d9c1d9f5e627c7708da712cad"
+   }
+  },
+  {
+   "key": "event:community-knowledge-mapping-built",
+   "id": "community-knowledge-mapping-built",
+   "date": "2023-01",
+   "precision": "month",
+   "kind": "milestone",
+   "text": "A Tech for Social Good engineering team completes the prototype and hands over its code.",
+   "evidence": [],
+   "work": "community-knowledge-mapping",
+   "attested_by": "owner",
+   "approval": {
+    "release": 8,
+    "date": "2026-12-18",
+    "rule": 2,
+    "sha256": "6de7e04dfab4638cef8a2ee84c7b2179ad18b1854dc95ee9fd3925d7b0863c46",
+    "sha3_512": "3d211700bda9d7390fbe2964d12ec1f5a90df26bc74485b7942f4b13854f0a837e22dabcb0bfe0d3ac4624e95ab2da010b05d6fbc8f448f614019047a1d73bc7"
    }
   },
   {
@@ -4978,7 +5085,7 @@
    "date": "2017",
    "precision": "year",
    "kind": "started",
-   "text": "Discriminology is founded, by the account of a 2019 Mic profile; Echoing Green lists its founder as a 2017 fellow.",
+   "text": "A 2019 profile in Mic dates Discriminology's founding to 2017.",
    "evidence": [
     {
      "kind": "page",
@@ -5005,11 +5112,11 @@
    ],
    "collection": "discriminology",
    "approval": {
-    "release": 6,
-    "date": "2026-12-13",
+    "release": 8,
+    "date": "2026-12-18",
     "rule": 2,
-    "sha256": "4fbc55eadca89c7b9e937a92cc2223b6c240b9b5c7e0fddb705aa576275fc8d6",
-    "sha3_512": "748770559d45004d9bccfa97901b420c14a881e9438309ef04869a2f0a4d09ebedb375a52ef61a310d17c9bb515700b80e33d49646a9514025f7db0f4a42f75e"
+    "sha256": "25cc0cb01867ac8ad2baaa4adaff51849aa21559967048fd9f2d5ae11e2042ba",
+    "sha3_512": "d0e4130b2785554c54f507b090040210c6c768b45b9dcb162b82ae80dae3c29ff91556ac954f7f30ffa6db4ab2b6e5554310b22ef501be75a577f42a21126e53"
    }
   },
   {
@@ -5153,6 +5260,34 @@
     "rule": 2,
     "sha256": "2baab97db2c0147ac3de4e46a73a73926cdf74ae40468b7287f4d8428755dde5",
     "sha3_512": "99f440076444e00bc9c96745b2dfc4d0b4b493517a11bd72cc5a0d23e65e99a85759400c501eef0c875e63e1b303d40f3713b71af0f56a228f4bca67a2807f5f"
+   }
+  },
+  {
+   "key": "relation:community-knowledge-mapping-informs-discriminology-plus",
+   "id": "community-knowledge-mapping-informs-discriminology-plus",
+   "source": "community-knowledge-mapping",
+   "type": "informs",
+   "target": "discriminology-plus",
+   "approval": {
+    "release": 8,
+    "date": "2026-12-18",
+    "rule": 2,
+    "sha256": "1064baf825d999f2cb984ab79896c347fbf4a0ecdc87adb64328a41070224441",
+    "sha3_512": "c6532ccebd91fa0bee37805dbd99aaa64962f4c0fe3936603f0b1a96bc10690b7c3e81411e2bcee58f2b454e8beab20218b6c8533826453b045ef9b53eb1f7fb"
+   }
+  },
+  {
+   "key": "relation:community-knowledge-mapping-informs-school-report-cards",
+   "id": "community-knowledge-mapping-informs-school-report-cards",
+   "source": "community-knowledge-mapping",
+   "type": "informs",
+   "target": "school-report-cards",
+   "approval": {
+    "release": 8,
+    "date": "2026-12-18",
+    "rule": 2,
+    "sha256": "ebc1c27793fe9a9e317db88bd5fb1d37742aa809adecd88a79f81a9530ca390a",
+    "sha3_512": "dbb722a48b6f9189e61e4b80793819d30e45a3a3d713b2a040c5471cdeaf48d9a64618e1991e0579210e223f639239c06c8fbf5f332d4d33ef9a9bd35499078b"
    }
   }
  ]

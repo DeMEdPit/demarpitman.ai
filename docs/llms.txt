@@ -13,13 +13,13 @@ Developing instruments to examine how institutions shape human environments, roo
 
 - Discriminology Plus (Software, Maintained): https://demarpitman.ai/w/discriminology-plus/
   Structured survey measurement, analytics and AI-assisted interpretation.
-  Discriminology Plus is designed for schools and community leaders. It separates survey administration from measurement and interpretation: structured survey data is used for analytical measures, visualization and AI-assisted insights. By DeMar Pitman's account, it is in operation and accessible to partners, and it is being refactored from the Culturally Affirming Climate Survey toward multiple instruments.
+  Discriminology Plus is designed for schools and community leaders. It separates survey administration from measurement and interpretation: structured survey data is used for analytical measures, visualization and AI-assisted insights. It is in operation and accessible to partners, and it is being refactored from the Culturally Affirming Climate Survey toward multiple instruments.
   Domain: Education, Artificial intelligence
   Concept: Measurement, Education data
   Technology: JavaScript, Next.js, React, Node.js, AWS Lambda, DynamoDB, AWS Bedrock, Claude, Qualtrics
   Platform: AWS, Vercel, Web
   Methodology: Instrument design
-  Credits: Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. By his account, it was developed in close partnership with Village of Wisdom and its Culturally Affirming Climate Survey.
+  Credits: Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. It was developed in close partnership with Village of Wisdom and its Culturally Affirming Climate Survey.
   See: https://www.discriminology.com/
   Read: https://www.discriminology.com/architecture
   Read: https://marzee.co/case-studies/di-plus-ai-survey-insights
@@ -30,12 +30,12 @@ Developing instruments to examine how institutions shape human environments, roo
   - 2020: Work on Discriminology Plus begins.
 - School Report Cards (Software, Live): https://demarpitman.ai/w/school-report-cards/
   School-level reporting on educational opportunity, discipline and disparities.
-  Discriminology describes School Report Cards as a national public measurement platform that translates publicly available education data into consistent, comparable indicators across schools and communities. By DeMar Pitman's account, it is one continuing work, built in several generations since Discriminology's beta site, which a 2019 profile in Mic described as letting people look up schools and districts and see rates of disciplinary action by race and gender.
+  School Report Cards is designed as a national public measurement platform that translates publicly available education data into consistent, comparable indicators across schools and communities. It is one continuing work, built in several generations since Discriminology's beta site, which a 2019 profile in Mic described as letting people look up schools and districts and see rates of disciplinary action by race and gender.
   Domain: Education, Data and information
   Concept: Disparity measures, School discipline, Education data, Measurement, Data pipelines
   Technology: TypeScript, Next.js, React, SQL, PostgreSQL, Prisma, Algolia
   Platform: AWS, Vercel, Web
-  Credits: Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. By his account, School Report Cards and related Discriminology work have involved community-based organizations, the Schott Foundation and organizations in its Opportunity to Learn network.
+  Credits: Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. School Report Cards and related Discriminology work have involved community-based organizations, the Schott Foundation and organizations in its Opportunity to Learn network.
   Open: https://k12.discriminology.com/
   See: https://www.discriminology.com/
   Read: https://www.mic.com/impact/discriminology-founder-demar-pitman-wants-to-educate-parents-about-school-discrimination-18732239
@@ -43,6 +43,20 @@ Developing instruments to examine how institutions shape human environments, roo
   See: https://marzee.co/
   - Jan 2025: The current School Report Cards website goes into service at k12.discriminology.com.
   - 2023: Work begins on the current School Report Cards website.
+- Community Knowledge Mapping (Software, Archived): https://demarpitman.ai/w/community-knowledge-mapping/
+  A web app for community members to report racial inequity at their schools.
+  A mobile-friendly web app for community members to report experiences of racial inequity at their schools, so those accounts could be seen by school and district alongside the numbers. It grew from seven focus groups Discriminology held with community organisations. In 2022, a Tech for Social Good design team at the Harvard Computer Society designed the prototype. A Tech for Social Good engineering team completed it and handed over its code in January 2023. Testing included community organisers and people from the focus groups. Lessons from the prototype informed later work on Discriminology Plus and School Report Cards.
+  Domain: Education, Civic systems
+  Concept: Racial equity, School discipline, Education data
+  Technology: React, Node.js, JavaScript, Python, PostgreSQL
+  Platform: Web, AWS
+  Methodology: Instrument design
+  Credits: Realized through DeMar Pitman's vision and technical and product direction, with research and design by a Tech for Social Good design team and software engineering by a Tech for Social Good engineering team, both at the Harvard Computer Society, and with community organisers and focus-group participants who contributed to the design and testing.
+  Read: https://discriminologydocs.readthedocs.io/en/latest/
+  - Jan 2023: A Tech for Social Good engineering team completes the prototype and hands over its code.
+  - 2022: A Tech for Social Good design team designs it with community organisers.
+  Informs Discriminology Plus: https://demarpitman.ai/w/discriminology-plus/
+  Informs School Report Cards: https://demarpitman.ai/w/school-report-cards/
 - Educational Equity Data Commons (Software, Published): https://demarpitman.ai/w/educational-equity-data-commons/
   Open-source data processing for district-level education disparity measures.
   A data pipeline for the U.S. Department of Education's Civil Rights Data Collection, covering the school years 2011–12, 2013–14, 2015–16 and 2017–18. It cleans and standardizes the files across years, aggregates schools into districts, and computes rates, risk ratios between student groups and a dissimilarity score for each district, with flags for statistical significance. The code is public under the GNU Affero General Public License, version 3; its history runs from July 2020 to July 2022.
@@ -61,7 +75,7 @@ Developing instruments to examine how institutions shape human environments, roo
   Domain: Education, Civic systems
   Concept: Racial equity, Measurement, Assessment
   Methodology: Instrument design
-  Credits: Developed by Discriminology, Village of Wisdom and we are, with eight CDFIs, among them Reinvestment Fund and the Low Income Investment Fund. DeMar Pitman's contributions, by his account, included research, conceptual development, indicator and instrument design, technical prototyping, implementation, and demonstrations during workshops.
+  Credits: Developed by Discriminology, Village of Wisdom and we are, with eight CDFIs, among them Reinvestment Fund and the Low Income Investment Fund. DeMar Pitman's contributions included research, conceptual development, indicator and instrument design, technical prototyping, implementation, and demonstrations during workshops.
   Read: https://cdn.ofn.org/uploads/2022/02/24093012/REM-Informational-v0.2.2.1.pdf
   Read: https://www.reinvestment.com/insights/centering-equity-in-education/
   Read: https://www.liifund.org/research/inspiration-from-the-field-education-impact-tool-and-its-effects-on-our-lending/
@@ -84,7 +98,7 @@ Developing instruments to examine how institutions shape human environments, roo
   Concept: Decision context, Education governance
   Read: https://www.linkedin.com/pulse/system-record-education-decision-context-d%CE%BEmar--t1ece
   - 26 Dec 2025: Published on LinkedIn. Evidence: https://www.linkedin.com/pulse/system-record-education-decision-context-d%CE%BEmar--t1ece
-- 2017: Discriminology is founded, by the account of a 2019 Mic profile; Echoing Green lists its founder as a 2017 fellow. Evidence: https://fellows.echoinggreen.org/fellow/demar-pitman/ Evidence: https://www.mic.com/impact/discriminology-founder-demar-pitman-wants-to-educate-parents-about-school-discrimination-18732239
+- 2017: A 2019 profile in Mic dates Discriminology's founding to 2017. Evidence: https://fellows.echoinggreen.org/fellow/demar-pitman/ Evidence: https://www.mic.com/impact/discriminology-founder-demar-pitman-wants-to-educate-parents-about-school-discrimination-18732239
 - 27 Sep 2019: Mic publishes a profile of Discriminology, describing a site in beta for looking up school discipline rates by race and gender. Evidence: https://www.mic.com/impact/discriminology-founder-demar-pitman-wants-to-educate-parents-about-school-discrimination-18732239
 
 ### AEIIEA
@@ -266,7 +280,7 @@ Exploring computation as an artistic medium, with roots in supporting and preser
 
 - Agenticity (Software, Live): https://demarpitman.ai/w/agenticity/
   An interactive simulation exploring attention, opportunity and agency.
-  Agenticity is a single-page simulation that runs in the browser. An explorer acts in a small world while three quantities change: attention, opportunity and pressure; the page's own equations define agency as attention multiplied by effective opportunity. Its author describes it as a cognitive playground, made as a way to think.
+  Agenticity is a single-page simulation that runs in the browser. An explorer acts in a small world while three quantities change: attention, opportunity and pressure; the page's own equations define agency as attention multiplied by effective opportunity. It is a cognitive playground, made as a way to think.
   Domain: Artificial intelligence
   Concept: Agent simulation, Agency, Cognitive load, Particle system
   Technology: JavaScript, Three.js
@@ -296,7 +310,7 @@ Exploring computation as an artistic medium, with roots in supporting and preser
   - 28 Oct 2023: Published on LinkedIn. Evidence: https://www.linkedin.com/pulse/unseen-rhythms-navigating-hidden-systems-life-demar-pitman-gurve/
 - How I Use Foundation Models to Give Structure to a Nonlinear Mind (Essay, Published): https://demarpitman.ai/w/foundation-models-nonlinear-mind/
   Using several foundation models side by side as scaffolding for nonlinear thought.
-  A first-person account, from November 2025, of using several foundation models side by side as cognitive scaffolding, moving one idea through them in what the essay calls a cognitive relay. Its descriptions of the models are the author's account at the time, not benchmarks.
+  A first-person account, from November 2025, of using several foundation models side by side as cognitive scaffolding, moving one idea through them in what the essay calls a cognitive relay. Its descriptions of the models reflect his experience at the time; they are not benchmarks.
   Domain: Artificial intelligence
   Concept: Multi-model systems
   Read: https://www.linkedin.com/pulse/how-i-use-foundation-models-give-structure-nonlinear-mind-d%CE%BEmar--vb7me/

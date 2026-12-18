@@ -32,6 +32,13 @@
    "url": "https://demarpitman.ai/w/school-report-cards/"
   },
   {
+   "id": "work:community-knowledge-mapping",
+   "type": "work",
+   "kind": "software",
+   "label": "Community Knowledge Mapping",
+   "url": "https://demarpitman.ai/w/community-knowledge-mapping/"
+  },
+  {
    "id": "work:educational-equity-data-commons",
    "type": "work",
    "kind": "software",
@@ -375,20 +382,6 @@
    "url": "https://demarpitman.ai/t/algolia/"
   },
   {
-   "id": "term:python",
-   "type": "term",
-   "facet": "technology",
-   "label": "Python",
-   "url": "https://demarpitman.ai/t/python/"
-  },
-  {
-   "id": "term:open-source",
-   "type": "term",
-   "facet": "methodology",
-   "label": "Open source",
-   "url": "https://demarpitman.ai/t/open-source/"
-  },
-  {
    "id": "term:civic-systems",
    "type": "term",
    "facet": "domain",
@@ -401,6 +394,20 @@
    "facet": "concept",
    "label": "Racial equity",
    "url": "https://demarpitman.ai/t/racial-equity/"
+  },
+  {
+   "id": "term:python",
+   "type": "term",
+   "facet": "technology",
+   "label": "Python",
+   "url": "https://demarpitman.ai/t/python/"
+  },
+  {
+   "id": "term:open-source",
+   "type": "term",
+   "facet": "methodology",
+   "label": "Open source",
+   "url": "https://demarpitman.ai/t/open-source/"
   },
   {
    "id": "term:assessment",
@@ -988,6 +995,90 @@
   {
    "source": "work:school-report-cards",
    "target": "term:web",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:community-knowledge-mapping",
+   "target": "collection:discriminology",
+   "type": "member-of",
+   "explicit": true
+  },
+  {
+   "source": "work:community-knowledge-mapping",
+   "target": "term:education",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:community-knowledge-mapping",
+   "target": "term:civic-systems",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:community-knowledge-mapping",
+   "target": "term:racial-equity",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:community-knowledge-mapping",
+   "target": "term:school-discipline",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:community-knowledge-mapping",
+   "target": "term:education-data",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:community-knowledge-mapping",
+   "target": "term:react",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:community-knowledge-mapping",
+   "target": "term:nodejs",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:community-knowledge-mapping",
+   "target": "term:javascript",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:community-knowledge-mapping",
+   "target": "term:python",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:community-knowledge-mapping",
+   "target": "term:postgresql",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:community-knowledge-mapping",
+   "target": "term:web",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:community-knowledge-mapping",
+   "target": "term:aws",
+   "type": "classified-as",
+   "explicit": false
+  },
+  {
+   "source": "work:community-knowledge-mapping",
+   "target": "term:instrument-design",
    "type": "classified-as",
    "explicit": false
   },
@@ -2122,6 +2213,20 @@
    "type": "references",
    "explicit": true,
    "note": "The Chamber's public repository documents the OpenROMs firmware for its Machine, in the same series and season; no token is claimed to require this pressing."
+  },
+  {
+   "id": "community-knowledge-mapping-informs-discriminology-plus",
+   "source": "work:community-knowledge-mapping",
+   "target": "work:discriminology-plus",
+   "type": "informs",
+   "explicit": true
+  },
+  {
+   "id": "community-knowledge-mapping-informs-school-report-cards",
+   "source": "work:community-knowledge-mapping",
+   "target": "work:school-report-cards",
+   "type": "informs",
+   "explicit": true
   }
  ]
 }

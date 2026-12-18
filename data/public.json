@@ -542,6 +542,10 @@
    {
     "id": "reproduces",
     "label": "Reproduces"
+   },
+   {
+    "id": "informs",
+    "label": "Informs"
    }
   ],
   "check_method": [
@@ -704,9 +708,9 @@
     }
    ],
    "summary": "Structured survey measurement, analytics and AI-assisted interpretation.",
-   "description": "Discriminology Plus is designed for schools and community leaders. It separates survey administration from measurement and interpretation: structured survey data is used for analytical measures, visualization and AI-assisted insights. By DeMar Pitman's account, it is in operation and accessible to partners, and it is being refactored from the Culturally Affirming Climate Survey toward multiple instruments.",
+   "description": "Discriminology Plus is designed for schools and community leaders. It separates survey administration from measurement and interpretation: structured survey data is used for analytical measures, visualization and AI-assisted insights. It is in operation and accessible to partners, and it is being refactored from the Culturally Affirming Climate Survey toward multiple instruments.",
    "lifecycle": "maintained",
-   "credits": "Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. By his account, it was developed in close partnership with Village of Wisdom and its Culturally Affirming Climate Survey."
+   "credits": "Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. It was developed in close partnership with Village of Wisdom and its Culturally Affirming Climate Survey."
   },
   {
    "id": "school-report-cards",
@@ -776,9 +780,59 @@
     }
    ],
    "summary": "School-level reporting on educational opportunity, discipline and disparities.",
-   "description": "Discriminology describes School Report Cards as a national public measurement platform that translates publicly available education data into consistent, comparable indicators across schools and communities. By DeMar Pitman's account, it is one continuing work, built in several generations since Discriminology's beta site, which a 2019 profile in Mic described as letting people look up schools and districts and see rates of disciplinary action by race and gender.",
+   "description": "School Report Cards is designed as a national public measurement platform that translates publicly available education data into consistent, comparable indicators across schools and communities. It is one continuing work, built in several generations since Discriminology's beta site, which a 2019 profile in Mic described as letting people look up schools and districts and see rates of disciplinary action by race and gender.",
    "lifecycle": "live",
-   "credits": "Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. By his account, School Report Cards and related Discriminology work have involved community-based organizations, the Schott Foundation and organizations in its Opportunity to Learn network."
+   "credits": "Realized through DeMar Pitman's vision and technical and product direction, with design and software engineering by Major and Marzee. School Report Cards and related Discriminology work have involved community-based organizations, the Schott Foundation and organizations in its Opportunity to Learn network."
+  },
+  {
+   "id": "community-knowledge-mapping",
+   "kind": "software",
+   "lang": "en",
+   "collections": [
+    "discriminology"
+   ],
+   "title": "Community Knowledge Mapping",
+   "classes": {
+    "domain": [
+     "education",
+     "civic-systems"
+    ],
+    "concept": [
+     "racial-equity",
+     "school-discipline",
+     "education-data"
+    ],
+    "technology": [
+     "react",
+     "nodejs",
+     "javascript",
+     "python",
+     "postgresql"
+    ],
+    "platform": [
+     "web",
+     "aws"
+    ],
+    "methodology": [
+     "instrument-design"
+    ]
+   },
+   "featured": [
+    "racial-equity",
+    "school-discipline",
+    "education-data"
+   ],
+   "links": [
+    {
+     "label": "Read",
+     "url": "https://discriminologydocs.readthedocs.io/en/latest/",
+     "text": "the prototype's documentation (December 2022)"
+    }
+   ],
+   "summary": "A web app for community members to report racial inequity at their schools.",
+   "description": "A mobile-friendly web app for community members to report experiences of racial inequity at their schools, so those accounts could be seen by school and district alongside the numbers. It grew from seven focus groups Discriminology held with community organisations. In 2022, a Tech for Social Good design team at the Harvard Computer Society designed the prototype. A Tech for Social Good engineering team completed it and handed over its code in January 2023. Testing included community organisers and people from the focus groups. Lessons from the prototype informed later work on Discriminology Plus and School Report Cards.",
+   "lifecycle": "archived",
+   "credits": "Realized through DeMar Pitman's vision and technical and product direction, with research and design by a Tech for Social Good design team and software engineering by a Tech for Social Good engineering team, both at the Harvard Computer Society, and with community organisers and focus-group participants who contributed to the design and testing."
   },
   {
    "id": "educational-equity-data-commons",
@@ -875,7 +929,7 @@
    "summary": "A research-informed framework assessing institutional commitments to educational equity.",
    "description": "The Racial Equity Matrix is a framework developed in 2018 by Discriminology, Village of Wisdom and we are, with eight community development financial institutions (CDFIs). It is organized around ten equity focus areas and four lenses on an institution's commitments, with structured assessment and conversation materials meant to inform discussions about investing in schools. Its published overview names Resources among the four lenses; its screening tool names Incentives in that place. Participating lenders have since described piloting it with school borrowers and adapting elements of it. These accounts show collaboration, piloting and adaptation; they do not show validated measurement or effects on students.",
    "lifecycle": "published",
-   "credits": "Developed by Discriminology, Village of Wisdom and we are, with eight CDFIs, among them Reinvestment Fund and the Low Income Investment Fund. DeMar Pitman's contributions, by his account, included research, conceptual development, indicator and instrument design, technical prototyping, implementation, and demonstrations during workshops."
+   "credits": "Developed by Discriminology, Village of Wisdom and we are, with eight CDFIs, among them Reinvestment Fund and the Low Income Investment Fund. DeMar Pitman's contributions included research, conceptual development, indicator and instrument design, technical prototyping, implementation, and demonstrations during workshops."
   },
   {
    "id": "humanizing-student-success-systems",
@@ -1632,7 +1686,7 @@
     }
    ],
    "summary": "An interactive simulation exploring attention, opportunity and agency.",
-   "description": "Agenticity is a single-page simulation that runs in the browser. An explorer acts in a small world while three quantities change: attention, opportunity and pressure; the page's own equations define agency as attention multiplied by effective opportunity. Its author describes it as a cognitive playground, made as a way to think.",
+   "description": "Agenticity is a single-page simulation that runs in the browser. An explorer acts in a small world while three quantities change: attention, opportunity and pressure; the page's own equations define agency as attention multiplied by effective opportunity. It is a cognitive playground, made as a way to think.",
    "lifecycle": "live",
    "credits": "Uses three.js and KaTeX. Its noise function is based on simplex-noise by Jonas Wagner. Its pressure model draws on the Yerkes–Dodson law (1908)."
   },
@@ -1750,7 +1804,7 @@
     }
    ],
    "summary": "Using several foundation models side by side as scaffolding for nonlinear thought.",
-   "description": "A first-person account, from November 2025, of using several foundation models side by side as cognitive scaffolding, moving one idea through them in what the essay calls a cognitive relay. Its descriptions of the models are the author's account at the time, not benchmarks.",
+   "description": "A first-person account, from November 2025, of using several foundation models side by side as cognitive scaffolding, moving one idea through them in what the essay calls a cognitive relay. Its descriptions of the models reflect his experience at the time; they are not benchmarks.",
    "lifecycle": "published"
   },
   {
@@ -1849,6 +1903,26 @@
    "text": "The current School Report Cards website goes into service at k12.discriminology.com.",
    "evidence": [],
    "work": "school-report-cards",
+   "attested_by": "owner"
+  },
+  {
+   "id": "community-knowledge-mapping-designed",
+   "date": "2022",
+   "precision": "year",
+   "kind": "started",
+   "text": "A Tech for Social Good design team designs it with community organisers.",
+   "evidence": [],
+   "work": "community-knowledge-mapping",
+   "attested_by": "owner"
+  },
+  {
+   "id": "community-knowledge-mapping-built",
+   "date": "2023-01",
+   "precision": "month",
+   "kind": "milestone",
+   "text": "A Tech for Social Good engineering team completes the prototype and hands over its code.",
+   "evidence": [],
+   "work": "community-knowledge-mapping",
    "attested_by": "owner"
   },
   {
@@ -2788,7 +2862,7 @@
    "date": "2017",
    "precision": "year",
    "kind": "started",
-   "text": "Discriminology is founded, by the account of a 2019 Mic profile; Echoing Green lists its founder as a 2017 fellow.",
+   "text": "A 2019 profile in Mic dates Discriminology's founding to 2017.",
    "evidence": [
     {
      "kind": "page",
@@ -2893,6 +2967,18 @@
    "type": "references",
    "target": "openroms-pressing-1",
    "note": "The Chamber's public repository documents the OpenROMs firmware for its Machine, in the same series and season; no token is claimed to require this pressing."
+  },
+  {
+   "id": "community-knowledge-mapping-informs-discriminology-plus",
+   "source": "community-knowledge-mapping",
+   "type": "informs",
+   "target": "discriminology-plus"
+  },
+  {
+   "id": "community-knowledge-mapping-informs-school-report-cards",
+   "source": "community-knowledge-mapping",
+   "type": "informs",
+   "target": "school-report-cards"
   }
  ],
  "how_i_build": {
