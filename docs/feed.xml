@@ -5,7 +5,7 @@
 <id>https://demarpitman.ai/</id>
 <link rel="alternate" href="https://demarpitman.ai/"/>
 <link rel="self" href="https://demarpitman.ai/feed.xml"/>
-<updated>2026-12-13T00:00:00Z</updated>
+<updated>2026-12-18T00:00:00Z</updated>
 <author><name>DeMar Pitman</name></author>
 <entry>
 <title>demarpitman.ai: Release 004: a second fingerprint, SHA3-512, beside the SHA-256 for every record and published site file.</title>
@@ -360,6 +360,14 @@
 <content type="text">Published on LinkedIn. (28 Oct 2023)</content>
 </entry>
 <entry>
+<title>Community Knowledge Mapping: A Tech for Social Good engineering team completes the prototype and hands over its code.</title>
+<id>https://demarpitman.ai/#e-community-knowledge-mapping-built</id>
+<link rel="alternate" href="https://demarpitman.ai/w/community-knowledge-mapping/"/>
+<updated>2023-01-01T00:00:00Z</updated>
+<category term="Discriminology"/>
+<content type="text">A Tech for Social Good engineering team completes the prototype and hands over its code. (Jan 2023)</content>
+</entry>
+<entry>
 <title>School Report Cards: Work begins on the current School Report Cards website.</title>
 <id>https://demarpitman.ai/#e-school-report-cards-current-begins</id>
 <link rel="alternate" href="https://demarpitman.ai/w/school-report-cards/"/>
@@ -382,6 +390,14 @@
 <updated>2022-01-12T00:00:00Z</updated>
 <category term="Discriminology"/>
 <content type="text">The Low Income Investment Fund described piloting the matrix with school borrowers and building elements of it into its Education Impact Tool. (12 Jan 2022)</content>
+</entry>
+<entry>
+<title>Community Knowledge Mapping: A Tech for Social Good design team designs it with community organisers.</title>
+<id>https://demarpitman.ai/#e-community-knowledge-mapping-designed</id>
+<link rel="alternate" href="https://demarpitman.ai/w/community-knowledge-mapping/"/>
+<updated>2022-01-01T00:00:00Z</updated>
+<category term="Discriminology"/>
+<content type="text">A Tech for Social Good design team designs it with community organisers. (2022)</content>
 </entry>
 <entry>
 <title>Racial Equity Matrix: Reinvestment Fund published an account of the collaborative and of the matrix&#39;s development.</title>
@@ -440,11 +456,11 @@
 <content type="text">Discriminology, Village of Wisdom and we are worked with eight CDFIs to develop the Racial Equity Matrix. (2018)</content>
 </entry>
 <entry>
-<title>Discriminology is founded, by the account of a 2019 Mic profile; Echoing Green lists its founder as a 2017 fellow.</title>
+<title>A 2019 profile in Mic dates Discriminology&#39;s founding to 2017.</title>
 <id>https://demarpitman.ai/#e-discriminology-founded</id>
 <link rel="alternate" href="https://demarpitman.ai/#e-discriminology-founded"/>
 <updated>2017-01-01T00:00:00Z</updated>
 <category term="Discriminology"/>
-<content type="text">Discriminology is founded, by the account of a 2019 Mic profile; Echoing Green lists its founder as a 2017 fellow. (2017)</content>
+<content type="text">A 2019 profile in Mic dates Discriminology&#39;s founding to 2017. (2017)</content>
 </entry>
 </feed>
