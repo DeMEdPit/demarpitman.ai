@@ -76,7 +76,11 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
 /* No grey flash over a tapped row in Safari (0048): the row's own change (+ to −, the line) shows the tap. Keyboard focus outlines are unaffected. */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--text);font:400 var(--t-body)/1.45 var(--sans);position:relative;min-height:100vh;overflow-wrap:break-word}
+/* Fewer single-word final lines (0221, 0222): supporting browsers use text-wrap: pretty, which every text
+   inherits from here. Work-page titles keep their own text-wrap: balance (.wtitle). Exact line breaks depend
+   on the browser, font and available width; some single-word endings may remain. Browsers without support
+   keep their existing wrapping. */
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--t-body)/1.45 var(--sans);position:relative;min-height:100vh;overflow-wrap:break-word;text-wrap:pretty}
 /* Contextual alternates are off everywhere (0043): Inter draws an x between
    two digits as a multiplication sign, so an identifier in running text (a
    content identifier with ...7x6..., say) would read ...7×6...; it raises a
